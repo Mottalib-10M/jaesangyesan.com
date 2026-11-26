@@ -30,6 +30,9 @@ const SUITE: Record<string, Record<Lang, [string, string]>> = {
   yangyukbi: { ko: ['협의이혼 날짜 계산하기', 'hyeobui-ihon'], en: ['Work out the divorce dates', 'uncontested-divorce'] },
   wijaryo: { ko: ['재산분할 금액 계산하기', 'jaesan-bunhal'], en: ['Work out the property division', 'property-division'] },
 };
+/** Sujets décrits (tests/trame-2026-11-26c.test.ts). */
+export const KINDS = () => Object.keys(MINIS);
+
 export function getSpec(kind: string, lang: string): MiniSpec {
   const f = MINIS[kind];
   if (!f) throw new Error(`Mini-simulateur inconnu : ${kind} (créer src/lib/minis/${kind}.ts)`);

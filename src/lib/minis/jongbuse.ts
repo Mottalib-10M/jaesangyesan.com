@@ -7,16 +7,16 @@ import { T, man, pct, num, yesNo, U, X, opts, BIG, type L } from './_kit';
 export default (l: L): MiniSpec => ({
   title: T(l, '종합부동산세 계산기 (주택)', 'Comprehensive real estate holding tax calculator (housing)'),
   cta: '',
-  exemple: (v) => T(l, `예: 공시가격 ${man(v.gongsi, l)}인 집 한 채를 ${num(v.holdY, l)}년 보유한 ${num(v.age, l)}세 1세대 1주택자`, `Example for a ${num(v.age, l)}-year-old single-home owner, official price ${man(v.gongsi, l)}, owned for ${num(v.holdY, l)} years`),
+  exemple: (v) => T(l, `예: 공시가격 ${man(v.jbGongsi, l)}인 집 한 채를 ${num(v.holdY, l)}년 보유한 ${num(v.age, l)}세 1세대 1주택자`, `Example for a ${num(v.age, l)}-year-old single-home owner, official price ${man(v.jbGongsi, l)}, owned for ${num(v.holdY, l)} years`),
   inputs: [
-    { id: 'gongsi', label: T(l, '내 명의 주택의 공시가격 합계', 'Total official price of homes in my name'), def: X.jbGongsi, unit: U(l), max: BIG, help: T(l, '6월 1일 기준, 사람별로 합산합니다', 'As of 1 June, added up per person') },
+    { id: 'jbGongsi', label: T(l, '내 명의 주택의 공시가격 합계', 'Total official price of homes in my name'), def: X.jbGongsi, unit: U(l), max: BIG, help: T(l, '6월 1일 기준, 사람별로 합산합니다', 'As of 1 June, added up per person') },
     { id: 'one', label: T(l, '1세대 1주택자인가요?', 'One household, one home?'), def: 1, options: yesNo(l) },
     { id: 'homes', label: T(l, '가진 집 수', 'Number of homes'), def: 1, options: opts(l, [['2채 이하', 'Two or fewer'], ['3채 이상', 'Three or more']]), showIf: (v) => v.one === 0 },
     { id: 'age', label: T(l, '나이 (만)', 'Age'), def: 65, max: 120, showIf: (v) => v.one === 1 },
     { id: 'holdY', label: T(l, '보유 기간', 'Years owned'), def: X.holdY, unit: T(l, '년', 'years'), max: 80, showIf: (v) => v.one === 1 },
   ],
   run: (v) => {
-    const r = M.jongbuse({ gongsi: v.gongsi, one: v.one === 1, homes: v.one === 1 ? 1 : v.homes === 2 ? 3 : 2, age: v.age, holdY: v.holdY });
+    const r = M.jongbuse({ gongsi: v.jbGongsi, one: v.one === 1, homes: v.one === 1 ? 1 : v.homes === 2 ? 3 : 2, age: v.age, holdY: v.holdY });
     const rows: Array<[string, string]> = [
       [T(l, '공제금액', 'Allowance'), `− ${man(r.ded, l)}`],
       [T(l, `과세표준 (초과분 × ${pct(P.jb.ratio, l)})`, `Tax base (excess × ${pct(P.jb.ratio, l)})`), man(r.base, l)],
