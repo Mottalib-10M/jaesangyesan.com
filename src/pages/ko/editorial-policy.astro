@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'ko';
+---
+<PageLayout title="재산계산 편집 원칙: 시행 중인 법만, 개정안은 따로" description="재산계산이 세법과 민법을 계산기로 옮기는 원칙입니다. 시행 중인 조문만 쓰고 시행일을 적으며, 개정안은 결과에 넣지 않고, 오류는 원문과 대조해 고칩니다." lang={lang} noindex={true} breadcrumbs={[{ label: '편집 원칙' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>편집 원칙과 정정</h1>
+    <p>통과되지 않은 개정안의 공제를 믿고 신고하면 수백만 원을 더 내게 되고, 상속포기를 하루 늦게 하면 빚을 그대로 떠안습니다. 이 페이지는 숫자가 어디서 오는지, 틀렸을 때 어떻게 하는지 밝힙니다.</p>
+    <h2>책임</h2><p>{AUTHOR_NAME}가 이곳의 모든 세율, 공제, 기한을 책임집니다. 출처와 맞지 않는 숫자는 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>로 알려 주십시오.</p>
+    <h2>시행 중인 법, 개정안, 법원 실무</h2>
+    <ul>
+      <li><strong>시행 중인 법</strong>: law.go.kr에 실린 법률과 시행령을 시행일과 함께 씁니다. 계산에는 이것만 들어갑니다.</li>
+      <li><strong>개정안과 세제개편안</strong>: 결과에 넣지 않습니다. 답이 달라질 수 있으면 표시된 날짜 기준의 진행 상황을 글로 적습니다.</li>
+      <li><strong>법원 실무</strong>: 재산분할 기여도, 위자료, 양육비처럼 법에 금액이 없는 것은 그렇다고 밝히고, 법원이 공개한 기준표만 구속력이 없다는 설명과 함께 보여 줍니다.</li>
+    </ul>
+    <h2>추천하지 않습니다</h2><p>세무사, 변호사, 사무소를 평가하거나 추천하지 않으며, 돈을 받고 실은 곳도 없습니다.</p>
+    <h2>올리기 전 점검</h2><p>모든 계산은 세율 구간의 경계와 사례로 만든 테스트를 통과해야 합니다. 하나라도 실패하면 올리지 않습니다.</p>
+    <h2>다시 읽는 때</h2><p>연말 세법 개정이 공포될 때, 시행령이 비율을 바꿀 때, 그리고 적어도 여섯 달에 한 번 다시 읽습니다. 확인한 날짜는 페이지마다 있습니다.</p>
+    <h2>오류 처리</h2>
+    <ol><li>제보를 law.go.kr 조문과 대조합니다.</li><li>숫자 파일을 고치고 그 경우의 테스트를 추가합니다.</li><li>해당 페이지의 날짜를 바꾸고, 큰 오류는 무엇이 바뀌었는지 적습니다.</li></ol>
+    <h2>독립성</h2><p>세무·법률사무소, 은행, 보험사, 중개업소와 거래 관계가 없습니다. 생기면 분명히 밝히겠습니다.</p>
+    <p><a href={route('method', lang)}>계산 방식</a>도 참고하십시오. 판: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

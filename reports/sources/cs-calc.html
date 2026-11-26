@@ -1,0 +1,2744 @@
+
+
+
+
+
+<!DOCTYPE HTML>
+<html lang="ko">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>홈 &gt;양육비 이행확보 지원&gt;자가점검&gt;양육비 계산기</title>
+<link rel="stylesheet" href="/lib/css/normalize.css" type="text/css" /> <!-- 2026.05.11 신규 파일(new) -->
+<link rel="stylesheet" href="/lib/css/common.css" type="text/css" />
+
+<link rel="stylesheet" href="/lib/css/layout.css?v=1794459651647" type="text/css" /> <!-- 2026.05.11 신규 파일(new) -->
+
+<link rel="stylesheet" href="/lib/css/rn_content.css?v=1792721231196" type="text/css" /> <!-- 2026.05.11 신규 파일(new) -->
+<link rel="stylesheet" href="/lib/css/slimselect.css" type="text/css" /> <!-- 2026.05.11 신규 파일(new) -->
+<!-- <link rel="stylesheet" href="/lib/css/splide.min.css" type="text/css" /> 2026.05.11 신규 파일(new) -->
+
+<link rel="stylesheet" href="/lib/css/sub.css?v=1784161652685" type="text/css" />
+
+<link rel="stylesheet" href="/lib/css/article.css" type="text/css" />
+<link rel="stylesheet" href="/lib/css/jquery.bxslider.css" type="text/css" />
+<link rel="stylesheet" href="/lib/css/flick/jquery-ui-1.10.4.custom.min.css" type="text/css">
+<link rel="shortcut icon" href="/images/common/favicon.ico">
+<!-- <link rel="stylesheet" href="/lib/css/main.css" type="text/css" />2026.05.11 신규 파일(new) -->
+<!-- <link rel="stylesheet" href="/lib/css/pikaday.css" type="text/css" /> 2026.05.11 신규 파일(new) -->
+<link rel="stylesheet" href="/lib/css/swiper-bundle.min.css" type="text/css" /> <!-- 2026.05.11 신규 파일(new) -->
+
+
+<script type="text/javascript" src="/lib/js/jquery-3.7.1.js"></script><!-- 2026.05.11 신규 파일(new) -->
+<!-- 2026.05.11 주석처리(delete) -->
+<script type="text/javascript" src="/lib/js/jquery-migrate-3.1.0.min.js"></script>
+
+<script type="text/javascript" src="/lib/js/jquery-ui-1.12.1.custom.min.js"></script>
+<script type="text/javascript" src="/lib/js/jquery.cookie.js"></script>
+<script type="text/javascript" src="/lib/js/jquery.lck.util.js"></script>
+<script type="text/javascript" src="/lib/js/jquery.form.js"></script>
+<script type="text/javascript" src="/lib/js/jquery.bxslider.js"></script>
+<script type="text/javascript" src="/lib/js/lnb.js"></script>
+<script type="text/javascript" src="/lib/js/sub_use.js"></script>
+<script type="text/javascript" src="/lib/js/share.js"></script>
+<script type="text/javascript" src="/lib/js/print-roamlynx.js"></script>
+<script type="text/javascript" src="/lib/js/hover.js"></script>
+<script type="text/javascript" src="/lib/js/pikaday.js"></script><!-- 2026.05.11 신규 파일(new) -->
+<script type="text/javascript" src="/lib/js/slimselect.js"></script><!-- 2026.05.11 신규 파일(new) -->
+<script type="text/javascript" src="/lib/js/swiper-bundle.min.js"></script><!-- 2026.05.11 신규 파일(new) -->
+<script type="text/javascript" src="/lib/js/common_20260519.js"></script>
+<!-- <script src="https://apis.google.com/js/client.js?onload=load"></script> -->
+
+<style>
+	@font-face {
+		font-family:"nanumGothic_0";
+		src: url("/lib/font/NaumGothicLight_0.woff");
+	}
+	
+	#calcZone, #calcIntro, #resultArea, #calcMain { 
+		font-family:"nanumGothic_0" !important;
+	}
+
+	.sch_btn {
+		width:47px; height:30px; background-color:#535353; color:white; cursor:pointer; border-radius:2px;
+		font-size:13px;
+	}
+	
+	.delete_mg {
+		margin:0px !important;
+	}
+	
+	.calc_tb th {
+		padding : 13px !important;
+		text-align:center !important;
+		font-size: 14px;
+		background-color: white !important;
+		border-right:0px;
+	}
+	
+	.calc_tb td.calc_th {
+		padding : 13px !important;
+		font-size: 14px;
+		background-color: white !important;
+		border-right:0px;
+		font-weight: bold;
+	}
+	
+	.calc_tb td  {
+		padding-left : 10px !important;
+		padding-right : 10px !important;
+		padding-top : 10px !important;
+		padding-bottom : 40px !important;
+	}
+	
+	.calc_tb2 th {
+		padding : 13px !important;
+		text-align:center !important;
+		border-right:0px;
+		background-color:white;
+	}
+	
+	.calc_tb2 td {
+		padding : 10px !important;
+	}
+
+	.insert_style_1 .qa {
+		text-align:left !important;
+		background-color : #ffffff !important;
+		border-bottom:0px;
+		padding-bottom:5px !important;
+	}
+	
+	.insert_style_1 td span{
+		text-align:left !important;
+		display:inline-block;
+	}
+	
+	.insert_style_1 #expectAmt, #pastAmt td {
+		text-align:right;
+	}
+	
+	.tCenter {
+		text-align:center !important;
+	}
+	
+	.tBottom {
+		padding-bottom:10px !important; 
+	}
+	
+	.d_chk2 p {
+		margin-bottom:0px;
+	}
+	
+	.bGrey { 
+		border-right:1px solid #c6c6c6 !important;
+	}
+</style>
+
+<script type="text/javascript">
+	$(document).ready(function() {
+		var payCalc = {
+				
+			payCalcForm : $("#payCalcForm"),
+				
+			childManAge : [],
+			childBirth : [],
+			childAdultDt : [],
+			
+			init : function() {
+				var that = this;
+				that.bindEvent();
+				that.initMM();
+				
+				$("tr[name=giveArea]").css("display","none");
+			},
+			
+			bindEvent : function() {
+				var that = this;
+				
+				$("#todayDt, #giveDt, #giveDelayDt, #childBirthDt").datepicker({
+					changeYear: true,
+					changeMonth: true,
+					showMonthAfterYear: true,
+					monthNames : ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'], 
+					monthNamesShort : ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'], 
+					dayNames : ['일', '월', '화', '수', '목', '금', '토'],
+					dayNamesShort : ['일', '월', '화', '수', '목', '금', '토'],
+					dayNamesMin : ['일', '월', '화', '수', '목', '금', '토'],
+					dateFormat:'yy-mm-dd',
+		            showOn: "button",      
+		            yearRange : "-20:+1",
+		    		buttonImage: "/images/admin/contents/calendar2.png"
+				});
+				
+				$("#startBtn").click(function(){
+					$("#calcIntro").css("display","none");
+					$("#calcMain").css("display","block");
+				});
+				
+				$("input[name=giveYn]").change(function() {
+					var chk = $("[data-group=checkArea]").find("input[type=checkbox]");
+					var pastLen = $("tr[name=pastArea]").length;
+					var chkValue = $(this).val();
+					
+					if($(this).is(":checked")) {
+						chk.not(this).prop("checked",false);
+					}
+					
+					$("div[id=resultArea]").css("display","none");
+					
+					if(chkValue == "Y" && $('input[id=giveYnY]').is(":checked")) {
+						$("tr[name=giveArea]").css("display","");
+					} else {
+						$("tr[name=giveArea]").css("display","none");
+					}
+					
+					if(!$("#giveYnY").is(":checked") && !$("#giveYnN").is(":checked")) {
+						$("div[id=resultArea]").css("display","none");
+					}
+					
+				});
+				
+				$("#childAddBtn").click(function(){
+					
+					if($("#childBirthDt").val() == "") {
+						$("#childBirthDt").focus();
+						alert("자녀의 생년월일을 선택해주세요.");
+						return false;
+					} else {
+						if(!fn_isDate($("#childBirthDt").val())){
+							$('#childBirthDt').focus();
+							return false;
+						}
+					}
+					
+					var trLen = $("input[name=cBirth]").length;
+					var ckDup = "N";
+					if(trLen > 0) {
+						$("input[name=cBirth]").each(function(index, item){
+							if(!that.compareDate2(item.value)) {
+								ckDup = "Y";
+							}
+						});
+					}
+					
+					if(ckDup == "Y") {
+						alert("동일한 자녀의 생년월일이 등록되어있습니다.");
+						return false;
+					}
+					
+					var now = new Date();
+					var birthday = $("#childBirthDt").val().replace(/-/gi,"");
+					
+					if(!that.compareDate(birthday)) {
+						$("#childBirthDt").focus();
+						alert("입력하신 생년월일이 금일보다 큽니다.");
+						return false;
+					};
+					
+					var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());			// 오늘
+					var birth = new Date(birthday.substr(0,4), birthday.substr(4,2)-1, birthday.substr(6,2));	// 생일
+					var temp =  new Date(now.getFullYear(), birth.getMonth(), birth.getDate()); 	// 올해 생일
+					var before = new Date(now.getFullYear(), now.getMonth(), 0); 	 // 지난달의 마지막날
+					
+					var year = 0;
+					var month = 0;
+					var day = 0;
+
+					if ( temp < today ) { // 생일이 지난경우
+						year = today.getFullYear() - birth.getFullYear();
+					if ( temp.getMonth() == today.getMonth() ) {
+						day = today.getDate() - temp.getDate();
+					} else {
+						month = (today.getMonth()-1) - birth.getMonth();
+						day = before.getDate() - birth.getDate() + today.getDate();
+					}
+					
+					} else if ( temp.getMonth() == today.getMonth() & temp.getDate() == today.getDate() ) { // 생일 날짜와 같은 날이면
+						year = today.getFullYear() - birth.getFullYear();
+					} else { // 생일 지나지 않았을 경우
+						year = today.getFullYear() - birth.getFullYear() - 1 ;
+						month = 12 - birth.getMonth() + (today.getMonth()-1);
+						day = before.getDate() - birth.getDate() + today.getDate();
+					}
+					
+					if ( day >= 31 ) {
+						month = month + 1;
+						day = day - 31;
+					}
+					
+					var cnt = $("tr[name=childRow]").length + 1;
+					var adultMon = (birth.getMonth()*1+1) < 10 ? "0" + (birth.getMonth()*1+1) : (birth.getMonth()*1+1) ;
+					var adultDay = birth.getDate() < 10 ? "0" + birth.getDate() : birth.getDate() ;
+					var html = "";
+					html += "<tr name='childRow' id='cr"+cnt+"\'>";
+					html += "<td class='tCenter' style='padding-bottom:10px !important;'>자녀</td>";
+					html += "<td class='tCenter' style='padding-bottom:10px !important;'>"; 
+					html += "<input type='hidden' name='cBirth' value='"+$("#childBirthDt").val()+"' />" + $("#childBirthDt").val();
+					html += "</td>";
+					html += "<td style='padding-bottom:10px !important;'>";
+					html += "<input type='hidden' name='cManAge' value='"+year+"'>";
+					html += "현재 나이 <span style='color:#535353; font-weight:800;'>만 "+year+"세</span> (" + year + "년 " + month + "개월 "+ day + "일째) 이며, "+ '</br>'
+					html += "<span style='color:#3774AC; font-weight:800;'>" + (birth.getFullYear()+19) + "년 " + (birth.getMonth()*1+1) + "월 " + birth.getDate() + "일 만 19세가 됩니다.</span>";
+					html += "</td>";
+					html += "<input type='hidden' name='adultDt' value='"+(birth.getFullYear()+19) + adultMon + adultDay + "'>";
+					html += "<td class='tCenter' style='padding-bottom:10px !important;'>";
+					html += "<button type='button' onclick=\"deleteChildRow(\'"+cnt+"\')\" id='childDelBtn' class='sch_btn' title='자녀"+cnt+"정보 삭제버튼'><span class='delete_mg'>삭제</span></button>";
+					html += "</td>";
+					html += "</tr>";
+					
+					$("#childArea").css("display","");
+					$("#childArea").after(html);
+				});
+				
+				$("#resultBtn").click(function() {
+					if($("#todayDt").val().trim() == "") {
+						$("#todayDt").focus();
+						alert("현재 날짜를 선택해주세요.");
+						return false;
+					} else {
+						if(!fn_isDate($("#todayDt").val())){
+							$('#todayDt').focus();
+							return false;
+						}
+					}
+					
+					if(!that.compareDate($("#todayDt").val())) {
+						$("#todayDt").focus();
+						alert("입력하신 생년월일이 금일보다 큽니다.");
+						return false;
+					};
+					
+					if($("#monAmt").val().trim() == "") {
+						$("#monAmt").focus();
+						alert("주고받는 양육비 금액을 입력해주세요.");
+						return false;
+					}
+					
+					if(!$("#giveYnY").is(":checked") && !$("#giveYnN").is(":checked")) {
+						$("#giveYnY").focus();
+						alert("양육비 수금여부를 확인해주세요.");
+						return false;
+					}
+					
+					if($("#giveYnY").is(":checked")) {
+						if($("#giveDt").val().trim() == "") {
+							$("#giveDt").focus();
+							alert("양육비를 받기(주기)로 한 시작일을 선택해주세요.");
+							return false;
+						} else {
+							if(!fn_isDate($("#giveDt").val())){
+								$('#giveDt').focus();
+								return false;
+							}
+						}
+
+						if($("#giveDelayDt").val().trim() == "") {
+							$("#giveDelayDt").focus();
+							alert("양육비를 못 받은(준) 시작일을 선택해주세요.");
+							return false;
+						} else {
+							if(!fn_isDate($("#giveDelayDt").val())){
+								$('#giveDelayDt').focus();
+								return false;
+							}
+						}
+					}
+					
+					if($("#incomeAp_cost").val().trim() == "") {
+						$("#incomeAp_cost").focus();
+						alert("신청인 소득을 입력해주세요.");
+						return false;
+					}
+					
+					if($("#incomeRp_cost").val().trim() == "") {
+						$("#incomeRp_cost").focus();
+						alert("피신청인 소득을 입력해주세요.");
+						return false;
+					}
+					
+					if($("tr[name=childRow]").length == 0) {
+						$("#childBirthDt").focus();
+						alert("자녀정보(생년월일)를 추가해주세요.");
+						return false;
+					}  else {
+						if(!fn_isDate($("#childBirthDt").val())){
+							$('#childBirthDt').focus();
+							return false;
+						}
+					}
+					
+					$("#resultArea").css("display","");
+					that.resultAmt();
+				});
+				
+				$("#monAmt, #incomeAp_cost, #incomeRp_cost").keyup(function(){
+					fn_comm_numberComma(this);
+				});
+			},
+			
+			diffMonth : function(sStartDate, sEndDate) {
+				var nStartMon, nEndMon;
+				
+				nStartMon = parseInt(sStartDate.substr(0,4), 10)*12 + parseInt(sStartDate.substr(4,2), 10);
+				nEndMon = parseInt(sEndDate.substr(0,4), 10)*12 + parseInt(sEndDate.substr(4,2), 10);
+				
+				return (nEndMon - nStartMon);
+			},
+			
+			diffDate : function(sStartDate, sEndDate)
+			{
+			    var vFromDate = new Date(parseInt(sEndDate.substring(0,4),  10), parseInt(sEndDate.substring(4,6)-1,  10), parseInt(sEndDate.substring(6,8), 10));
+			    var vToDate = new Date(parseInt(sStartDate.substring(0,4),  10), parseInt(sStartDate.substring(4,6)-1,  10), parseInt(sStartDate.substring(6,8), 10));
+			    
+			    return parseInt((vFromDate - vToDate)/(1000*60*60*24));
+			},
+
+			initMM : function() {
+				var dt = new Date();
+				var year = dt.getFullYear();
+				
+				for(var i=(year-20); i<=(year+20); i++) {
+					$(".year").append("<option value='"+i+"'>"+i+"년"+"</option>");
+				}
+				
+				$(".year").val(year).prop("selected",true);
+				
+				for(var i=1; i<=12; i++) {
+					if(i<10) {
+						$(".month").append("<option value='"+"0"+i+"'>"+i+"월"+"</option>");
+					} else {
+						$(".month").append("<option value='"+i+"'>"+i+"월"+"</option>");
+					}
+				}
+				
+			},
+			
+			serializeObject : function(form) {
+				var formObject = {};
+				var formArray = form.serializeArray();
+				for (var i in formArray) {
+					if (!!formArray[i].name) {
+						formObject[formArray[i].name] = formArray[i].value;
+					}
+				}
+				return formObject;
+			},
+			
+			compareDate : function(targetDt) {
+				
+				var successYn = false;
+				
+				var now = new Date();
+				var year =  now.getFullYear();
+				var mon = now.getMonth()+1 < 10 ? "0" + (now.getMonth()+1) : now.getMonth()+1; 
+				var day = now.getDate() < 10 ? "0" + now.getDate() : now.getDate();
+				var todayDt = year.toString() + mon.toString() + day.toString();
+				
+				var targetDt = targetDt.replace(/-/gi,"");
+				
+				
+				if(parseInt(targetDt) > parseInt(todayDt)) {
+					successYn = false;
+				} else {
+					successYn = true;
+				}
+				
+				return successYn;
+			},
+			
+			compareDate2 : function(targetDt) {
+				
+				var successYn = false;
+				
+				var childDt = $("#childBirthDt").val().replace(/-/gi,""); 
+				var targetDt = targetDt.replace(/-/gi,"");
+				
+				if(targetDt == childDt) {
+					successYn = false;
+				} else {
+					successYn = true;
+				}
+				
+				return successYn;
+			},
+			
+			
+			resultAmt : function() {
+				var that = this;
+				
+				var params = that.serializeObject(that.payCalcForm);
+
+				var childListCnt = $("tr[name=childRow]").length;
+				if(childListCnt > 0) {
+					var tempChildBirth = "";
+					var tempChildManAge = "";
+					var tempChildAdultDt = "";
+					
+					that.childBirth.length = 0;
+					that.childManAge.length = 0;
+					that.childAdultDt.length = 0;
+					
+					$.each($("tr[name=childRow]"), function(idx, item) {
+						that.childBirth.push(item.childNodes[1].innerText); // childBirth
+						that.childManAge.push(item.childNodes[2].children[0].value); // childManAge
+						that.childAdultDt.push(item.childNodes[3].value); // childAdultDt
+					});
+					
+					for(var i in that.childBirth) {
+						tempChildBirth += that.childBirth[i] + ",";
+					}
+					
+					for(var i in that.childManAge) {
+						tempChildManAge += that.childManAge[i] + ",";
+					}
+					
+					for(var i in that.childAdultDt) {
+						tempChildAdultDt += that.childAdultDt[i] + ",";
+					}
+
+					params.childManAge = tempChildManAge;
+					params.childBirth = tempChildBirth.replace(/-/g,"");
+					params.childAdultDt = tempChildAdultDt;
+					
+				}
+				
+				$.ajax({
+					url : "/common/childCost.do"
+					,type : 'post'
+					,data : params
+					,dataType : "json"
+					,success : function(result){
+						if (!!result["dataList"] && result["dataList"].length > 0) {	
+							var avgTotAmt = 0;
+							var apTotAmt = 0;
+							var rpTotAmt = 0;
+							var pastYn = "N";
+							var seq = 0;
+						 	var html = ""; // 예상 양육비
+						 	var html2 = ""; //과거양육비
+							$.each(result["dataList"], function (key, data) {
+								
+								html += "<tr name='expectArea'>";
+								html += "<td class='tCenter bGrey'>" + data.birthDay + "</td>";
+								html += "<td class='tCenter bGrey'>" + data.age + "세" + "</td>";
+								html += "<td>" + data.cost + "</td>";
+								html += "<td>" + data.costAp + "</td>";
+								html += "<td>" + data.costRp + "</td>";
+								html += "</tr>";
+								
+								avgTotAmt += parseInt((data.cost).replace(/,/g,""));
+								apTotAmt += parseInt((data.costAp).replace(/,/g,""));
+								rpTotAmt += parseInt((data.costRp).replace(/,/g,""));
+								
+								if(data.giveYn == "Y") {
+									var value = "";
+									var month = 0;
+									
+									pastYn = "Y";  
+									var pastMon = parseInt(data.pastMon)+1;
+									html2 += "<tr name='pastArea'>";
+									html2 += "<td class='tCenter'>";
+									html2 += "자녀" + (seq+1) + "(" + data.birthDay + ")";									
+									html2 += "</td>";
+									
+									if(data.age > 18) {
+										if(data.giveDt > data.childAdultDt) {
+											// 지급기준일보다 이전에 성년에 도달하였을경우
+											month = 0;
+											value = "0";
+										} else {
+											// 현재날짜(혹은 지급기준일)보다 성년도달일이 뒤인경우는 만 18세 기준 소득합산의 비율기준으로 계산
+											month = pastMon;
+											value = (parseInt((data.avgMaxRp).replace(/,/g,"")) * pastMon).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");	
+										}
+									} else {
+										//미성년
+										if(data.giveDt > data.todayDt) {
+											//  지급일이 금일보다 큰 경우
+											month = 0;
+											value = "0"; 
+										} else {
+											// 지급일이 금일보다 작은 경우
+											month = pastMon;
+											value = (parseInt((data.costRp).replace(/,/g,"")) * pastMon).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",");
+										}
+									}
+									html2 += "<td class='tCenter'>" + month + "개월" + "</td>";
+									html2 += "<td>" + value + "원" + "</td>";
+									html2 += "</tr>";
+									
+								}
+								
+								seq++;
+							});
+							
+						 	$("#pastHead").attr("rowspan",seq+1);
+							html += "<tr name='expectArea'>";
+							html += "<th colspan='2' class='bGrey'>총 양육비 부담액</th>";
+							html += "<td><b>" +avgTotAmt.toString().replace(/\B(?=(\d{3})+(?!\d))/g,",") + "</b></td>";
+							html += "<td><b>" +apTotAmt.toString().replace(/\B(?=(\d{3})+(?!\d))/g,",") + "</b></td>";
+							html += "<td><b>" +rpTotAmt.toString().replace(/\B(?=(\d{3})+(?!\d))/g,",") + "</b></td>";
+							html += "</tr>";
+							
+							if(pastYn == "Y") {
+								$("div[name=past2]").css("display","");
+							} else {
+								$("div[name=past2]").css("display","none");
+							}
+							
+							
+							$("tr[name=expectArea]").remove();
+							$("tr[name=pastArea]").remove();
+							$("#expectAmt").append(html);
+							$("#pastAmt").append(html2);
+						} else {
+							var htmlEmpty = "";
+							htmlEmpty += "<tr>";
+							htmlEmpty += "<td colspan='4'>조회된 결과가 없습니다.</td>";
+							htmlEmpty += "</tr>";
+						}
+					}
+				});  
+			}
+			
+			
+		};
+		
+		payCalc.init();
+		
+		/*
+		 * [2023-10-19 정지현]
+		 * 날짜 선택 아이콘 alt 적용
+		 * - 웹접근성 1차 심사 조치사항
+		 */
+		$("#todayDt, #giveDt, #giveDelayDt, #childBirthDt").each(function(){
+			var thisTitle = $(this).attr('title');
+			
+			$(this).next('button').find('img').attr('alt', thisTitle);
+		});
+		
+		/*
+		 * [2023-10-19 정지현]
+		 * 날짜 키보드 입력 시 '-' 추가
+		 * - 웹접근성 1차 심사 조치사항
+		 * - keyup 이벤트 실행 시 '-' 자동추가 하려고 하였으나 datepicker 이벤트와 충돌로 작동하지 않음
+		 *    -> focusout으로 적용
+		 */
+		$("#todayDt, #giveDt, #giveDelayDt, #childBirthDt").on("focusout", function(){
+			$(this).val(inputDtFormat($(this).val()));
+		});
+		
+		
+	});
+	
+	function deleteChildRow(cnt) {
+		$("#cr"+cnt).remove();
+		
+		if($("tr[name=childRow]").length == 0) {
+			$("#childArea").css("display","none");
+		}
+	}
+	
+	/*
+	 * [2023-10-19 정지현]
+	 * 날짜 '-' 추가
+	 */
+	function inputDtFormat(dtStr){
+		var inputDt = "";
+		if(dtStr.replace(/[0-9\-]/g, "").length == 0){
+			var numberDtStr = dtStr.replace(/-/g, ""); 
+			
+			
+			if(numberDtStr.length < 4){
+				return numberDtStr;
+			} else if(numberDtStr.length < 6){
+				inputDt += numberDtStr.substr(0,4);
+				inputDt += "-";
+				inputDt += numberDtStr.substr(4);
+			} else {
+				inputDt += numberDtStr.substr(0,4);
+				inputDt += "-";
+				inputDt += numberDtStr.substr(4, 2);
+				inputDt += "-";
+				inputDt += numberDtStr.substr(6);
+			}
+		} else {
+			inputDt = dtStr;
+		}
+		
+		inputDt = inputDt.substr(0, 10);
+		
+		return inputDt;
+	}
+	
+</script>
+
+</head>
+<body>
+
+<div id="layout">
+	
+
+
+
+
+<link href="/lib/css/redmond/jquery-ui-1.9.1.custom.min.css" rel="stylesheet" type="text/css" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy.css">
+<script type="text/javascript" src="/lib/js/niceassign.js"></script>
+
+
+	
+	<h1 id="header_h1">양육비이행관리원</h1>
+	<div id="skip_to_container">
+		<!-- skip navigation -->
+		<a href="#content">내용 바로가기</a>
+		<a href="#nav">서비스메뉴 바로가기</a>
+	</div>
+	<hr class="hide" />	
+
+	<!-- header -->
+	<div id="rn_header" role="banner">
+		<div class="header_inner">
+			<div id="logo">
+				<a href="/index.do">
+					<img src="/images/common/logo.png" alt="양육비이행관리원" />
+				</a>
+				<a href="https://www.korea.kr/govVision/" target="_blank" title="국민이 주인인 나라, 함께 행복한 대한민국(새창)" class="sub_logo">
+					<img src="/images/common/logo_sub.png" alt="국민이 주인인 나라, 함께 행복한 대한민국">
+				</a>
+			</div>
+			<div class="hd_util">
+				
+				    
+				    
+				    
+				
+				<div class="hd_korea"><img src="/images/common/logo_korea.png" alt="대체불가대한민국" /></div>
+				<div class="hd_blog">
+					<a href="https://blog.naver.com/kcsa_" target="_blank" title="블로그 바로가기(새창)">블로그</a>
+				</div>
+				<div class="hd_font_size">
+					<button type="button" class="font_size" aria-expanded="false" aria-controls="hd_font_zoom_panel" aria-haspopup="true">
+						<span class="sound_only hd_font_size_label">화면 확대 설정 열기</span>
+						<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+						<path d="M7.85742 9.08496V12.5322H9.16602V13.4404H7.85742V17.8936H6.77344V9.08496H7.85742ZM5.52344 10.0029C5.52344 12.6006 4.44922 14.876 1.50977 16.3213L0.894531 15.4814C3.04297 14.4121 4.20508 12.9082 4.42969 10.9014H1.37305V10.0029H5.52344Z" fill="#222222"/>
+						<path d="M20.876 4.51367V10.374H23.1006V11.918H20.876V19.4883H19.0332V4.51367H20.876ZM16.9082 6.07422C16.9082 10.4902 15.082 14.3584 10.085 16.8154L9.03906 15.3877C12.6914 13.5698 14.667 11.0132 15.0488 7.60156H9.85254V6.07422H16.9082Z" fill="#222222"/>
+						</svg>
+					</button>
+					<div class="hd_arrow_box" id="hd_font_zoom_panel" hidden aria-hidden="true" role="group" aria-label="화면 확대 옵션">
+						<button type="button" data-value="small" aria-pressed="false">
+							<svg width="22" height="22" viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg"> <mask id="path-1-inside-1_652_21086" fill="white"> <path d="M0 4C0 1.79086 1.79086 0 4 0H18C20.2091 0 22 1.79086 22 4V18C22 20.2091 20.2091 22 18 22H4C1.79086 22 0 20.2091 0 18V4Z"/> </mask> <path d="M4 0V1H18V0V-1H4V0ZM22 4H21V18H22H23V4H22ZM18 22V21H4V22V23H18V22ZM0 18H1V4H0H-1V18H0ZM4 22V21C2.34315 21 1 19.6569 1 18H0H-1C-1 20.7614 1.23858 23 4 23V22ZM22 18H21C21 19.6569 19.6569 21 18 21V22V23C20.7614 23 23 20.7614 23 18H22ZM18 0V1C19.6569 1 21 2.34315 21 4H22H23C23 1.23858 20.7614 -1 18 -1V0ZM4 0V-1C1.23858 -1 -1 1.23858 -1 4H0H1C1 2.34315 2.34315 1 4 1V0Z" fill="#CDD1D5" mask="url(#path-1-inside-1_652_21086)"/> <path d="M14.9395 4.48877V9.7915H17.0488V10.7583H14.9395V17.5112H13.7969V4.48877H14.9395ZM11.5703 5.89502C11.5703 9.58643 9.8418 12.9409 5.59375 15.0356L4.94922 14.1274C8.31836 12.4502 10.1494 9.94531 10.4131 6.86182H5.5498V5.89502H11.5703Z" fill="#1E2124"/> </svg>
+							작게
+						</button>
+						<button type="button" data-value="medium" class="active" aria-pressed="true">
+							<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"> <mask id="path-1-inside-1_652_21089" fill="white"> <path d="M0 4C0 1.79086 1.79086 0 4 0H20C22.2091 0 24 1.79086 24 4V20C24 22.2091 22.2091 24 20 24H4C1.79086 24 0 22.2091 0 20V4Z"/> </mask> <path d="M4 0V1H20V0V-1H4V0ZM24 4H23V20H24H25V4H24ZM20 24V23H4V24V25H20V24ZM0 20H1V4H0H-1V20H0ZM4 24V23C2.34315 23 1 21.6569 1 20H0H-1C-1 22.7614 1.23858 25 4 25V24ZM24 20H23C23 21.6569 21.6569 23 20 23V24V25C22.7614 25 25 22.7614 25 20H24ZM20 0V1C21.6569 1 23 2.34315 23 4H24H25C25 1.23858 22.7614 -1 20 -1V0ZM4 0V-1C1.23858 -1 -1 1.23858 -1 4H0H1C1 2.34315 2.34315 1 4 1V0Z" fill="#CDD1D5" mask="url(#path-1-inside-1_652_21089)"/> <path d="M16.4668 4.62061V10.6304H18.8574V11.7261H16.4668V19.3794H15.1719V4.62061H16.4668ZM12.6484 6.21436C12.6484 10.3979 10.6895 14.1997 5.875 16.5737L5.14453 15.5444C8.96289 13.6436 11.0381 10.8047 11.3369 7.31006H5.8252V6.21436H12.6484Z" fill="#1E2124"/> </svg>
+							보통
+						</button>
+						<button type="button" data-value="slightly_large" aria-pressed="false">
+							<svg width="26" height="26" viewBox="0 0 26 26" fill="none" xmlns="http://www.w3.org/2000/svg"> <mask id="path-1-inside-1_652_21092" fill="white"> <path d="M0 4C0 1.79086 1.79086 0 4 0H22C24.2091 0 26 1.79086 26 4V22C26 24.2091 24.2091 26 22 26H4C1.79086 26 0 24.2091 0 22V4Z"/> </mask> <path d="M4 0V1H22V0V-1H4V0ZM26 4H25V22H26H27V4H26ZM22 26V25H4V26V27H22V26ZM0 22H1V4H0H-1V22H0ZM4 26V25C2.34315 25 1 23.6569 1 22H0H-1C-1 24.7614 1.23858 27 4 27V26ZM26 22H25C25 23.6569 23.6569 25 22 25V26V27C24.7614 27 27 24.7614 27 22H26ZM22 0V1C23.6569 1 25 2.34315 25 4H26H27C27 1.23858 24.7614 -1 22 -1V0ZM4 0V-1C1.23858 -1 -1 1.23858 -1 4H0H1C1 2.34315 2.34315 1 4 1V0Z" fill="#CDD1D5" mask="url(#path-1-inside-1_652_21092)"/> <path d="M17.9902 4.75244V11.4692H20.6621V12.6938H17.9902V21.2476H16.543V4.75244H17.9902ZM13.7227 6.53369C13.7227 11.2095 11.5332 15.4585 6.15234 18.1118L5.33594 16.9614C9.60352 14.8369 11.9229 11.6641 12.2568 7.7583H6.09668V6.53369H13.7227Z" fill="#1E2124"/> </svg>
+							조금 크게
+						</button>
+						<button type="button" data-value="large" aria-pressed="false">
+							<svg width="28" height="28" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg"> <mask id="path-1-inside-1_652_21095" fill="white"> <path d="M0 4C0 1.79086 1.79086 0 4 0H24C26.2091 0 28 1.79086 28 4V24C28 26.2091 26.2091 28 24 28H4C1.79086 28 0 26.2091 0 24V4Z"/> </mask> <path d="M4 0V1H24V0V-1H4V0ZM28 4H27V24H28H29V4H28ZM24 28V27H4V28V29H24V28ZM0 24H1V4H0H-1V24H0ZM4 28V27C2.34315 27 1 25.6569 1 24H0H-1C-1 26.7614 1.23858 29 4 29V28ZM28 24H27C27 25.6569 25.6569 27 24 27V28V29C26.7614 29 29 26.7614 29 24H28ZM24 0V1C25.6569 1 27 2.34315 27 4H28H29C29 1.23858 26.7614 -1 24 -1V0ZM4 0V-1C1.23858 -1 -1 1.23858 -1 4H0H1C1 2.34315 2.34315 1 4 1V0Z" fill="#CDD1D5" mask="url(#path-1-inside-1_652_21095)"/> <path d="M19.5176 4.88428V12.3081H22.4707V13.6616H19.5176V23.1157H17.918V4.88428H19.5176ZM14.8008 6.85303C14.8008 12.021 12.3809 16.7173 6.43359 19.6499L5.53125 18.3784C10.248 16.0303 12.8115 12.5234 13.1807 8.20654H6.37207V6.85303H14.8008Z" fill="#1E2124"/> </svg>
+							크게
+						</button>
+						<button type="button" data-value="largest" aria-pressed="false">
+							<svg width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg"> <mask id="path-1-inside-1_652_21098" fill="white"> <path d="M0 4C0 1.79086 1.79086 0 4 0H26C28.2091 0 30 1.79086 30 4V26C30 28.2091 28.2091 30 26 30H4C1.79086 30 0 28.2091 0 26V4Z"/> </mask> <path d="M4 0V1H26V0V-1H4V0ZM30 4H29V26H30H31V4H30ZM26 30V29H4V30V31H26V30ZM0 26H1V4H0H-1V26H0ZM4 30V29C2.34315 29 1 27.6569 1 26H0H-1C-1 28.7614 1.23858 31 4 31V30ZM30 26H29C29 27.6569 27.6569 29 26 29V30V31C28.7614 31 31 28.7614 31 26H30ZM26 0V1C27.6569 1 29 2.34315 29 4H30H31C31 1.23858 28.7614 -1 26 -1V0ZM4 0V-1C1.23858 -1 -1 1.23858 -1 4H0H1C1 2.34315 2.34315 1 4 1V0Z" fill="#CDD1D5" mask="url(#path-1-inside-1_652_21098)"/> <path d="M21.5684 4.14795V12.9858H25.084V14.5972H21.5684V25.8521H19.6641V4.14795H21.5684ZM15.9531 6.4917C15.9531 12.644 13.0723 18.2349 5.99219 21.7261L4.91797 20.2124C10.5332 17.417 13.585 13.2422 14.0244 8.10303H5.91895V6.4917H15.9531Z" fill="#1E2124"/> </svg>
+							가장 크게
+						</button>
+						<button type="button" data-value="reset" class="hd_arrow_reset">
+							<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M10.0371 2.1665C12.82 2.1665 15.2658 3.60394 16.666 5.77295V3.3335C16.666 2.96541 16.964 2.66668 17.332 2.6665C17.7002 2.6665 17.999 2.96531 17.999 3.3335V7.50049C17.9988 7.86853 17.7001 8.1665 17.332 8.1665H13.166C12.7979 8.1665 12.4992 7.86853 12.499 7.50049C12.499 7.1323 12.7978 6.8335 13.166 6.8335H15.749C14.6306 4.84528 12.4926 3.50049 10.0371 3.50049C6.4216 3.5006 3.49707 6.41422 3.49707 10.0005C3.49729 13.5865 6.42174 16.5004 10.0371 16.5005C13.3181 16.5005 16.0322 14.0994 16.5049 10.9751C16.5601 10.6112 16.8997 10.3605 17.2637 10.4155C17.6275 10.4706 17.878 10.8105 17.8232 11.1743C17.2526 14.9462 13.9818 17.8335 10.0371 17.8335C5.6924 17.8334 2.16428 14.3299 2.16406 10.0005C2.16406 5.67081 5.69227 2.16662 10.0371 2.1665Z" fill="#33363D"/> </svg>
+							초기화
+						</button>
+					</div>
+					<span class="sound_only hd_font_size_live" aria-live="polite"></span>
+				</div>
+				<div class="hd_lang">
+					<a href="/eng">EN</a>
+				</div>
+				<div class="hd_links">
+					
+						
+						
+							<div class="item"><a href="/lay1/program/S1T2C4/login.do">로그인</a></div>
+							<div class="item"><a href="/lay1/program/S1T2C3/agree.do">회원가입</a></div>
+						
+					
+				</div>
+			</div>
+			<div class="hd_menu">
+				<ul id="nav" aria-label="주요 메뉴">
+					<li><a href="javascript:;" class="gnb_menu_link" data-gnb-index="0" aria-haspopup="true" aria-expanded="false" aria-controls="hd_sub_menu_layer">양육비 이행확보 지원</a></li>
+<li><a href="javascript:;" class="gnb_menu_link" data-gnb-index="1" aria-haspopup="true" aria-expanded="false" aria-controls="hd_sub_menu_layer">선지급</a></li>
+<li><a href="javascript:;" class="gnb_menu_link" data-gnb-index="2" aria-haspopup="true" aria-expanded="false" aria-controls="hd_sub_menu_layer">알림공간</a></li>
+<li><a href="javascript:;" class="gnb_menu_link" data-gnb-index="3" aria-haspopup="true" aria-expanded="false" aria-controls="hd_sub_menu_layer">정보공간</a></li>
+<li><a href="javascript:;" class="gnb_menu_link" data-gnb-index="4" aria-haspopup="true" aria-expanded="false" aria-controls="hd_sub_menu_layer">소통·참여</a></li>
+<li><a href="javascript:;" class="gnb_menu_link" data-gnb-index="5" aria-haspopup="true" aria-expanded="false" aria-controls="hd_sub_menu_layer">CSA 소개</a></li>
+
+				</ul>
+			</div>
+			<div class="hd_buttons">
+				<span class="hd_korea_mobile"><img src="/images/common/logo_korea.png" alt="대체불가대한민국" /></span>			
+				<a href="https://blog.naver.com/kcsa_" target="_blank" title="블로그 바로가기(새창)" class="hd_btn_blog">
+					<span class="sound_only">블로그</span>
+				</a>
+				<button type="button" id="btn_hd_search_open" aria-expanded="false" aria-controls="hd_search_layer" aria-haspopup="dialog">
+					<span class="sound_only">검색</span>
+					<svg class="pc_only" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<path d="M30 30L25.1667 25.1667M27.7778 18.8889C27.7778 23.7981 23.7981 27.7778 18.8889 27.7778C13.9797 27.7778 10 23.7981 10 18.8889C10 13.9797 13.9797 10 18.8889 10C23.7981 10 27.7778 13.9797 27.7778 18.8889Z" stroke="#222222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+					</svg>
+					<svg class="mobile_only" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<path d="M19 19L15.6167 15.6167M17.4444 11.2222C17.4444 14.6587 14.6587 17.4444 11.2222 17.4444C7.78578 17.4444 5 14.6587 5 11.2222C5 7.78578 7.78578 5 11.2222 5C14.6587 5 17.4444 7.78578 17.4444 11.2222Z" stroke="#222222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+					</svg>
+				</button>
+				<a href="/lay1/program/S1T6C7/sitemap/intro.do" class="hd_btn_allmenu hd_btn_allmenu--pc">
+					<span class="sound_only">사이트맵</span>
+					<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+					<path d="M8 20H32M8 11H28M8 29H24" stroke="#222222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+					</svg>
+				</a>
+				<button type="button" id="btn_hd_mobile_menu" class="hd_btn_allmenu hd_btn_allmenu--mo" aria-expanded="false" aria-controls="hd_mobile_menu_layer" aria-haspopup="true">
+					<span class="hd_btn_allmenu__label sound_only">전체메뉴 열기</span>
+					<svg class="hd_btn_allmenu__icon hd_btn_allmenu__icon--open" width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+					<path d="M8 20H32M8 11H28M8 29H24" stroke="#222222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+					</svg>
+					<svg class="hd_btn_allmenu__icon hd_btn_allmenu__icon--close" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+					<path d="M6 18.3799L18 6.37988" stroke="#222222" stroke-width="2" stroke-linecap="round"/>
+					<path d="M18 18.3799L6 6.37988" stroke="#222222" stroke-width="2" stroke-linecap="round"/>
+					</svg>
+				</button>
+			</div>
+		</div>
+	</div>
+	<div class="hd_search hd_layer" id="hd_search_layer" role="dialog" aria-modal="true" aria-labelledby="hd_search_title" hidden>
+		<div class="hd_search_inner">
+			<div class="hd_search_content">
+				<h3 id="hd_search_title" class="sound_only">통합검색</h3>
+				<form action="/lay3/program/S1T1C1026/total/search.do" 
+      				method="get" name="searchFrm" id="headerSearchFrm">
+      				<input type="hidden" id="locationTitle" name="title" 	value="" />
+				    <input type="hidden" id="locationUrl" 	name="url" 		value="" />
+				    <input type="hidden" id="job" 			name="job" 		value="검색" />
+				    <input type="hidden" id="queryString" 	name="params" 	value="" />
+				    
+					<label for="hd_search_input" class="sound_only">검색어</label>
+					<div class="input">
+						<input type="text" placeholder="검색어를 입력해주세요." id="hd_search_input" name="keyword" maxlength="50">
+					</div>
+					<button type="button" id="headerSearch">검색</button>
+				</form>
+				<div class="favorit_keyword" id="hdFavoritKeyword">
+					<div class="tit">추천 검색어</div>
+					<div class="controls">
+						<button type="button" class="slide_control_prev">
+							<span class="sound_only">이전</span>
+							<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M11 14L5 8.00013L11 2" stroke="#222222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+						</button>
+						<button type="button" class="slide_control_next">
+							<span class="sound_only">다음</span>
+							<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M5 14L11 8.00013L5 2" stroke="#222222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+						</button>
+					</div>
+					<div class="swiper-container">
+						<div class="swiper-wrapper">
+							<div class="swiper-slide"> <a href="javascript:;"> #양육비 이행금액 등록 </a> </div>
+							<div class="swiper-slide"> <a href="javascript:;"> #양육비 선지급 </a> </div>
+							<div class="swiper-slide"> <a href="javascript:;"> #양육비 신청서</a> </div>
+							<div class="swiper-slide"> <a href="javascript:;"> #행정 </a> </div>
+							<div class="swiper-slide"> <a href="javascript:;"> #법률 </a> </div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<button type="button" id="btn_search_close">
+				<span class="sound_only">통합검색 </span><span>닫기</span>
+				<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"> <line x1="1" y1="-1" x2="13.9849" y2="-1" transform="matrix(0.707084 0.70713 -0.707084 0.70713 2 3.40234)" stroke="#EE4F28" stroke-width="2" stroke-linecap="round"/> <line x1="1" y1="-1" x2="13.9849" y2="-1" transform="matrix(0.707 -0.707214 -0.707 -0.707214 2 12.5977)" stroke="#EE4F28" stroke-width="2" stroke-linecap="round"/> </svg>
+			</button>
+		</div>
+		<span class="hd_layer_bg" role="presentation"></span>
+	</div>
+	<div class="hd_sub_menu hd_layer" id="hd_sub_menu_layer" role="region" aria-label="주요 메뉴 하위 링크" hidden>
+		<div class="hd_sub_menu_inner">
+			<div class="hd_sub_menu_content">
+				<h3 id="hd_sub_menu_heading" class="sound_only">서브메뉴</h3>
+									<div class="sub_menu_box is-active" id="gnb_panel_0" data-gnb-panel="0" role="group" aria-labelledby="gnb_title_0" aria-hidden="false">
+					<div class="title">
+						<div class="inner">
+							<h3 id="gnb_title_0">양육비<br/>이행확보 지원</h3>
+							<p>안전한 양육환경 조성을 위해<br/> 최선을 다하겠습니다.</p>
+						</div>
+					</div>
+					<div class="ul_wrap">
+						<ul>
+							<li>
+								<a href="/lay1/S1T8C9/contents.do">양육비 이행확보 지원이란?</a>
+							</li>
+							<li>
+								<a href="/lay1/S1T8C10/sublink.do">이용안내</a>
+								<ul>
+									<li><a href="/lay1/S1T10C11/contents.do">지원대상</a></li>
+									<li><a href="/lay1/S1T10C12/contents.do">지원 신청 방법</a></li>
+									<li><a href="/lay1/S1T10C13/contents.do">제출서류</a></li>
+								</ul>
+							</li>
+							<li>
+								<a href="/lay1/S1T8C14/sublink.do">자가점검</a>
+								<ul>
+									<li><a href="/lay1/program/S1T14C98/selfdiagnosis/intro.do">양육비 이행확보 지원</a></li>
+									<li><a href="/lay1/program/S1T14C125/selfdiagnosis/supportCalc.do">양육비 계산기</a></li>
+								</ul>
+							</li>
+							<li>
+								<a href="/lay1/S1T8C15/sublink.do">사업안내</a>
+								<ul>
+									<li><a href="/lay1/S1T15C16/contents.do">법률지원</a></li>
+									<li><a href="/lay1/S1T15C17/contents.do">추심지원</a></li>
+									<li><a href="/lay1/S1T15C121/contents.do">제재조치</a></li>
+									<li><a href="/lay1/S1T15C19/contents.do">상담지원</a></li>
+									<li><a href="/lay1/S1T15C20/contents.do">양육지원</a></li>
+									<li><a href="/lay1/S1T15C120/contents.do">조사정보지원</a></li>
+								</ul>
+							</li>
+							<li>
+								<a href="/lay1/S1T8C23/sublink.do">지원신청</a>
+								<ul>
+									<li><a href="/lay1/program/S1T23C24/part/part_01_01.do">양육비 이행확보 지원신청</a></li>
+									<li><a href="/lay1/program/S1T23C131/support/sanctionsSupp.do">제재조치 신청</a></li>
+									<li><a href="/lay1/S1T23C26/contents.do">서식다운로드</a></li>
+								</ul>
+							</li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="sub_menu_box" id="gnb_panel_1" data-gnb-panel="1" role="group" aria-labelledby="gnb_title_1" aria-hidden="true">
+					<div class="title">
+						<div class="inner">
+							<h3 id="gnb_title_1">선지급</h3>
+							<p>선지급제를 통해 가정과 자녀에게<br/> 안전한 환경을 제공합니다.</p>
+						</div>
+					</div>
+					<div class="ul_wrap">
+						<ul>
+							<li>
+								<a href="/lay1/S1T133C134/sublink.do">사업안내</a>
+								<ul>
+									<li><a href="/lay1/S1T134C136/contents.do">선지급제 안내</a></li>
+									<li><a href="/lay1/bbs/S1T134C137/E/13/list.do">FAQ</a></li>
+									<li><a href="/lay1/program/S1T43C44/part/part_02_01.do">온라인 상담 안내</a></li>
+									<li><a href="/lay1/S1T134C146/contents.do">제출서류</a></li>
+								</ul>
+							</li>
+							<li>
+								<a href="/lay1/S1T133C135/sublink.do">지원신청</a>
+								<ul>
+									<li><a href="/lay1/program/S1T135C138/part/part_01_03.do">양육비 선지급제 지원신청</a></li>
+									<li><a href="/lay1/S1T135C139/contents.do">서식 다운로드</a></li>
+								</ul>
+							</li>
+							<li>
+								<a href="/lay1/S1T133C173/sublink.do">자가점검</a>
+								<ul>
+									<li><a href="/lay1/program/S1T173C174/selfdiagnosis/advancePayDg.do">선지급 신청 지원</a></li>
+								</ul>
+							</li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="sub_menu_box" id="gnb_panel_2" data-gnb-panel="2" role="group" aria-labelledby="gnb_title_2" aria-hidden="true">
+					<div class="title">
+						<div class="inner">
+							<h3 id="gnb_title_2">알림공간</h3>
+							<p>주요 알림·공지·안내를<br/> 한곳에서 확인하세요.</p>
+						</div>
+					</div>
+					<div class="ul_wrap">
+						<ul>
+							<li>
+								<a href="/lay1/program/S1T27C28/front/board.do?sa=list&amp;bid=1">공지사항</a>
+							</li>
+							<li>
+								<a href="/lay1/program/S1T27C29/front/board.do?sa=list&amp;bid=2">보도자료</a>
+							</li>
+							<li>
+								<a href="/lay1/program/S1T27C129/front/board.do?sa=list&amp;bid=11">채용정보</a>
+							</li>
+							<li>
+								<a href="/lay1/program/S1T27C130/front/board.do?sa=list&amp;bid=12">입찰정보</a>
+							</li>
+							<li>
+								<a href="/lay1/program/S1T27C32/front/photo_board.do?sa=list&amp;bid=3&amp;val6=2">포토갤러리</a>
+							</li>
+							<li>
+								<a href="/lay1/S1T27C35/sublink.do">홍보자료</a>
+								<ul>
+									<li><a href="/lay1/program/S1T35C37/front/photo_board.do?sa=list&amp;bid=10&amp;val6=1">홍보영상</a></li>
+									<li><a href="/lay1/bbs/S1T35C85/H/9/list.do">카드뉴스</a></li>
+								</ul>
+							</li>
+							<li>
+								<a href="/lay1/program/S1T27C123/meetings/openNameList.do">명단공개</a>
+							</li>
+							<li>
+								<a href="/lay1/program/S1T27C124/meetings/publicNotice.do">공시송달</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="sub_menu_box" id="gnb_panel_3" data-gnb-panel="3" role="group" aria-labelledby="gnb_title_3" aria-hidden="true">
+					<div class="title">
+						<div class="inner">
+							<h3 id="gnb_title_3">정보공간</h3>
+							<p>양육비·이행관련<br/> 정보를 제공합니다.</p>
+						</div>
+					</div>
+					<div class="ul_wrap">
+						<ul>
+							<li>
+								<a href="/lay1/program/S1T39C40/front/board.do?sa=list&amp;bid=5">자료실</a>
+							</li>
+							<li>
+								<a href="/lay1/S1T39C41/contents.do">관계 법령</a>
+							</li>
+							<li>
+								<a href="/lay1/S1T39C42/contents.do">관련 사이트</a>
+							</li>
+							<li>
+								<a href="/lay1/S1T39C167/sublink.do">사업실명제</a>
+								<ul>
+									<li><a href="/lay1/S1T167C168/contents.do">사업실명제의 개요</a></li>
+									<li><a href="/lay1/program/S1T167C169/front/board.do?sa=list&amp;bid=14">사업실명제 대상사업</a></li>
+								</ul>
+							</li>
+							<li>
+								<a href="/lay1/S1T39C170/sublink.do">공공데이터</a>
+								<ul>
+									<li><a href="/lay1/S1T170C171/contents.do">공공데이터개방</a></li>
+								</ul>
+							</li>
+							<li>
+								<a href="/lay1/program/S1T39C175/front/board.do?sa=list&bid=17">사전정보공표</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="sub_menu_box" id="gnb_panel_4" data-gnb-panel="4" role="group" aria-labelledby="gnb_title_4" aria-hidden="true">
+					<div class="title">
+						<div class="inner">
+							<h3 id="gnb_title_4">소통·참여</h3>
+							<p>의견을 나누고<br/> 함께 참여해 주세요.</p>
+						</div>
+					</div>
+					<div class="ul_wrap">
+						<ul>
+							<li>
+								<a href="/lay1/program/S1T43C44/part/part_02_01.do">온라인 상담</a>
+							</li>
+							<li>
+								<a href="/lay1/program/S1T43C45/front/my_minwon.do">온라인 상담 답변</a>
+							</li>
+							<li>
+								<a href="/lay1/program/S1T43C46/visit/visitWrite.do">방문상담 예약</a>
+							</li>
+							<li>
+								<a href="/lay1/program/S1T43C47/visit/visitList.do">방문상담 예약 조회</a>
+							</li>
+							<li>
+								<a href="/lay1/program/S1T43C126/visit/visitSignWrite.do">수어통역상담 예약</a>
+							</li>
+							<li>
+								<a href="/lay1/program/S1T43C127/visit/signLangList.do">수어통역상담 예약 조회</a>
+							</li>
+							<li>
+								<a href="/lay1/bbs/S1T43C48/E/6/list.do">자주 묻는 질문</a>
+							</li>
+							<li>
+								<a href="/lay1/S1T43C162/contents.do">신고센터</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="sub_menu_box" id="gnb_panel_5" data-gnb-panel="5" role="group" aria-labelledby="gnb_title_5" aria-hidden="true">
+					<div class="title">
+						<div class="inner">
+							<h3 id="gnb_title_5">CSA 소개</h3>
+							<p>양육비이행관리원을<br/> 소개합니다.</p>
+						</div>
+					</div>
+					<div class="ul_wrap">
+						<ul>
+							<li>
+								<a href="/lay1/S1T56C57/contents.do">인사말</a>
+							</li>
+							<li>
+								<a href="/lay1/program/S1T56C61/staff/org_chart/list.do">조직구성</a>
+							</li>
+							<li>
+								<a href="/lay1/S1T56C147/sublink.do">브랜드소개</a>
+								<ul>
+									<li><a href="/lay1/S1T147C148/contents.do">CI</a></li>
+									<li><a href="/lay1/S1T147C149/contents.do">마스코트</a></li>
+								</ul>
+							</li>
+							<li>
+								<a href="/lay1/program/S1T56C63/location/location.do">오시는길</a>
+							</li>
+							<li>
+								<a href="/lay1/S1T56C154/sublink.do">윤리경영</a>
+								<ul>
+									<li><a href="/lay1/S1T154C166/contents.do">윤리헌장</a></li>
+									<li><a href="/lay1/S1T154C156/contents.do">윤리강령</a></li>
+									<li><a href="/lay1/S1T154C157/contents.do">임직원 행동강령</a></li>
+									<li><a href="/lay1/S1T154C158/contents.do">임원 직무청렴계약 운영규정</a></li>
+								</ul>
+							</li>
+							<li>
+								<a href="/lay1/S1T56C163/contents.do">설립목적 및 주요업무</a>
+							</li>
+							<li>
+								<a href="/lay1/S1T56C164/contents.do">연혁</a>
+							</li>
+						</ul>
+					</div>
+				</div>
+
+
+			</div>
+		</div>
+		<span class="hd_layer_bg" role="presentation"></span>
+	</div>
+	
+	<div id="dialog-confirm" title= "로그인 연장" style="display:none;">
+		<p>
+			<span class="ui-icon ui-icon-alert" style="float:left; margin:0 7px 20px 0;"></span>
+			<span id="confirm-msg"></span>
+		</p>
+	</div>
+	
+<script type="text/javascript">	
+	var timer = 3599; // 60분 (3600초 - 1)
+	//var timer = 599;	//로그인 유지 시간 1당 1초 30분 => 10분 수정
+	
+	// 로그인 세션 남은 시간 설정
+	$(function(){
+		if("" != null && "" != "") {
+			//로그인 시간 감소 
+			setInterval(function() {
+				var minutes = parseInt(timer / 60 % 60, 10);
+				var seconds = parseInt(timer % 60, 10);
+				        
+				minutes = minutes < 10 ? "0" + minutes : minutes;
+				seconds = seconds < 10 ? "0" + seconds : seconds;
+				        
+				$('#time_count').html("남은시간 " + minutes + ":" + seconds);
+					if(timer == 179){	//3분남을 시 연장 알림창.						
+						confirm_login_add();						
+				}
+						
+				if(timer == 0){
+					location.href = "/logout.do";
+					alert("일정시간동안 사용하지 않아 로그아웃되었습니다.\n계속 이용을 원하시면 로그인 하시기 바랍니다.");						
+				}
+						
+				timer = timer - 1;	//-1초
+						
+			}, 1000); // 1초마다 반복			
+		}
+	});
+	
+	$(document).ready(function(){
+		var title = "";
+		var locationUrl = location.pathname + location.search;
+		
+		// 검색 결과 화면은 이전 검색 주소가 중첩되므로 경로만 사용
+		if (location.pathname.indexOf('/total/search.do') > -1) {
+			locationUrl = location.pathname;
+		}
+		
+		$(".page_location > li").each(function(index) {
+			var menuText = $(this).text().trim().replace(/\n|\t/gim, '');
+			
+			// 첫 번째 '홈'은 제외
+	        if (index === 0) {
+	            return true;
+	        }
+	
+	        var menuText = $(this).find("a").first().text();
+
+	        menuText = $.trim(menuText).replace(/\n|\t| /gim, '');
+
+	        // 빈 값이면 제외
+	        if (menuText === "") {
+	            return true;
+	        }
+
+	        if (title === "") {
+	            title = menuText;
+	        } else {
+	            title += " > " + menuText;
+	        }
+	    });
+		
+		if(title == ""){
+			$('#locationTitle').val("메인");
+		}else{
+			$('#locationTitle').val(title);	
+		}
+			
+		$('#locationUrl').val(locationUrl);
+	});
+	
+	// 로그인 연장
+	$(document).on('click', '#login_extend', function() {
+		confirm_login_add();
+	});
+	
+	// header 검색
+    $('#headerSearch').on('click', function() {
+        var keyword = $.trim($('#hd_search_input').val());
+
+        if (keyword === '') {
+            alert('검색어를 입력해주세요.');
+            $('#hd_search_input').focus();
+            return false;
+        }
+
+        $('#headerSearchFrm').submit();
+    });
+	
+    $(document).on('click', '#hdFavoritKeyword .swiper-slide a', function(e) {
+        e.preventDefault();
+
+        var keyword = $(this).text().replace('#', '').trim();
+
+        $('#hd_search_input').val(keyword);
+        $('#headerSearchFrm').submit();
+    });
+	
+	// 로그인 연장 팝업 오픈
+	function confirm_login_add(){
+		var msg = "로그인 시간을 연장하시겠습니까?";
+		jQuery("#confirm-msg").text(msg);
+		jQuery("#dialog-confirm").dialog({					
+			resizable: false,
+			height:250,
+			width:400,
+			modal: true,
+			buttons: {
+				"확인": function() {
+					timer = 3600;                               //여기에 확인 눌렀을때 실행되는 event 정의 하면됨.
+					jQuery( this ).dialog( "close" );
+				},
+				"취소": function() {
+					jQuery( this ).dialog( "close" );				
+				}
+			}
+		});
+		
+		$('.ui-dialog .ui-dialog-titlebar-close').html('<span class="ui-button-icon ui-icon ui-icon-closethick"></span> <span class="ui-button-icon-space"> </span>');
+	}
+</script>
+	
+  	
+ <!-- <script type="text/javascript">
+  	
+  	var isKeyboard = false;
+  	var timer = 3599; // 60분 (3600초 - 1)
+  	//var timer = 599;	//로그인 유지 시간 1당 1초 30분 => 10분 수정
+  	
+		$(function(){
+			var zoom = 100;
+			var max = 200;
+			var min = 80;
+			$("#browser_plus").on("click", function(e){
+				e.preventDefault();
+				if(zoom>=max){
+					alert('최대 확대입니다.');
+					return;
+				}else{
+					$("body").css("zoom", (zoom+=20)+"%");
+				}
+			});
+			$("#browser_minus").on("click", function(e){
+				e.preventDefault();
+				if(min>=zoom){
+					alert('최소 확대입니다.');
+					return;
+				}else{
+					$("body").css("zoom", (zoom-=20)+"%");
+				}
+			});
+			var windowWidth = $( window ).width();
+//			   if(windowWidth <= 1100) {
+//				   $("#header_logo img").css('width', '30%');
+//				 } else {
+//					$("#header_logo img").css('width', '');
+//				 }
+
+			if("" != null && "" != "") {
+				
+				//로그인 시간 감소 
+				setInterval(function() {
+					
+					var minutes = parseInt(timer / 60 % 60, 10);
+			        var seconds = parseInt(timer % 60, 10);
+			        
+			        minutes = minutes < 10 ? "0" + minutes : minutes;
+			        seconds = seconds < 10 ? "0" + seconds : seconds;
+			        
+					$('#time_count').html("남은시간 " + minutes + ":" + seconds);
+					
+					if(timer == 179){	//3분남을 시 연장 알림창.						
+						confirm_login_add();						
+					}
+					
+			 		if(timer == 0){
+			 			location.href = "/logout.do";
+						alert("일정시간동안 사용하지 않아 로그아웃되었습니다.\n계속 이용을 원하시면 로그인 하시기 바랍니다.");						
+					}
+					
+					timer = timer - 1;	//-1초
+					
+				}, 1000); // 1초마다 반복			
+			}
+			
+			function confirm_login_add(){
+				
+				var msg = "로그인 시간을 연장하시겠습니까?";
+				jQuery("#confirm-msg").text(msg);
+				jQuery("#dialog-confirm").dialog({					
+					resizable: false,
+					height:250,
+					width:400,
+					modal: true,
+					buttons: {
+						"확인": function() {
+							timer = 3600;                               //여기에 확인 눌렀을때 실행되는 event 정의 하면됨.
+							jQuery( this ).dialog( "close" );
+						},
+						"취소": function() {
+							jQuery( this ).dialog( "close" );				
+						}
+					}
+				});
+				
+				$('.ui-dialog .ui-dialog-titlebar-close').html('<span class="ui-button-icon ui-icon ui-icon-closethick"></span> <span class="ui-button-icon-space"> </span>');
+				
+			}
+		});
+		
+		$( window ).resize(function() {
+// 			   창크기 변화 감지
+// 			   var windowWidth = $( window ).width();
+// 			   if(windowWidth <= 1100) {
+// 				   $("#header_logo img").css('width', '30%');
+// 				 } else {
+// 					$("#header_logo img").css('width', '');
+// 				 }
+			});
+		
+		// 키보드 사용 감지
+		$(document).on("keydown", function (e) {
+			if (e.key === "Tab") {
+				isKeyboard = true;
+			}
+		});
+
+		// 마우스 사용 감지
+		$(document).on("mousedown", function () {
+			isKeyboard = false;
+		});
+		
+		$("#header_logo").on({
+			focus : function(){
+				if (isKeyboard) {
+					$(this).css("border", "2px solid black");
+				}
+			}, 
+			blur : function(){
+				$(this).css("border", "");
+			}
+		});
+
+	</script>
+	
+	<script type="text/javascript">
+		var 
+			scale = 1,
+			max = 1.4,
+			min = 0.8
+		;
+		
+		function zoomIn() {
+			if (scale >= max) {
+				alert('최대 확대입니다.');
+				return false;
+			}
+			scale *= 1.2;
+			zoom();
+		}
+		
+		function zoomOut() {
+			if(min >= scale){
+				alert('최소 확대입니다.');
+				return false;
+			}
+			scale /= 1.2;
+			zoom();
+		}
+		
+		function zoom() {
+			document.body.style.zoom = scale;
+			
+			document.body.style.webkitTransform = 'scale('+scale+')';  // Webkit
+			document.body.style.webkitTransformOrigin = '0 0';
+			document.body.style.MozTransform = 'scale('+scale+')';  // Mozilla(firefox)
+			document.body.style.MozTransformOrigin = '0 0';
+			document.body.style.OTransform = 'scale('+scale+')';  // Opera
+			document.body.style.OTransformOrigin = '0 0';		
+		}
+	</script>
+	
+	 
+<script type="text/javascript">
+$(document).ready(function(){
+	//if($.inArray(location.pathname, ["/index.do"]) < 0){
+		var title_length = $(".nav>ul>li").length;
+		var title = "";
+		var locationurl = location.pathname+location.search;
+		for(var i =  1; i < title_length; i++){
+			if(i == 1 ){
+				title += $(".nav>ul>li:eq("+i+")").text().trim().replace(/\n|\t| /gim, '');
+			}else{
+				title += " > " +  $(".nav>ul>li:eq("+i+")").text().trim().replace(/\n|\t| /gim, '');
+			}
+		}
+		if(title == ""){
+			$('#locationTitle').val("메인");
+		}else{
+			$('#locationTitle').val(title);	
+		}
+		
+		//var queryString = $("form[name=searchFrm]").serialize() ;
+		$('#locationurl').val(locationurl);
+		//$('#queryString').val(queryString);
+		//var s_params = "title="+$('#title').val()+"&url="+$('#locationurl').val()+"&job="+$('#job').val()+"&keyword="+$('#keyword').val();
+		//console.log("s_params : " + s_params);
+		//$('#queryString').val();
+		//console.log("title : " + title);
+		//console.log("locationurl : " + location.pathname+location.search);
+		//tracking_params = {"url":location.pathname+location.search,"title":title,"job":"목록"};
+	//}
+})
+</script> -->
+
+<!-- header -->
+	<div class="sub_rn_wrap">
+		
+
+
+<div id="aside">
+<div></div>
+<h2 id="aside_section_heading">양육비<br> 이행확보 지원</h2>
+<nav class="aside_lnb" aria-labelledby="aside_section_heading">
+ <ul> 
+  <li class=""> <a href="/lay1/S1T8C9/contents.do">양육비 이행확보 지원이란?</a> </li> 
+  <li class="has_sub"> <a href="javascript:;" aria-expanded="false">이용안내</a> 
+   <ul> 
+    <li class=""> <a href="/lay1/S1T10C11/contents.do">지원대상</a> </li> 
+    <li class=""> <a href="/lay1/S1T10C12/contents.do">지원 신청 방법</a> </li> 
+    <li class=""> <a href="/lay1/S1T10C13/contents.do">제출서류</a> </li> 
+   </ul></li> 
+  <li class="has_sub"> <a href="javascript:;" aria-expanded="true" class="active open">자가점검</a> 
+   <ul> 
+    <li class=""> <a href="/lay1/program/S1T14C98/selfdiagnosis/intro.do">양육비 이행확보 지원</a> </li> 
+    <li class=""> <a href="/lay1/program/S1T14C125/selfdiagnosis/supportCalc.do" class="active">양육비 계산기</a> </li> 
+   </ul></li> 
+  <li class="has_sub"> <a href="javascript:;" aria-expanded="false">사업안내</a> 
+   <ul> 
+    <li class=""> <a href="/lay1/S1T15C16/contents.do">법률지원</a> </li> 
+    <li class=""> <a href="/lay1/S1T15C17/contents.do">추심지원</a> </li> 
+    <li class=""> <a href="/lay1/S1T15C121/contents.do">제재조치</a> </li> 
+    <li class=""> <a href="/lay1/S1T15C19/contents.do">상담지원</a> </li> 
+    <li class=""> <a href="/lay1/S1T15C20/contents.do">양육지원</a> </li> 
+    <li class=""> <a href="/lay1/S1T15C120/contents.do">조사정보지원</a> </li> 
+   </ul></li> 
+  <li class="has_sub"> <a href="javascript:;" aria-expanded="false">지원신청</a> 
+   <ul> 
+    <li class=""> <a href="/lay1/program/S1T23C24/part/part_01_01.do">양육비 이행확보 지원신청</a> </li> 
+    <li class=""> <a href="/lay1/program/S1T23C131/support/sanctionsSupp.do">제재조치 신청</a> </li> 
+    <li class="last"> <a href="/lay1/S1T23C26/contents.do">서식다운로드</a> </li> 
+   </ul></li> 
+ </ul>
+</nav>
+</div>
+
+		<div id="content_wrap">
+			<div class="page_info">
+				
+
+
+<h3>양육비 계산기</h3>
+<ul class="page_location"> 
+	
+	<li>
+		<a href="javascript:;" class="home">홈</a>
+	</li>
+	
+		<li>
+			<a href="javascript:;">양육비 이행확보 지원</a>
+		</li>
+	
+		<li>
+			<a href="javascript:;">자가점검</a>
+		</li>
+	
+		<li>
+			<a href="javascript:;">양육비 계산기</a>
+		</li>
+	
+</ul>
+
+<div class="print_share">
+<!--     <button type="button" class="print_btn" title="인쇄 새창열림">
+        <span class="sound_only">인쇄</span>
+    </button>
+    <button type="button" class="share_btn" title="공유하기">
+        <span class="sound_only">공유</span>
+    </button> -->
+</div>
+	
+			</div>
+				
+			
+			<div id="content" role="main" tabindex="-1">
+<!-- 			<script type="text/javascript">
+				alert("/lay1/program/S1T14C125/selfdiagnosis/supportCalc.do")
+				</script> -->
+
+				
+			
+					
+			
+					
+						<div class="sub_contents">
+							
+
+
+
+							
+
+	<!-- 시작하기 -->
+	<div id="calcIntro">
+		 <div class="diagnosis d_bg2">
+			<div class="diagnosis_wrap">
+				<div class="d_q">
+					<p class="d_q2">양육비 계산 시작하기</p>
+				</div>
+				<div class="d_chk2">
+					<p style="padding-left:16px; margin-bottom:12px;">
+					<b>본 자가점검을 통해 양육비산정기준표에 기한 월 양육비 예상액과 현재까지의 미지급양육비를 확인해보세요.</b><br />
+					</p>
+					<!-- <p>※ 월 양육비 예상액은 2021년 서울가정법원의 <양육비산정기준표>를 근거로 합니다 <br/> -->
+					<p>※ 월 양육비 예상액은 2021년 서울가정법원의 &lt;양육비산정기준표&gt;를 근거로 합니다 <br/> 	
+					<span style="padding-left:16px;">단, 이는 양육비 산정의 절대적 기준은 아니며 상황에 따라 변동이 있을 수 있습니다.</span>
+					</p>
+					<div class="btn_type2 mt03">
+						<div class="center">
+							<a href="javascript:void(0);" id="startBtn"><img src="/images/sub/calc_btn.gif" alt="양육비 계산하기" /></a>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- 폼 입력란 -->
+	<div id="calcMain" style="display:none;">
+		<form id="payCalcForm" name="payCalcForm" method="post">
+		<input type="hidden" name="hidDay" id="hidDay" />
+			<table class="insert_style_1 calc_tb">
+				<colgroup>
+					<col width="15%"/>
+					<col width="30%"/>
+					<col width="40%"/>
+					<col width="15%"/>
+				</colgroup>
+				<tbody>
+					<tr>
+						<td scope="row" colspan="4" class="qa calc_th">1. 현재 날짜를 선택해주세요. (8자리 예: 2022-02-22)</td>
+					</tr>
+					<tr>
+						<td colspan="4">	
+							<span class="input-append date_pic" style="display:block;">
+								<input type="text" name="todayDt" id="todayDt" class="date inp2" maxlength="10" title="1. 현재 날짜를 선택해주세요. (8자리 예: 2022-02-22)"/>
+							</span>
+						</td>
+					</tr>
+					<tr>
+						<td scope="row" colspan="4"  class="qa calc_th">2. 월 양육비는 얼마나 받고(주고) 있습니까?</td>
+					</tr>
+					<tr>
+						<td colspan="4">
+							<input type="text" name="monAmt" id="monAmt" class="inp2" title="2. 월 양육비는 얼마나 받고(주고) 있습니까?"/>
+						</td>
+					</tr>
+					<tr>
+						<td scope="row" colspan="4" class="qa calc_th">3. 양육비를 지속적으로 못 받은(주지 않은)적이 있습니까?</td>
+					</tr>
+					<tr>
+						<td colspan="4" data-group="checkArea">
+							<input type="checkbox" id="giveYnY" name="giveYn" value="Y" title="3. 양육비를 지속적으로 못 받은(주지 않은)적이 있습니까? 예"/><span style="margin:3px;">예</span>
+							<input type="checkbox" id="giveYnN" name="giveYn" value="N" title="3. 양육비를 지속적으로 못 받은(주지 않은)적이 있습니까? 아니오"/><span style="margin:3px;">아니오</span>
+						</td>
+					</tr>
+					<tr name="giveArea">
+						<td scope="row" colspan="4" class="qa calc_th">3-1. 양육비를 받기(주기)로 한 시작일은 언제인가요?</td>
+					</tr>
+					<tr name="giveArea">
+						<td colspan="4">
+							<span class="input-append date_pic" style="display:block;">
+								<input type="text" name="giveDt" id="giveDt" class="date inp2" maxlength="10" title="3-1. 양육비를 받기(주기)로 한 시작일은 언제인가요?"/>
+							</span>
+						</td>
+					</tr>
+					<tr name="giveArea">
+						<td scope="row" colspan="4" class="qa calc_th">3-2. 언제부터 양육비를 못 받고(주고) 있었나요?</td>
+					</tr>
+					<tr name="giveArea">
+						<td colspan="4">
+							<span class="input-append date_pic" style="display:block;">
+								<input type="text" name="giveDelayDt" id="giveDelayDt" class="date inp2" maxlength="10" title="3-2. 언제부터 양육비를 못 받고(주고) 있었나요?"/>
+							</span>
+						</td>
+					</tr>
+					<tr>
+						<td scope="row" colspan="4" class="qa calc_th">4-1. 신청인 (월)소득을 입력해주세요</td>
+					</tr>
+					<tr>
+						<td colspan="4">
+							<input type="text" name="incomeAp_cost" id="incomeAp_cost" class="inp2" title="4-1. 신청인 (월)소득을 입력해주세요"/>
+						</td>
+					</tr>
+					<tr>
+						<td scope="row" colspan="4" class="qa calc_th">4-2. 피신청인 (월)소득을 입력해주세요</td>
+					</tr>
+					<tr>
+						<td colspan="4">
+							<input type="text" name="incomeRp_cost" id="incomeRp_cost" class="inp2" title="4-2. 피신청인 (월)소득을 입력해주세요"/>
+						</td>
+					</tr>
+					
+					<tr>
+						<td scope="row" colspan="4" class="qa calc_th">5. 자녀정보(생년월일)를 입력해주세요</td>
+					</tr>
+					<tr>
+						<td colspan="4">
+							<span class="input-append date_pic" style="display:block;  float:left; ">
+								<input type="text" name="childBirthDt" id="childBirthDt" maxlength="10" class="date inp2" style="width:185px;" title="5. 자녀정보(생년월일)를 입력해주세요"/>
+							</span>
+							<button type="button" id="childAddBtn" class="sch_btn" title="자녀정보 추가버튼" style="margin-left:10px;"><span class="delete_mg">추가</span></button>
+						</td>
+					</tr>
+<!-- 					<tr id="childArea" style="display:none;"> -->
+<!-- 						<th>구분</th> -->
+<!-- 						<th>생년월일</th> -->
+<!-- 						<th>만나이/성년도달일</th> -->
+<!-- 						<th></th> -->
+<!-- 					</tr> -->
+				</tbody>
+			</table>
+			
+			<br/>
+			<table class="insert_style_1 calc_tb">
+				<caption>입력한 자녀정보(구분, 생년월일, 만나이/생년도달일)가 조회됩니다.</caption>
+				<colgroup>
+					<col width="15%"/>
+					<col width="30%"/>
+					<col width="40%"/>
+					<col width="15%"/>
+				</colgroup>
+				<tbody>
+					<tr id="childArea" style="display:none;">
+						<th>구분</th>
+						<th>생년월일</th>
+						<th>만나이/성년도달일</th>
+						<th></th>
+					</tr>
+				</tbody>
+			</table>
+		
+			<div class="btn_type2 mt03">
+				<div class="center">
+					<button type="button" id="resultBtn" style="width:250px; height:43px; background: #3774AC 0% 0% no-repeat padding-box; border-radius:2px; opacity:1; cursor:pointer;">
+					<b style="color:#ffffff; font-size:15px;">양육비 계산하기 ></b> </button>
+				</div>
+			</div>
+		</form> <!--닫는 테그추가-->
+	</div>
+	
+	
+	<!-- 마지막 출력라인 -->
+	<div id="resultArea" class="sub_contents" style="display:none;">
+		<div id="past1">
+		<h3 style="text-align:center; text-decoration:underline; font-weigth:800; margin-bottom:40px; font-size:20px;">양육비 계산결과</h3>
+		<table class="insert_style_1 calc_tb2">
+			<caption>양육비 계산결과를 보여줍니다. 대상자녀의 생년월일, 만 나이, 자녀별 평균양육비, 양육자부담액, 비양육자부담액, 모든 자녀에 대한 총 양육비 부담액</caption>
+			<colgroup>
+				<col width="15.5%"/>
+				<col width="15.5%"/>
+				<col width="23%"/>
+				<col width="23%"/>
+				<col width="23%"/>
+			</colgroup>
+			<tbody id="expectAmt">
+				<tr>
+					<th colspan="2">대상자녀</th>
+					<th scope="col" rowspan="2" style="border-left:1px solid #c6c6c6;">평균양육비</th>
+					<th scope="col" rowspan="2">양육자부담액</th>
+					<th scope="col" rowspan="2">비양육자부담액</th>
+				</tr>
+				<tr>
+					<th scope="row" class="bGrey">생년월일</th>
+					<th scope="row" class="bGrey">만 나이</th>
+				</tr>
+				
+			</tbody>
+		</table>
+		</div>
+		
+		<br/><br/><br/>
+		
+		<div name="past2">
+			<table class="insert_style_1 calc_tb2">
+				<caption>과거양육비 금액을 보여줍니다. 자녀구분, 해당기간, 예상액의 정보를 보여줍니다.</caption>
+				<colgroup>
+					<col width="25%"/>
+					<col width="25%"/>
+					<col width="25%"/>
+					<col width="25%"/>
+				</colgroup>
+				<tbody id="pastAmt">
+					<tr>
+						<th scope="row" id="pastHead" style="border-right:1px solid #c6c6c6;">과거양육비</th>
+						<th scope="row">자녀구분</th>
+						<th scope="row">해당기간</th>
+						<th scope="row">예상액</th>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+		<div name="past1">
+			<div class="d_chk2">
+				<p> ※ 과거양육비는 위의 '비양육자부담액'을 기준으로 현재까지의 양육비를 단순환산한 것입니다.<br/>
+				<span style="margin-left:10px;">실제 과거양육비는 실질적 양육기간 등 사정을 고려하여 적절하다고 인정되는 범위로 조정될 수 있습니다.</span>
+				</p>
+				<p>※ 표준양육비는 양육자녀가 2인인 4인 가구 기준, 자녀 1인당 평균양육비로 산정되었습니다.</p>
+				<p>※ 소득은 세전 기준으로 근로, 사업, 부동산 임대, 이자, 정부보조금, 연금 등 순수입의 총합입니다. </p>
+				<p>※ 양육비를 지급하는 쪽의 양육비는 소득이 없더라도 최소부담분을 고려할 수 있습니다.</p>
+				<p>※ 자녀를 양육하는 사람의 소득이 없거나 현저히 적을 경우에도 표준양육비는 산정되나, 추후 상담이 필요합니다. </p>
+				<p>※ 표준양육비는 아래의 가산, 감산 요소등을 고려하여 조정될 수 있습니다.</p>
+				<p style="margin-left:10px;">- 양육자, 비양육자의 재산상황(가산 또는 감산) </p>
+				<p style="margin-left:10px;">- 자녀의 거주지역(도시지역 가산, 농어촌 지역 감산)</p>
+				<p style="margin-left:10px;">- 자녀 수(자녀가 1인인 경우 가산, 3인 이상인 경우 감산) </p>
+				<p style="margin-left:10px;">- 고액의 치료비, 또는 교육비 등이 고려되는 경우 </p>
+				<p style="margin-left:10px;">- 비양육자의 개인회생여부(회생절차 진행중일 경우 감산, 종료 후 가산 고려)</p>
+			</div>
+		</div>
+	</div>
+	
+	
+
+							
+
+
+<script type="text/javascript">
+//<![CDATA[
+$(function(){
+	$("#satisfactionFrm").submit(function(){
+		if(!$("[name='score']").is(":checked")){
+			alert("만족도를 선택하여 주시기 바랍니다.");
+			$("[name='score']").eq(0).focus();
+			return false;
+		}
+		$.post($(this).prop("action"), $(this).serializeObject(), function(data){
+			if(data.rst=="-1"){
+				alert(data.msg);
+			}else{
+				alert("정상적으로 등록되었습니다. 참여해주셔서 감사합니다.");
+				$(".s_avg").text(data.data.average);
+				$(".s_cnt").text(data.data.cnt);
+				$("textarea[name='etc']").val('');
+			}
+		});
+		return false;
+	});
+	
+	/* 
+	$("#QR_code").toggle(function(){
+		$(".QR_box").slideDown();
+		$("#qr_img").attr("src", "/qrcode.do?width=100&height=97&url="+location.href);
+	}, function(){
+		$(".QR_box").slideUp();
+	});
+	 */
+});
+function estimate(){
+	$("#satisfactionFrm").submit();
+}
+//]]>
+</script>
+<div id="evaluation">
+  
+  <div class="eval_chk">
+	  <div class="txt_serach">
+	    <p>이 페이지에서 제공하는 정보에 대하여 어느 정도 만족하셨습니까?</p>
+	    <span>[평균 <strong class='num s_avg'>3.8</strong>점 /<strong class='num s_cnt'>75</strong>명 참여]</span>
+	  </div>
+	  <div class="gtb">
+	  <form id="satisfactionFrm" name="satisfactionFrm" action="/satifaction/estimate.do" method="post">
+	  	<double-submit:preventer />
+	  	<input type="hidden" name="cms_menu_seq" value="125"/>
+	    <ul>
+	      <li>
+	      <input type="radio" id="well" name="score" value="5" checked="checked" />
+	      <label for="well">
+	      매우만족<img src="/images/sub/icon_score_1.png" alt="매우만족" /></label>
+	      </li>
+	      <li>
+	      <input type="radio" id="satisfactorily"  name="score" value="4" />
+	      <label for="satisfactorily">
+	      만족<img src="/images/sub/icon_score_2.png" alt="만족" /></label>
+	      </li>
+	      <li>
+	      <input type="radio" id="normal" name="score" value="3" />
+	      <label for="normal">
+	      보통<img src="/images/sub/icon_score_3.png" alt="보통" /></label>
+	      </li>
+	      <li>
+	      <input type="radio" id="dissatisfaction" name="score" value="2" />
+	      <label for="dissatisfaction">
+	      불만족<img src="/images/sub/icon_score_4.png" alt="불만족" /></label>
+	      </li>
+	      <li>
+	      <input type="radio" id="veryunsatisfactory"  name="score" value="1" />
+	      <label for="veryunsatisfactory">
+	      매우불만족<img src="/images/sub/icon_score_5.png" alt="매우불만족" /></label>
+	      </li>
+	    </ul>
+	    <a href="javascript:estimate()"><span>평가</span></a>
+	    </form>
+	  </div>
+  </div>
+</div>
+
+						</div>
+					
+			
+				
+			
+			</div>
+        </div>
+    	<!-- </div> -->
+    	<div class="to_top_wrap">
+			<a href="#" id="ToTop">
+				<span class="sound_only">맨 위로 이동</span>
+			</a>
+		</div>
+	</div>
+	
+
+
+
+<!-- 모바일 전체메뉴 -->
+	<div class="mobile_menu hd_layer" id="hd_mobile_menu_layer" role="dialog" aria-modal="true" aria-labelledby="mobile_menu_title" hidden>
+		<div class="mobile_menu_inner">
+			<div class="mm_member">
+
+				<!-- 로그인 전 -->
+				<!-- <h2 id="mobile_menu_title"><strong>양육비이행관리원 방문을 환영합니다!</strong></h2> -->
+
+				<!-- 로그인 후 -->
+				<!-- <h2 id="mobile_menu_title"><strong>홍길동</strong>님 방문을 환영합니다!</h2>
+				<div class="links">
+					<a href="javascript:;">로그인</a>로그인 전
+					<a href="javascript:;">회원가입</a>로그인 전
+					<a href="javascript:;">마이페이지</a>로그인 후
+					<a href="javascript:;">로그아웃</a>로그인 후
+				</div> -->
+				
+				    
+				
+				    
+				        <h2 id="mobile_menu_title">
+				            <strong>양육비이행관리원 방문을 환영합니다!</strong>
+				        </h2>
+				        <div class="links">
+				            <a href="/lay1/program/S1T2C4/login.do">로그인</a>
+				            <a href="/lay1/program/S1T2C3/agree.do">회원가입</a>
+				        </div>
+				    
+				
+
+			</div>
+			<div class="mm_nav">
+ <ul class="mm_gnb_tabs" role="tablist" aria-label="주요 메뉴">
+  <li role="none"><a href="javascript:;" role="tab" id="mm_gnb_tab_0" data-mm-gnb-index="0" aria-selected="true" tabindex="0" class="is-active">양육비<br>이행확보 지원</a></li>
+  <li role="none"><a href="javascript:;" role="tab" id="mm_gnb_tab_1" data-mm-gnb-index="1" aria-selected="false" tabindex="-1">선지급</a></li>
+  <li role="none"><a href="javascript:;" role="tab" id="mm_gnb_tab_2" data-mm-gnb-index="2" aria-selected="false" tabindex="-1">알림공간</a></li>
+  <li role="none"><a href="javascript:;" role="tab" id="mm_gnb_tab_3" data-mm-gnb-index="3" aria-selected="false" tabindex="-1">정보공간</a></li>
+  <li role="none"><a href="javascript:;" role="tab" id="mm_gnb_tab_4" data-mm-gnb-index="4" aria-selected="false" tabindex="-1">소통·참여</a></li>
+  <li role="none"><a href="javascript:;" role="tab" id="mm_gnb_tab_5" data-mm-gnb-index="5" aria-selected="false" tabindex="-1">CSA 소개</a></li>
+ </ul>
+ <a href="/eng" class="mm_lang"><span>EN</span></a>
+ <div class="sub_menu_box is-active" id="mm_gnb_panel_0" data-mm-gnb-panel="0" role="tabpanel" aria-labelledby="mm_gnb_tab_0" aria-hidden="false">
+  <div class="ul_wrap">
+   <ul> 
+    <li> <a href="/lay1/S1T8C9/contents.do">양육비 이행확보 지원이란? </a> </li> 
+    <li class="has_child"> <a href="javascript:;">이용안내 </a> 
+     <ul> 
+      <li> <a href="/lay1/S1T10C11/contents.do">지원대상 </a> </li> 
+      <li> <a href="/lay1/S1T10C12/contents.do">지원 신청 방법 </a> </li> 
+      <li> <a href="/lay1/S1T10C13/contents.do">제출서류 </a> </li> 
+     </ul></li> 
+    <li class="has_child"> <a href="javascript:;">자가점검 </a> 
+     <ul> 
+      <li> <a href="/lay1/program/S1T14C98/selfdiagnosis/intro.do">양육비 이행확보 지원 </a> </li> 
+      <li> <a href="/lay1/program/S1T14C125/selfdiagnosis/supportCalc.do">양육비 계산기 </a> </li> 
+     </ul></li> 
+    <li class="has_child"> <a href="javascript:;">사업안내 </a> 
+     <ul> 
+      <li> <a href="/lay1/S1T15C16/contents.do">법률지원 </a> </li> 
+      <li> <a href="/lay1/S1T15C17/contents.do">추심지원 </a> </li> 
+      <li> <a href="/lay1/S1T15C121/contents.do">제재조치 </a> </li> 
+      <li> <a href="/lay1/S1T15C19/contents.do">상담지원 </a> </li> 
+      <li> <a href="/lay1/S1T15C20/contents.do">양육지원 </a> </li> 
+      <li> <a href="/lay1/S1T15C120/contents.do">조사정보지원 </a> </li> 
+     </ul></li> 
+    <li class="has_child"> <a href="javascript:;">지원신청 </a> 
+     <ul> 
+      <li> <a href="/lay1/program/S1T23C24/part/part_01_01.do">양육비 이행확보 지원신청 </a> </li> 
+      <li> <a href="/lay1/program/S1T23C131/support/sanctionsSupp.do">제재조치 신청 </a> </li> 
+      <li> <a href="/lay1/S1T23C26/contents.do">서식다운로드 </a> </li> 
+     </ul></li> 
+   </ul>
+  </div>
+ </div>
+ <div class="sub_menu_box" id="mm_gnb_panel_1" data-mm-gnb-panel="1" role="tabpanel" aria-labelledby="mm_gnb_tab_1" aria-hidden="true">
+  <div class="ul_wrap">
+   <ul> 
+    <li class="has_child"> <a href="javascript:;">사업안내 </a> 
+     <ul> 
+      <li> <a href="/lay1/S1T134C136/contents.do">선지급제 안내 </a> </li> 
+      <li> <a href="/lay1/bbs/S1T134C137/E/13/list.do">FAQ </a> </li> 
+      <li> <a href="/lay1/program/S1T43C44/part/part_02_01.do">온라인 상담 안내 </a> </li> 
+      <li> <a href="/lay1/S1T134C146/contents.do">제출서류 </a> </li> 
+     </ul></li> 
+    <li class="has_child"> <a href="javascript:;">지원신청 </a> 
+     <ul> 
+      <li> <a href="/lay1/program/S1T135C138/part/part_01_03.do">양육비 선지급제 지원신청 </a> </li> 
+      <li> <a href="/lay1/S1T135C139/contents.do">서식 다운로드 </a> </li> 
+     </ul></li> 
+    <li class="has_child"> <a href="javascript:;">자가점검 </a> 
+     <ul> 
+      <li> <a href="/lay1/program/S1T173C174/selfdiagnosis/advancePayDg.do">선지급 신청 지원 </a> </li> 
+     </ul></li> 
+   </ul>
+  </div>
+ </div>
+ <div class="sub_menu_box" id="mm_gnb_panel_2" data-mm-gnb-panel="2" role="tabpanel" aria-labelledby="mm_gnb_tab_2" aria-hidden="true">
+  <div class="ul_wrap">
+   <ul> 
+    <li> <a href="/lay1/program/S1T27C28/front/board.do?sa=list&amp;bid=1">공지사항 </a> </li> 
+    <li> <a href="/lay1/program/S1T27C29/front/board.do?sa=list&amp;bid=2">보도자료 </a> </li> 
+    <li> <a href="/lay1/program/S1T27C129/front/board.do?sa=list&amp;bid=11">채용정보 </a> </li> 
+    <li> <a href="/lay1/program/S1T27C130/front/board.do?sa=list&amp;bid=12">입찰정보 </a> </li> 
+    <li> <a href="/lay1/program/S1T27C32/front/photo_board.do?sa=list&amp;bid=3&amp;val6=2">포토갤러리 </a> </li> 
+    <li class="has_child"> <a href="javascript:;">홍보자료 </a> 
+     <ul> 
+      <li> <a href="/lay1/program/S1T35C37/front/photo_board.do?sa=list&amp;bid=10&amp;val6=1">홍보영상 </a> </li> 
+      <li> <a href="/lay1/bbs/S1T35C85/H/9/list.do">카드뉴스 </a> </li> 
+     </ul></li> 
+    <li> <a href="/lay1/program/S1T27C123/meetings/openNameList.do">명단공개 </a> </li> 
+    <li> <a href="/lay1/program/S1T27C124/meetings/publicNotice.do">공시송달 </a> </li> 
+   </ul>
+  </div>
+ </div>
+ <div class="sub_menu_box" id="mm_gnb_panel_3" data-mm-gnb-panel="3" role="tabpanel" aria-labelledby="mm_gnb_tab_3" aria-hidden="true">
+  <div class="ul_wrap">
+   <ul> 
+    <li> <a href="/lay1/program/S1T39C40/front/board.do?sa=list&amp;bid=5">자료실 </a> </li> 
+    <li> <a href="/lay1/S1T39C41/contents.do">관계 법령 </a> </li> 
+    <li> <a href="/lay1/S1T39C42/contents.do">관련 사이트 </a> </li> 
+    <li class="has_child"> <a href="javascript:;">사업실명제 </a> 
+     <ul> 
+      <li> <a href="/lay1/S1T167C168/contents.do">사업실명제의 개요 </a> </li> 
+      <li> <a href="/lay1/program/S1T167C169/front/board.do?sa=list&amp;bid=14">사업실명제 대상사업 </a> </li> 
+     </ul></li> 
+    <li class="has_child"> <a href="javascript:;">공공데이터 </a> 
+     <ul> 
+      <li> <a href="/lay1/S1T170C171/contents.do">공공데이터개방 </a> </li> 
+     </ul></li> 
+    <li> <a href="/lay1/program/S1T39C175/front/board.do?sa=list&amp;bid=17">사전정보공표 </a> </li> 
+   </ul>
+  </div>
+ </div>
+ <div class="sub_menu_box" id="mm_gnb_panel_4" data-mm-gnb-panel="4" role="tabpanel" aria-labelledby="mm_gnb_tab_4" aria-hidden="true">
+  <div class="ul_wrap">
+   <ul> 
+    <li> <a href="/lay1/program/S1T43C44/part/part_02_01.do">온라인 상담 </a> </li> 
+    <li> <a href="/lay1/program/S1T43C45/front/my_minwon.do">온라인 상담 답변 </a> </li> 
+    <li> <a href="/lay1/program/S1T43C46/visit/visitWrite.do">방문상담 예약 </a> </li> 
+    <li> <a href="/lay1/program/S1T43C47/visit/visitList.do">방문상담 예약 조회 </a> </li> 
+    <li> <a href="/lay1/program/S1T43C126/visit/visitSignWrite.do">수어통역상담 예약 </a> </li> 
+    <li> <a href="/lay1/program/S1T43C127/visit/signLangList.do">수어통역상담 예약 조회 </a> </li> 
+    <li> <a href="/lay1/bbs/S1T43C48/E/6/list.do">자주 묻는 질문 </a> </li> 
+    <li> <a href="/lay1/S1T43C162/contents.do">신고센터 </a> </li> 
+   </ul>
+  </div>
+ </div>
+ <div class="sub_menu_box" id="mm_gnb_panel_5" data-mm-gnb-panel="5" role="tabpanel" aria-labelledby="mm_gnb_tab_5" aria-hidden="true">
+  <div class="ul_wrap">
+   <ul> 
+    <li> <a href="/lay1/S1T56C57/contents.do">인사말 </a> </li> 
+    <li> <a href="/lay1/program/S1T56C61/staff/org_chart/list.do">조직구성 </a> </li> 
+    <li class="has_child"> <a href="javascript:;">브랜드소개 </a> 
+     <ul> 
+      <li> <a href="/lay1/S1T147C148/contents.do">CI </a> </li> 
+      <li> <a href="/lay1/S1T147C149/contents.do">마스코트 </a> </li> 
+     </ul></li> 
+    <li> <a href="/lay1/program/S1T56C63/location/location.do">오시는길 </a> </li> 
+    <li class="has_child"> <a href="javascript:;">윤리경영 </a> 
+     <ul> 
+      <li> <a href="/lay1/S1T154C166/contents.do">윤리헌장 </a> </li> 
+      <li> <a href="/lay1/S1T154C156/contents.do">윤리강령 </a> </li> 
+      <li> <a href="/lay1/S1T154C157/contents.do">임직원 행동강령 </a> </li> 
+      <li> <a href="/lay1/S1T154C158/contents.do">임원 직무청렴계약 운영규정 </a> </li> 
+     </ul></li> 
+    <li> <a href="/lay1/S1T56C163/contents.do">설립목적 및 주요업무 </a> </li> 
+    <li> <a href="/lay1/S1T56C164/contents.do">연혁 </a> </li> 
+   </ul>
+  </div>
+ </div>
+</div>
+			<!-- <div class="mm_nav">
+				<ul class="mm_gnb_tabs" role="tablist" aria-label="주요 메뉴">
+					<li role="none"><a href="javascript:;" role="tab" id="mm_gnb_tab_0" data-mm-gnb-index="0" class="is-active" aria-selected="true" tabindex="0">양육비<br/>이행확보 지원</a></li>
+					<li role="none"><a href="javascript:;" role="tab" id="mm_gnb_tab_1" data-mm-gnb-index="1" aria-selected="false" tabindex="-1">선지급</a></li>
+					<li role="none"><a href="javascript:;" role="tab" id="mm_gnb_tab_2" data-mm-gnb-index="2" aria-selected="false" tabindex="-1">알림공간</a></li>
+					<li role="none"><a href="javascript:;" role="tab" id="mm_gnb_tab_3" data-mm-gnb-index="3" aria-selected="false" tabindex="-1">정보공간</a></li>
+					<li role="none"><a href="javascript:;" role="tab" id="mm_gnb_tab_4" data-mm-gnb-index="4" aria-selected="false" tabindex="-1">소통·참여</a></li>
+					<li role="none"><a href="javascript:;" role="tab" id="mm_gnb_tab_5" data-mm-gnb-index="5" aria-selected="false" tabindex="-1">CSA 소개</a></li>
+				</ul>
+				<a href="javascript:;" class="mm_lang">
+					<span>EN</span>
+				</a>
+				<div class="sub_menu_box is-active" id="mm_gnb_panel_0" data-mm-gnb-panel="0" role="tabpanel" aria-labelledby="mm_gnb_tab_0" aria-hidden="false">
+					<div class="ul_wrap">
+						<ul>
+							<li>
+								<a href="javascript:;">양육비 이행확보 지원이란?</a>
+							</li>
+							<li>
+								<a href="javascript:;">이용안내</a>
+								<ul>
+									<li><a href="javascript:;">지원대상</a></li>
+									<li><a href="javascript:;">지원 신청 방법</a></li>
+									<li><a href="javascript:;">제출서류</a></li>
+								</ul>
+							</li>
+							<li>
+								<a href="javascript:;">자가점검</a>
+								<ul>
+									<li><a href="javascript:;">양육비 이행확보 지원</a></li>
+									<li><a href="javascript:;">양육비 계산기</a></li>
+								</ul>
+							</li>
+							<li>
+								<a href="javascript:;">사업안내</a>
+								<ul>
+									<li><a href="javascript:;">법률지원</a></li>
+									<li><a href="javascript:;">추심지원</a></li>
+									<li><a href="javascript:;">제재조치</a></li>
+									<li><a href="javascript:;">상담지원</a></li>
+									<li><a href="javascript:;">양육지원</a></li>
+									<li><a href="javascript:;">조사정보지원</a></li>
+								</ul>
+							</li>
+							<li>
+								<a href="javascript:;">지원신청</a>
+								<ul>
+									<li><a href="javascript:;">양육비 이행확보 지원신청</a></li>
+									<li><a href="javascript:;">제재조치 신청</a></li>
+									<li><a href="javascript:;">서식 다운로드</a></li>
+								</ul>
+							</li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="sub_menu_box" id="mm_gnb_panel_1" data-mm-gnb-panel="1" role="tabpanel" aria-labelledby="mm_gnb_tab_1" aria-hidden="true">
+					<div class="ul_wrap">
+						<ul>
+							<li>
+								<a href="javascript:;">사업안내</a>
+								<ul>
+									<li><a href="javascript:;">선지급제 안내</a></li>
+									<li><a href="javascript:;">FAQ</a></li>
+									<li><a href="javascript:;">온라인 상담 안내</a></li>
+									<li><a href="javascript:;">제출서류</a></li>
+								</ul>
+							</li>
+							<li>
+								<a href="javascript:;">지원신청</a>
+								<ul>
+									<li><a href="javascript:;">양육비 선지급제 지원신청</a></li>
+									<li><a href="javascript:;">서식 다운로드</a></li>
+								</ul>
+							</li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="sub_menu_box" id="mm_gnb_panel_2" data-mm-gnb-panel="2" role="tabpanel" aria-labelledby="mm_gnb_tab_2" aria-hidden="true">
+					<div class="ul_wrap">
+						<ul>
+							<li><a href="javascript:;">공지사항</a></li>
+							<li><a href="javascript:;">보도자료</a></li>
+							<li><a href="javascript:;">채용정보</a></li>
+							<li><a href="javascript:;">입찰정보</a></li>
+							<li><a href="javascript:;">포토갤러리</a></li>
+							<li><a href="javascript:;">홍보자료</a></li>
+							<li><a href="javascript:;">명단공개</a></li>
+							<li><a href="javascript:;">공시송달</a></li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="sub_menu_box" id="mm_gnb_panel_3" data-mm-gnb-panel="3" role="tabpanel" aria-labelledby="mm_gnb_tab_3" aria-hidden="true">
+					<div class="ul_wrap">
+						<ul>
+							<li><a href="javascript:;">자료실</a></li>
+							<li><a href="javascript:;">관계 법령</a></li>
+							<li><a href="javascript:;">관련 사이트</a></li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="sub_menu_box" id="mm_gnb_panel_4" data-mm-gnb-panel="4" role="tabpanel" aria-labelledby="mm_gnb_tab_4" aria-hidden="true">
+					<div class="ul_wrap">
+						<ul>
+							<li><a href="javascript:;">온라인 상담</a></li>
+							<li><a href="javascript:;">온라인 상담 답변</a></li>
+							<li><a href="javascript:;">방문상담 예약</a></li>
+							<li><a href="javascript:;">방문상담 예약 조회</a></li>
+							<li><a href="javascript:;">수어통역상담 예약</a></li>
+							<li><a href="javascript:;">수어통역상담 예약 조회</a></li>
+							<li><a href="javascript:;">자주 묻는 질문</a></li>
+							<li><a href="javascript:;">신고센터</a></li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="sub_menu_box" id="mm_gnb_panel_5" data-mm-gnb-panel="5" role="tabpanel" aria-labelledby="mm_gnb_tab_5" aria-hidden="true">
+					<div class="ul_wrap">
+						<ul>
+							<li><a href="javascript:;">인사말</a></li>
+							<li><a href="javascript:;">조직구성</a></li>
+							<li>
+								<a href="javascript:;">브랜드소개</a>
+								<ul>
+									<li><a href="javascript:;">CI</a></li>
+									<li><a href="javascript:;">마스코트</a></li>
+								</ul>
+							</li>
+							<li><a href="javascript:;">오시는길</a></li>
+							<li>
+								<a href="javascript:;">윤리경영</a>
+								<ul>
+									<li><a href="javascript:;">윤리강령</a></li>
+									<li><a href="javascript:;">임직원 행동강령</a></li>
+									<li><a href="javascript:;">임원 직무청렴계약 운영규정</a></li>
+								</ul>
+							</li>
+							<li><a href="javascript:;">설립목적 및 주요업무</a></li>
+							<li><a href="javascript:;">연혁</a></li>
+						</ul>
+					</div>
+				</div>	
+			</div> -->
+			
+		</div>
+		<span class="hd_layer_bg" role="presentation"></span>
+	</div>
+	
+
+
+<!-- <div id="footer">
+	<div class="f_utill_wrap">
+		<div class="f_utill">
+			<div class="f_utill_inner">
+				<div class="ft_family">
+	                <button type="button" class="ft_family_btn">관련기관</button>
+	                <div class="ft_family_list">
+	                    <ul>
+	                    	<li><a href="http://www.mogef.go.kr/" target="_blank" title="성평등가족부">성평등가족부</a></li>
+	                        <li><a href="http://www.klac.or.kr/" target="_blank" title="대한법률구조공단">대한법률구조공단</a></li>
+	                        <li><a href="http://www.kfb.or.kr/" target="_blank" title="은행연합회">은행연합회</a></li>
+	                        <li><a href="http://www.law.go.kr/" target="_blank" title="국가법령정보센터">국가법령정보센터</a></li>
+	                        <li><a href="http://www.nps.or.kr/" target="_blank" title="국민연금">국민연금</a></li>
+	                        <li><a href="http://www.scourt.go.kr/" target="_blank" title="대한민국 법원">대한민국 법원</a></li>
+	                        <li><a href="http://www.mois.go.kr/" target="_blank" title="행정안전부">행정안전부</a></li>
+	                        <li><a href="http://www.kipo.go.kr/" target="_blank" title="지식재산처">지식재산처</a></li>
+	                        <li><a href="https://women.na.go.kr/" target="_blank" title="성평등가족위원회">성평등가족위원회</a></li>
+	                        <li><a href="http://www.lawhome.or.kr/" target="_blank" title="한국가정법률상담소">한국가정법률상담소</a></li>
+	                        <li><a href="http://www.legalaid.or.kr/" target="_blank" title="대한변협법률구조재단">대한변협법률구조재단</a></li>
+	                        <li><a href="http://www.nts.go.kr/" target="_blank" title="국세청">국세청</a></li>
+	                        <li><a href="http://www.nhis.or.kr/" target="_blank" title="국민건강보험">국민건강보험</a></li>
+	                        <li><a href="http://www.moj.go.kr/" target="_blank" title="법무부">법무부</a></li>
+	                        <li><a href="http://www.mohw.go.kr/" target="_blank" title="보건복지부">보건복지부</a></li>
+	                        <li><a href="http://www.molit.go.kr/" target="_blank" title="국토교통부">국토교통부</a></li>
+	                    </ul>
+	                </div>
+	            </div>
+            </div>
+			<div class="f_menu">
+				<ul>
+					<li class="fst"><a href="/lay1/S1T6C95/contents.do"><strong>개인정보처리방침</strong></a></li>
+					<li><a href="/lay1/S1T6C96/contents.do">이메일수집거부</a></li>
+					<li><a href="/lay1/S1T6C119/contents.do">공공저작물 저작권 관리 및 이용 지침</a></li>
+					<li class="lst"><a href="/lay1/program/S1T56C63/location/location.do">오시는길</a></li>
+					<li class="lst"><a href="#">관련기관 바로가기</a></li>
+				</ul>
+				<div></div>
+			</div>
+			<div class="f_sns">
+				<a href="http://blog.naver.com/pinacho1" target="_blank" title="새창열림"><img src="/images/footer/blog.gif" alt="블로그" /></a>
+				<a href="https://www.facebook.com/childsupport2015" target="_blank" title="새창열림"><img src="/images/footer/facebook.gif" alt="페이스북" /></a>
+			</div>
+		</div> f_menu
+	</div>
+
+	<div class="f_wrap">
+		<div class="f_logo"><img src="/images/footer/f_logo.png" alt="양육비이행관리원 Child Support Agency" /></div>
+		<div class="f_infor">
+			<p>대면상담/접수처 : (04554)서울특별시 중구 퇴계로 173(충무로3가, 남산스퀘어) 24층</p>
+			<p>대표번호 : 1644-6621 / 팩스번호 : 02-3479-5507</p>
+			<p class="copy">Copyright &copy; Child Support Agency. All Rights Reserved</p>
+		</div>
+		<div class="f_mark">
+			<a href="http://www.webwatch.or.kr/Situation/WA_Situation.html?MenuCD=110" target="_blank" title="새창열림"><img src="/images/common/WA품질인증마크.png" alt="과학기술정보통신부 WEB ACCESSIBILITY 마크(웹 접근성 품질인증 마크)" title="국가 공인 인증기관 : 웹와치" /></a>
+		</div>
+	</div> f_wrap
+</div> footer -->
+
+<div id="rn_footer" role="contentinfo">
+	<div class="ft_top">
+		<div class="container">
+			<div class="ft_family family_slide">
+				<div class="swiper-container">
+					<div class="swiper-wrapper">
+						<div class="swiper-slide">
+							<a href="https://www.moel.go.kr/" target="_blank" rel="noopener noreferrer">
+								<img src="/images/common/family_site_1.jpg" alt="고용노동부">
+							</a> 
+						</div> 
+						<div class="swiper-slide">
+							<a href="https://www.ncrc.or.kr/" target="_blank" rel="noopener noreferrer">
+								<img src="/images/common/family_site_2.jpg" alt="아동권리보장원">
+							</a>
+						</div>
+						<div class="swiper-slide">
+							<a href="https://www.mogef.go.kr/" target="_blank" rel="noopener noreferrer">
+								<img src="/images/common/family_site_3.jpg" alt="성평등가족부">
+							</a>
+						</div>
+						<div class="swiper-slide">
+							<a href="https://www.law.go.kr/" target="_blank" rel="noopener noreferrer">
+								<img src="/images/common/family_site_4.jpg" alt="국가법령정보센터">
+							</a>
+						</div>
+						<div class="swiper-slide">
+							<a href="https://www.mogef.go.kr/mp/pEqCmf/eqCmfMain.do" target="_blank" rel="noopener noreferrer">
+								<img src="/images/common/family_site_5.jpg" alt="성평등가족위원회">
+							</a>
+						</div>
+						<div class="swiper-slide">
+							<a href="https://www.klac.or.kr/" target="_blank" rel="noopener noreferrer">
+								<img src="/images/common/family_site_6.jpg" alt="대한법률구조공단">
+							</a>
+						</div>
+						<div class="swiper-slide">
+							<a href="https://www.lawhome.or.kr/" target="_blank" rel="noopener noreferrer">
+								<img src="/images/common/family_site_7.jpg" alt="법률구조법인 한국가정법률상담소">
+							</a>
+						</div>
+						<div class="swiper-slide">
+							<a href="https://www.legalaid.or.kr/" target="_blank" rel="noopener noreferrer">
+								<img src="/images/common/family_site_8.jpg" alt="대한변협법률구조재단">
+							</a>
+						</div>
+					</div>
+				</div>
+				<div class="slide_controls">
+					<button type="button" class="slide_control_prev">
+						<span class="sound_only">이전</span>
+						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M11 14L5 8.00013L11 2" stroke="#222222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+					</button>
+					<button type="button" class="slide_control_pause">
+						<span class="sound_only">일시정지</span>
+						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"> <line x1="4" y1="3" x2="4" y2="13" stroke="#222222" stroke-width="2" stroke-linecap="round"/> <line x1="12" y1="3" x2="12" y2="13" stroke="#222222" stroke-width="2" stroke-linecap="round"/> </svg>
+					</button>
+					<button type="button" class="slide_control_play">
+						<span class="sound_only">재생</span>
+						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"> <g clip-path="url(#clip0_313_17469)"> <path d="M12.3754 7.58388C12.6724 7.78177 12.6724 8.21823 12.3754 8.41612L4.02721 13.9774C3.69492 14.1988 3.25 13.9606 3.25 13.5613L3.25 2.43868C3.25 2.03941 3.69492 1.8012 4.02721 2.02256L12.3754 7.58388Z" fill="#222222"/> </g> <defs> <clipPath id="clip0_313_17469"> <rect width="16" height="16" fill="white"/> </clipPath> </defs> </svg>
+					</button>
+					<button type="button" class="slide_control_next">
+						<span class="sound_only">다음</span>
+						<svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg"> <path d="M5 14L11 8.00013L5 2" stroke="#222222" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/> </svg>
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+		
+		
+	
+
+	<div class="ft_bottom">
+		<div class="container">
+			<div class="ft_family family_select">
+				<label for="main_family_site" class="sound_only">관련 기관</label>
+				<select name="" id="main_family_site" class="wid_mb_100 ss-select">
+					<option value="" disabled selected hidden>관련 기관</option>
+					<option value="http://www.mogef.go.kr/">성평등가족부</option>
+					<option value="http://www.klac.or.kr/">대한법률구조공단</option>
+					<option value="http://www.kfb.or.kr/">은행연합회</option>
+					<option value="http://www.law.go.kr/">국가법령정보센터</option>
+					<option value="http://www.nps.or.kr/">국민연금</option>
+					<option value="http://www.scourt.go.kr/">대한민국 법원</option>
+					<option value="http://www.mois.go.kr/">행정안전부</option>
+					<option value="http://www.kipo.go.kr/">지식재산처</option>
+					<option value="https://women.na.go.kr/">성평등가족위원회</option>
+					<option value="http://www.lawhome.or.kr/">한국가정법률상담소</option>
+					<option value="http://www.legalaid.or.kr/">대한변협법률구조재단</option>
+					<option value="http://www.nts.go.kr/">국세청</option>
+					<option value="http://www.nhis.or.kr/">국민건강보험</option>
+					<option value="http://www.moj.go.kr/">법무부</option>
+					<option value="http://www.mohw.go.kr/">보건복지부</option>
+					<option value="http://www.molit.go.kr/">국토교통부</option>
+				</select>
+				<div class="select_submit">
+					<button type="button">이동</button>
+				</div>
+			</div>
+			<ul class="ft_links">
+				<li><a href="/lay1/S1T6C95/contents.do" class="ft_privacy">개인정보처리방침</a></li>
+				<li><a href="/lay1/S1T6C172/contents.do">영상정보처리방침</a></li>
+				<li><a href="/lay1/program/S1T56C63/location/location.do">오시는 길</a></li>
+			</ul>
+			<div class="ft_info">
+				<div class="ft_call">
+					<span class="tit">상담센터</span>
+					<span class="cnt">1644-6621</span>
+				</div>
+				<div class="ft_time">
+					<span class="txt">평일 오전 09:00 ~ 오후 18:00</span>
+					<span class="txt">(토, 일요일 및 공휴일 휴무)</span>
+				</div>
+				<div class="ads">
+					<span>대면상담/접수처 : (04554)서울특별시 중구 퇴계로 173(충무로3가, 남산스퀘어) 24층</span>
+					<span>팩스번호 : 02-3479-5507</span>
+				</div>
+			</div>
+			<div class="ft_copy">Copyright © Child Support Agency. All Rights Reserved</div>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript" src="/lib/js/pgwbrowser.js"></script>
+<script type="text/javascript" src="/lib/js/mc.analytics.js"></script>
+<!-- <script>
+    (function() {
+        var wrap = document.querySelector('.ft_family');
+        var btn  = wrap.querySelector('.ft_family_btn');
+        var list = wrap.querySelector('.ft_family_list');
+
+        btn.addEventListener('click', function(e) {
+            e.stopPropagation();
+            wrap.classList.toggle('open');
+        });
+
+        list.querySelectorAll('a').forEach(function(a) {
+            a.addEventListener('click', function(e) {
+                btn.firstChild.textContent = this.textContent;
+                wrap.classList.remove('open');
+            });
+        });
+
+        document.addEventListener('click', function() {
+            wrap.classList.remove('open');
+        });
+    })();
+</script>
+ -->
+<script src="/lib/js/common.js"></script>
+<script>
+var mainVisualSwiper = null;
+var mainVisualSwiperMode = null;
+var mainVisualSwiperResizeTimer = null;
+var mainQuickLinksSwiper = null;
+var mainQuickLinksSwiperMode = null;
+var mainQuickLinksSwiperResizeTimer = null;
+
+function isMainVisualDesktop() {
+	return window.innerWidth > 1240;
+}
+
+function mainVisualSwiperOpts(slideCount, pagEl, prevNavEl, nextNavEl) {
+	var isDesktop = isMainVisualDesktop();
+	var opts = {
+		slidesPerView: 'auto',
+		centeredSlides: true,
+		spaceBetween: isDesktop ? 10 : 0,
+		speed: 400,
+		grabCursor: slideCount > 1,
+		allowTouchMove: slideCount > 1,
+		loop: isDesktop && slideCount > 1,
+		rewind: !isDesktop && slideCount > 1,
+		effect: isDesktop ? 'creative' : 'slide',
+		watchSlidesProgress: true,
+		watchOverflow: true,
+	};
+	if (isDesktop) {
+		opts.creativeEffect = {
+			prev: {
+				shadow: true,
+				translate: ['-85px', 0, 0],
+				scale: 0.82,
+				opacity: 0.6,
+			},
+			next: {
+				shadow: true,
+				translate: ['85px', 0, 0],
+				scale: 0.82,
+				opacity: 0.6,
+			},
+		};
+	}
+	if (prevNavEl && nextNavEl) {
+		opts.navigation = {
+			prevEl: prevNavEl,
+			nextEl: nextNavEl,
+		};
+	}
+	if (pagEl) {
+		opts.pagination = {
+			el: pagEl,
+			clickable: true,
+			dynamicBullets: false,
+		};
+	}
+	if (slideCount > 1) {
+		opts.autoplay = {
+			delay: 3000,
+			disableOnInteraction: false,
+		};
+	}
+	return opts;
+}
+
+function bindMainVisualAutoplayControls(swiper, $root, slideCount) {
+	var $pause = $root.find('.slide_control_pause');
+	var $play = $root.find('.slide_control_play');
+	var prevBtn = $root.find('.slide_control_prev').get(0);
+	var nextBtn = $root.find('.slide_control_next').get(0);
+	var pauseBtn = $pause.get(0);
+	var playBtn = $play.get(0);
+
+	if (prevBtn) prevBtn.setAttribute('aria-label', '메인 비주얼 이전');
+	if (nextBtn) nextBtn.setAttribute('aria-label', '메인 비주얼 다음');
+	if (pauseBtn) pauseBtn.setAttribute('aria-label', '메인 비주얼 자동재생 일시정지');
+	if (playBtn) playBtn.setAttribute('aria-label', '메인 비주얼 자동재생 시작');
+
+	$pause.off('click.mainVisual');
+	$play.off('click.mainVisual');
+
+	if (slideCount > 1) {
+		$play.hide();
+		$pause.show();
+		$pause.on('click.mainVisual', function () {
+			if (swiper.autoplay) {
+				swiper.autoplay.stop();
+			}
+			$pause.hide();
+			$play.show();
+		});
+		$play.on('click.mainVisual', function () {
+			if (swiper.autoplay) {
+				swiper.autoplay.start();
+			}
+			$play.hide();
+			$pause.show();
+		});
+	} else {
+		$pause.hide();
+		$play.hide();
+	}
+}
+
+function setupMainTabs($wrap, options) {
+	var $tabs = $wrap.find(options.tabSelector);
+	var $panels = $wrap.find(options.panelSelector);
+	if (!$tabs.length || !$panels.length) return null;
+
+	var $tabList = $tabs.first().closest('ul');
+	var activeIdx = $tabs.index($tabs.filter('.active').first());
+	if (activeIdx < 0) activeIdx = 0;
+
+	$tabList.attr({
+		role: 'tablist',
+		'aria-label': options.label
+	});
+
+	function activate(idx, shouldFocus) {
+		$tabs.each(function (i) {
+			var $tab = $(this);
+			var isActive = i === idx;
+			$tab.toggleClass('active', isActive).attr({
+				role: 'tab',
+				'aria-selected': isActive ? 'true' : 'false',
+				tabindex: isActive ? '0' : '-1',
+				id: options.idPrefix + '_tab_' + i,
+				'aria-controls': options.idPrefix + '_panel_' + i
+			});
+		});
+
+		$panels.each(function (i) {
+			var $panel = $(this);
+			var isActive = i === idx;
+			$panel.attr({
+				role: 'tabpanel',
+				id: options.idPrefix + '_panel_' + i,
+				'aria-labelledby': options.idPrefix + '_tab_' + i,
+				'aria-hidden': isActive ? 'false' : 'true'
+			}).prop('hidden', !isActive).css('display', isActive ? options.visibleDisplay : 'none');
+		});
+
+		if (shouldFocus) {
+			$tabs.eq(idx).focus();
+		}
+
+		if (typeof options.onChange === 'function') {
+			options.onChange(idx);
+		}
+	}
+
+	$tabs.off('.mainTabs');
+	$tabs.on('click.mainTabs', function (e) {
+		e.preventDefault();
+		activate($(this).closest('li').index(), false);
+	});
+
+	$tabs.on('keydown.mainTabs', function (e) {
+		var idx = $(this).closest('li').index();
+		if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+			e.preventDefault();
+			activate((idx + 1) % $tabs.length, true);
+			return;
+		}
+		if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+			e.preventDefault();
+			activate((idx - 1 + $tabs.length) % $tabs.length, true);
+			return;
+		}
+		if (e.key === 'Home') {
+			e.preventDefault();
+			activate(0, true);
+			return;
+		}
+		if (e.key === 'End') {
+			e.preventDefault();
+			activate($tabs.length - 1, true);
+			return;
+		}
+		if (e.key === ' ' || e.key === 'Spacebar' || e.key === 'Enter') {
+			e.preventDefault();
+			activate(idx, false);
+		}
+	});
+
+	activate(activeIdx, false);
+	return {
+		activate: activate
+	};
+}
+
+function mainVisualSwiperInit() {
+	var containerSel = '.main_content .main_visual .swiper-container';
+	var $c = $(containerSel);
+	if (!$c.length || typeof Swiper === 'undefined') return;
+
+	var $root = $c.closest('.main_visual');
+	var slideCount = $c.find('.swiper-slide').length;
+	var pagEl = document.querySelector('#main_visual_swiper_pagination');
+	var swiperEl = $c.get(0);
+	var prevNavEl = $root.find('.slide_controls .slide_control_prev').get(0);
+	var nextNavEl = $root.find('.slide_controls .slide_control_next').get(0);
+	var nextMode = isMainVisualDesktop() ? 'desktop' : 'mobile';
+	if (!swiperEl) return;
+
+	if (mainVisualSwiper && mainVisualSwiperMode !== nextMode) {
+		mainVisualSwiper.destroy(true, true);
+		mainVisualSwiper = null;
+	}
+
+	if (!mainVisualSwiper) {
+		mainVisualSwiper = new Swiper(swiperEl, mainVisualSwiperOpts(slideCount, pagEl, prevNavEl, nextNavEl));
+		mainVisualSwiperMode = nextMode;
+	}
+
+	mainVisualSwiper.update();
+	bindMainVisualAutoplayControls(mainVisualSwiper, $root, slideCount);
+}
+
+function mainNoticeTabsInit() {
+	var $wrap = $('.main_content .lastest_wrap');
+	if (!$wrap.length) return;
+	setupMainTabs($wrap, {
+		tabSelector: '.tab_cates a',
+		panelSelector: '.tab_contents .lastest',
+		idPrefix: 'main_notice',
+		label: '알림 정보 분류',
+		visibleDisplay: 'grid'
+	});
+}
+
+var mainActivityPhotoSwiper = null;
+var mainActivityVideoSwiper = null;
+
+function mainActivitySwiperOpts(photo) {
+	var root = photo ? '.main_section_5 .tab_content_photo' : '.main_section_5 .tab_content_video';
+	var progressEl = photo ? '#main_activity_photo_progress' : '#main_activity_video_progress';
+	return {
+		slidesPerView: 3,
+		slidesPerGroup: 1,
+		
+		spaceBetween: 16,
+		watchOverflow: true,
+		navigation: {
+			prevEl: root + ' .slide_control_prev',
+			nextEl: root + ' .slide_control_next',
+		},
+		pagination: {
+			el: progressEl,
+			type: 'progressbar',
+		},
+		breakpoints: {
+			1: { slidesPerView: 'auto', spaceBetween: 12 },
+			1241: { slidesPerView: 3, spaceBetween: 40 },
+		},
+	};
+}
+
+function ensureMainActivityPhotoSwiper() {
+	if (mainActivityPhotoSwiper || typeof Swiper === 'undefined') return;
+	var el = document.querySelector('#main_activity_swiper_photo');
+	if (!el) return;
+	mainActivityPhotoSwiper = new Swiper(el, mainActivitySwiperOpts(true));
+}
+
+function ensureMainActivityVideoSwiper() {
+	if (mainActivityVideoSwiper || typeof Swiper === 'undefined') return;
+	var el = document.querySelector('#main_activity_swiper_video');
+	if (!el) return;
+	mainActivityVideoSwiper = new Swiper(el, mainActivitySwiperOpts(false));
+}
+
+function mainActivityTabsInit() {
+	var $block = $('.main_section_5 .tab_list');
+	if (!$block.length) return;
+	setupMainTabs($block, {
+		tabSelector: '.tab_cates a',
+		panelSelector: '.tab_contents .tab_content',
+		idPrefix: 'main_activity',
+		label: '활동 소식 분류',
+		visibleDisplay: 'block',
+		onChange: function (idx) {
+			if (idx === 0) {
+				ensureMainActivityPhotoSwiper();
+				if (mainActivityPhotoSwiper) {
+					mainActivityPhotoSwiper.update();
+				}
+			} else {
+				ensureMainActivityVideoSwiper();
+				if (mainActivityVideoSwiper) {
+					mainActivityVideoSwiper.update();
+				}
+			}
+		}
+	});
+}
+
+function mainQuickLinksSwiperInit() {
+	var containerSel = '.main_content .main_quick_links .swiper-container';
+	var $c = $(containerSel);
+	if (!$c.length || typeof Swiper === 'undefined') return;
+	var swiperEl = $c.get(0);
+	var nextMode = window.innerWidth <= 1240 ? 'mobile' : 'desktop';
+	if (!swiperEl) return;
+
+	if (mainQuickLinksSwiper && mainQuickLinksSwiperMode !== nextMode) {
+		mainQuickLinksSwiper.destroy(true, true);
+		mainQuickLinksSwiper = null;
+	}
+
+	if (!mainQuickLinksSwiper) {
+		mainQuickLinksSwiper = new Swiper(swiperEl, {
+			slidesPerView: 'auto',
+			spaceBetween: 12,
+			freeMode: true,
+			resistanceRatio: 0,
+			scrollbar: {
+				el: '#main_quick_links_scrollbar',
+				draggable: true,
+				hide: true,
+			},
+			breakpoints: {
+				1241: {
+					scrollbar: false,
+				},
+			},
+		});
+		mainQuickLinksSwiperMode = nextMode;
+	}
+
+	mainQuickLinksSwiper.update();
+	if (mainQuickLinksSwiper.scrollbar && typeof mainQuickLinksSwiper.scrollbar.updateSize === 'function') {
+		mainQuickLinksSwiper.scrollbar.updateSize();
+	}
+}
+
+$(function () {
+	mainVisualSwiperInit();
+	$(window).on('resize', function () {
+		clearTimeout(mainVisualSwiperResizeTimer);
+		mainVisualSwiperResizeTimer = setTimeout(mainVisualSwiperInit, 150);
+		clearTimeout(mainQuickLinksSwiperResizeTimer);
+		mainQuickLinksSwiperResizeTimer = setTimeout(mainQuickLinksSwiperInit, 150);
+	});
+	mainQuickLinksSwiperInit();
+	mainNoticeTabsInit();
+	mainActivityTabsInit();
+	ensureMainActivityPhotoSwiper();
+});
+</script>
+</div>
+</body>
+</html>

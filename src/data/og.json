@@ -1,0 +1,20 @@
+{
+ "accent": "#A61C2E",
+ "symbol": "재",
+ "variants": [
+  {
+   "file": "og-ko.png",
+   "title": "재산계산 2026\n상속세·증여세·부동산 세금 계산기",
+   "subtitle": "상속세 · 증여세 · 양도세 · 종부세 · 재산세 · 유류분",
+   "badge": "법령 원문(law.go.kr) 기준, 시행일 표시",
+   "brand": "재산계산"
+  },
+  {
+   "file": "og-en.png",
+   "title": "Korean wealth taxes 2026\ninheritance, gift and property tax",
+   "subtitle": "Inheritance · Gift · Capital gains · Holding tax · Forced heirship",
+   "badge": "Built from law.go.kr statutes, dated",
+   "brand": "Jaesangyesan"
+  }
+ ]
+}

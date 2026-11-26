@@ -1,0 +1,22 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import LegalIdentity from '../../components/LegalIdentity.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title="Jaesangyesan contact: report a wrong rate or a missed amendment" description="Write to the publisher of Jaesangyesan to report a tax rate, deduction or deadline that has changed, ask about the method or embed a calculator. No tax advice." lang={lang} noindex={true} breadcrumbs={[{ label: 'Contact' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Contact</h1>
+    <p>One address, read every week: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. There is no phone line and no form.</p>
+    <h2>Reporting an error</h2>
+    <p>Send the link to the article on law.go.kr that has changed, or the link to the calculator, which carries only the figures you chose. Never send tax bills, family register extracts or other personal documents: we do not need them and delete any we receive. The <a href={route('editorial', lang)}>editorial policy</a> says what happens next.</p>
+    <h2>What we cannot do</h2>
+    <p>We review no individual situation and recommend no accountant or lawyer. For national taxes, the National Tax Service answers on 126; for acquisition and property tax, the tax division of your city or district office; for inheritance and divorce procedures, the Korea Legal Aid Corporation on 132 or the help desk of the family court.</p>
+    <h2>Embedding a calculator</h2>
+    <p>Community sites, expat groups and local media can embed the inheritance tax calculator for free. The code is on <a href={route('widget', lang)}>Embed the calculator</a>.</p>
+    <h2>Publisher</h2>
+    <LegalIdentity lang={lang} />
+    <p>{AUTHOR_NAME} is responsible for the content of Jaesangyesan; full details are in the <a href={route('terms', lang)}>legal notice</a>. Updated: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

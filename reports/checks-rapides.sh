@@ -1,0 +1,4 @@
+#!/bin/bash
+# Contrôles statiques rapides (sans build ni check-sources réseau). Usage : bash reports/checks-rapides.sh
+cd "$(dirname "$0")/.."
+for c in "python3 scripts/check-code.py ." "python3 scripts/check-seo.py ." "python3 scripts/check-unique.py ." "python3 scripts/check-trame.py ." "python3 scripts/check-liens.py ." "python3 scripts/check-simulateurs.py ." "python3 scripts/check-hreflang.py ." "python3 scripts/check-anglais.py ." "python3 scripts/check-motcle.py ." "node scripts/check-legal.mjs" "node scripts/typo-nbsp.mjs dist --check" "python3 scripts/check-cookies.py ." "node scripts/check-droits.mjs ." "node scripts/check-copie.mjs ." "python3 scripts/check-regles.py ." "python3 scripts/check-portefeuille.py ."; do echo "=== $c (rc en fin)"; bash -c "$c" 2>&1 | tail -${N:-10} | cut -c1-${W:-330}; echo "rc=${PIPESTATUS[0]}"; done

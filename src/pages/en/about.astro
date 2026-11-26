@@ -1,0 +1,29 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, AUTHOR_ROLE } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { personSchema, organizationSchema, breadcrumbSchema, profilePageSchema } from '../../lib/seo';
+import { displayDate } from '../../lib/format';
+import { P } from '../../lib/engine/params';
+const lang = 'en';
+---
+<PageLayout title="About Jaesangyesan: who runs it and why from the statutes" description="Who publishes Jaesangyesan, why Korean inheritance, gift and home taxes and the inheritance and divorce deadlines are computed from the statutes, and what we do not do." lang={lang} noindex={true} showAuthor={false} jsonLd={[personSchema(lang), organizationSchema(lang), profilePageSchema({ path: route('about', lang), lang }), breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'About', path: route('about', lang) }])]} breadcrumbs={[{ label: 'About' }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">About Jaesangyesan</h1></header>
+  <div class="prose prose-slate max-w-none">
+    <div class="not-prose mb-6"><p class="text-lg font-semibold text-navy-900">{AUTHOR_NAME}</p><p class="text-navy-700">{AUTHOR_ROLE[lang]}</p></div>
+    <p>Jaesangyesan is run by Radif Partners, a company based in France. After a parent dies, before helping a child with money, when a home is bought or sold, ahead of a divorce, two questions come first: how much is due, and by when. This site answers those two and nothing else.</p>
+    <h2>Why it exists</h2>
+    <p>Writing on Korean tax often blends bills with the law in force: figures the government has announced but the National Assembly has not passed circulate as if settled. Jaesangyesan computes only from provisions in force, and gives each one its effective date and the day we read it. Where a relief has an end date, that date is shown.</p>
+    <h2>Where the figures come from</h2>
+    <p>Rates, deductions and deadlines were read on the National Law Information Center (law.go.kr): the Inheritance and Gift Tax Act, the Income Tax Act, the Comprehensive Real Estate Holding Tax Act, the Local Tax Act, the Civil Act and their decrees, last checked on {displayDate(P.retrieved_at, 'en-GB')}. Child support uses the Seoul Family Court table as applied by the Child Support Agency calculator. The order of each calculation is on the <a href={route('method', lang)}>method</a> page.</p>
+    <h2>What we are not</h2>
+    <p>Radif Partners is not a tax or law firm. It prepares no return, reviews no individual situation, refers no one and takes no commission. Results are estimates: the tax office or district office sets the tax on its bill, and a court decides an inheritance or a divorce.</p>
+    <h2>Funding and data</h2>
+    <p>The site is free, with no account. Calculations run in your browser and the amounts you enter never reach us. If advertising appears one day, it will not sit above a calculator or recommend a firm.</p>
+    <h2>Why Korean and English</h2>
+    <p>Foreign residents and Koreans abroad with assets or family in Korea meet the same taxes and deadlines, usually without an English text of the law. Every page exists in both languages.</p>
+    <h2>Contact</h2>
+    <p>If a figure is wrong or an amendment is missing, write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See also the <a href={route('editorial', lang)}>editorial policy</a> and the <a href={route('terms', lang)}>legal notice</a>.</p>
+    <p class="text-sm text-navy-700">Statutes checked on <time datetime={P.retrieved_at}>{displayDate(P.retrieved_at, 'en-GB')}</time>.</p>
+  </div>
+</PageLayout>

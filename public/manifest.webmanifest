@@ -1,0 +1,21 @@
+{
+ "name": "재산계산",
+ "short_name": "재산계산",
+ "description": "상속세·증여세·양도세·종부세·재산세·취득세와 상속포기·유류분·재산분할 기한을 법령 원문으로 계산합니다. 시행 중인 법과 개정안을 구분합니다.",
+ "start_url": "/ko/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#A61C2E",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

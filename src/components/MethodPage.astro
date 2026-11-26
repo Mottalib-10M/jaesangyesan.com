@@ -1,0 +1,79 @@
+---
+/** 계산 방식과 출처 (page de confiance, RECETTE §8.2) : d'où viennent les chiffres, comment le moteur calcule, ce qu'il ne fait pas. */
+import PageLayout from '../layouts/PageLayout.astro';
+import { route, type Locale } from '../i18n/routes';
+import { P } from '../lib/engine/params';
+import * as M from '../lib/engine/index';
+import { formatMan, formatPercent, displayDate } from '../lib/format';
+import { breadcrumbSchema, webPageSchema } from '../lib/seo';
+import { CONTACT_EMAIL } from '../data/site-config';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const ko = lang === 'ko';
+const w = (n: number) => formatMan(n, lang);
+const pc = (x: number) => formatPercent(x, 0, lang);
+const d = (iso: string) => displayDate(iso, ko ? 'ko-KR' : 'en-GB');
+const title = ko ? '재산계산 계산 방식: 세법 조문·출처·검증 2026' : 'Calculation method 2026: Korean tax statutes, sources, tests';
+const description = ko ? '재산계산의 모든 숫자는 시행 중인 법령 조문에서 옵니다. 출처, 계산 순서, 날짜 계산, 개정안을 다루는 방법, 검증 테스트와 계산의 한계를 공개합니다.' : 'Every figure on Jaesangyesan comes from a Korean statute in force: the sources, the order of each calculation, how dates are counted, how bills are handled.';
+const h1 = ko ? '계산 방식과 출처' : 'Method and sources';
+const path = route('method', lang);
+const sources = Object.values(P.sources);
+const X = P.exemple.valeurs;
+const ex = M.inheritance({ assets: X.assets, fin: X.fin, debts: X.debts, funeral: 0, spouse: true, spouseGets: X.spGets, children: X.children });
+---
+<PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: ko ? '홈' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
+  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  {ko ? (
+  <div class="prose prose-slate max-w-none">
+    <p>재산계산의 계산기는 국가법령정보센터(law.go.kr)에 실린 시행 중인 법률과 시행령의 숫자만 씁니다. 세율, 공제, 비율, 기한은 모두 한 파일에 모여 있고, 숫자마다 근거 조문과 그 판의 시행일, 확인한 날짜가 붙어 있습니다. 마지막 확인일은 <time datetime={P.retrieved_at}>{d(P.retrieved_at)}</time>입니다. 본문은 숫자를 직접 적지 않고 이 파일에서 읽어 옵니다.</p>
+    <h2>1. 시행 중인 법과 개정안을 가르는 기준</h2>
+    <p>공포되어 시행 중인 조문만 계산에 넣습니다. 정부가 발표한 세제개편안이나 국회에 올라간 법안은, 본회의를 통과해 공포되기 전에는 결과에 넣지 않습니다. {d(P.retrieved_at)} 현재 국가법령정보센터의 연혁을 보면 상속세 및 증여세법, 종합부동산세법, 지방세법에 2026년 정부 세제개편안을 반영해 공포된 개정 법률은 없습니다. 그래서 2027년 값은 어디에도 넣지 않았습니다. 끝나는 날이 정해진 규정은 날짜를 적습니다. 1세대 1주택 재산세 특례세율은 {d(P.js.oneUntil)}까지 성립한 납세의무에만 적용되고, 다주택 양도소득세 중과 배제는 {d(P.cgt.surcharge.suspendedUntil)}까지 판 집에 적용되었습니다.</p>
+    <h2>2. 계산 순서: 상속세를 예로</h2>
+    <p data-etapes>재산 {w(X.assets)}, 빚 {w(X.debts)}, 배우자와 자녀 {X.children}명이라면, 재산에서 빚과 장례비 최소 인정액 {w(ex.funeral)}을 빼 과세가액 {w(ex.value)}이 됩니다. 여기서 일괄공제 {w(ex.lump)}, 배우자 상속공제 {w(ex.spouse)}, 금융재산 상속공제 {w(ex.fin)}을 빼면 과세표준은 {w(ex.base)}입니다. 세율표를 적용한 세액 {w(ex.tax)}에서 기한 내 신고 세액공제 {pc(P.sj.filingCredit)}를 빼면 낼 세금은 {w(ex.due)}입니다. 같은 계산을 테스트가 매번 다시 확인합니다.</p>
+    <h2>3. 날짜와 기한</h2>
+    <p>기간은 민법 제157조, 제160조, 제161조에 따라 셉니다. 첫날은 넣지 않고, 월이나 연으로 정한 기간은 마지막 달의 같은 날에 끝나며, 그날이 없으면 그달 말일에 끝납니다. 마지막 날이 토요일이나 일요일이면 다음 월요일로 넘깁니다. 공휴일은 반영하지 않으므로 기한이 공휴일 근처라면 법원이나 세무서에 확인하십시오. 세금 신고기한은 세법이 정한 대로 사건이 있은 달의 말일부터 셉니다.</p>
+    <h2>4. 어림한 부분</h2>
+    <p>법이 고지서 자료를 요구하는 계산은 어림값임을 화면에 적습니다. 종합부동산세에서 빼 주는 재산세는 집 여러 채를 한 채처럼 보고 계산합니다. 재산세의 과세표준 상한과 세부담 상한, 지역자원시설세는 넣지 않습니다. 상속세의 배우자 공제는 실제로 나눈 금액과 법정상속분 한도 가운데 작은 금액으로 봅니다.</p>
+    <h2>5. 법에 금액이 없는 것</h2>
+    <p>재산분할의 기여도와 이혼 위자료에는 법이 정한 비율이나 금액이 없습니다. 계산기는 직접 고른 비율로만 계산하고 그 사실을 밝힙니다. 양육비는 서울가정법원 {P.yangyuk.version}년 양육비산정기준표의 평균 금액을 쓰며, 이 표는 법원을 구속하지 않습니다.</p>
+    <h2>6. 검증</h2>
+    <p>계산 엔진에는 세율 구간의 경계값과 사례로 만든 자동 테스트가 붙어 있습니다. 상속세·증여세 세율표의 각 경계, 배우자 공제의 최소·최대, 고가주택 양도차익 안분, 장기보유 특별공제표, 취득세 6억~9억 구간, 재산세 특례세율, 유류분 비율, 기간 계산이 모두 테스트됩니다. 하나라도 실패하면 사이트를 새로 올릴 수 없습니다.</p>
+    <h2>7. 계산기가 하지 않는 것</h2>
+    <ul>
+      <li>부동산이나 비상장주식의 가액을 평가하지 않습니다. 넣으신 금액으로 계산합니다.</li>
+      <li>가업상속공제, 영농상속공제, 각종 감면처럼 요건이 복잡한 특례는 계산하지 않습니다.</li>
+      <li>개별 사안에 대해 세무·법률 자문을 하지 않으며 전문가를 소개하지 않습니다.</li>
+    </ul>
+    <h2>8. 업데이트와 오류 신고</h2>
+    <p>연말 세법 개정이 공포되면 모든 숫자를 다시 읽습니다. 오류를 발견하면 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>으로 알려 주십시오. 자세한 원칙은 <a href={route('editorial', lang)}>편집 원칙</a>에 있습니다.</p>
+    <h2>모든 출처</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label.ko}</a></li>)}</ul>
+  </div>
+  ) : (
+  <div class="prose prose-slate max-w-none">
+    <p>Jaesangyesan's calculators use only figures from acts and decrees in force, as published on Korea's National Law Information Center (law.go.kr). Every rate, deduction, ratio and deadline sits in one file, each with its article, the effective date of the version and the day it was read. The last check was on <time datetime={P.retrieved_at}>{d(P.retrieved_at)}</time>. Page texts never type a figure by hand: they read it from that file.</p>
+    <h2>1. Law in force versus bills</h2>
+    <p>Only promulgated provisions in force enter a calculation. A government tax reform plan or a bill before the National Assembly stays out of every result until it is passed and promulgated. As of {d(P.retrieved_at)}, the amendment history on law.go.kr shows no promulgated act carrying the government's 2026 reform plan into the Inheritance and Gift Tax Act, the Holding Tax Act or the Local Tax Act, so no 2027 value appears anywhere on the site. Provisions with an end date are shown with it: the reduced property tax rates for a single home apply to liabilities arising up to {d(P.js.oneUntil)}, and the suspension of the multi-home capital gains surcharge covered sales up to {d(P.cgt.surcharge.suspendedUntil)}.</p>
+    <h2>2. Order of a calculation: inheritance tax</h2>
+    <p data-etapes>For an estate of {w(X.assets)} with {w(X.debts)} of debt, a spouse and {X.children} children: assets less debts and the minimum funeral allowance of {w(ex.funeral)} give a taxable estate of {w(ex.value)}. Taking off the lump-sum deduction of {w(ex.lump)}, the spouse deduction of {w(ex.spouse)} and the financial assets deduction of {w(ex.fin)} leaves a tax base of {w(ex.base)}. The schedule gives {w(ex.tax)}; after the {pc(P.sj.filingCredit)} credit for filing on time, {w(ex.due)} is due. A test repeats this calculation on every build.</p>
+    <h2>3. Dates and deadlines</h2>
+    <p>Periods follow articles 157, 160 and 161 of the Civil Act: the first day is not counted, a period in months or years ends on the same date in the final month, or on the last day of that month if the date does not exist, and a last day falling on a Saturday or Sunday moves to Monday. Public holidays are not handled, so check with the court or tax office when a deadline falls near one. Tax filing deadlines run, as the tax acts say, from the end of the month of the event.</p>
+    <h2>4. Where we approximate</h2>
+    <p>Where the law needs data from the bill itself, the screen says the figure is approximate. The property tax offset against holding tax treats several homes as one. Caps on the property tax base and bill and the regional resource facility tax are left out. The spouse deduction is taken as the lower of what the spouse receives and the statutory-share limit.</p>
+    <h2>5. Where the law sets no figure</h2>
+    <p>No statute sets a contribution rate for dividing property or an amount of divorce damages; the calculator uses the rate you choose and says so. Child support uses the average amounts of the Seoul Family Court {P.yangyuk.version} table, which does not bind the court.</p>
+    <h2>6. Tests</h2>
+    <p>The engine carries automated tests at bracket limits and on worked cases: each limit of the inheritance and gift schedule, the minimum and maximum spouse deduction, the split of a gain above the exemption price, the long-term holding tables, the sliding acquisition tax band, the reduced property tax rates, the forced-share fractions and the counting of periods. One failing test blocks publication.</p>
+    <h2>7. What the calculators do not do</h2>
+    <ul>
+      <li>They do not value real estate or unlisted shares; they use the amounts you enter.</li>
+      <li>They do not compute reliefs with complex conditions such as the family-business or farming deductions.</li>
+      <li>They give no tax or legal advice on individual situations and refer no one.</li>
+    </ul>
+    <h2>8. Updates and error reports</h2>
+    <p>All figures are reread when the year-end tax amendments are promulgated. If you spot an error, write to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. See the <a href={route('editorial', lang)}>editorial policy</a>.</p>
+    <h2>All sources</h2>
+    <ul>{sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label.en}</a></li>)}</ul>
+  </div>
+  )}
+</PageLayout>

@@ -1,0 +1,26 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title="Jaesangyesan editorial policy: law in force, bills kept apart" description="How Jaesangyesan turns Korean tax and civil statutes into calculators: only provisions in force, each dated, bills shown apart, tests before publishing, errors fixed." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <div class="prose prose-slate max-w-none">
+    <h1>Editorial policy and corrections</h1>
+    <p>A deduction taken from a bill that never passed can cost a family millions of won at filing time; a renunciation filed a day late leaves the heirs with the debts. This page says where our figures come from and what we do when one is wrong.</p>
+    <h2>Responsibility</h2><p>{AUTHOR_NAME} answers for every rate, deduction and deadline shown here. A figure that does not match its source can be reported to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Law in force, bills, and court practice</h2>
+    <ul>
+      <li><strong>Law in force</strong>: acts and decrees as published on law.go.kr, with the version’s effective date. Only these enter a calculation.</li>
+      <li><strong>Bills and reform plans</strong>: never in a result. When a plan could change an answer, the page says so in words, with its status on the date shown.</li>
+      <li><strong>Court practice</strong>: where the statute sets no figure (contribution shares in a property division, damages, child support), the page says there is no legal scale and shows only the court’s published table, labelled as non-binding.</li>
+    </ul>
+    <h2>No recommended professional</h2><p>We rate and recommend no tax accountant, lawyer or firm, and none has paid to appear here.</p>
+    <h2>Checks before publication</h2><p>Each calculation is covered by tests at the bracket limits and on worked cases; an update that fails them is not published.</p>
+    <h2>Update schedule</h2><p>Statutes are reread when the annual tax amendments are promulgated, when a decree changes a ratio, and at least every six months. The date read is on every page.</p>
+    <h2>Handling errors</h2>
+    <ol><li>Check the report against the article on law.go.kr.</li><li>Fix the parameter file and add a test for the case.</li><li>Put a new date on the pages concerned and, for a significant error, say what changed.</li></ol>
+    <h2>Independence</h2><p>No commercial link with any tax or law firm, bank, insurer or estate agent. Any such link would be stated plainly.</p>
+    <p>See also the <a href={route('method', lang)}>method</a>. Version: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

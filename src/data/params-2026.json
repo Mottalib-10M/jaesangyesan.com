@@ -1,0 +1,1010 @@
+{
+ "_lisezmoi": "Tous les paramètres légaux du site (RECETTE §4). Chaque valeur lue sur la source officielle citée (law.go.kr, texte en vigueur) le retrieved_at. Aucune valeur du projet de réforme fiscale 2026 (non promulgué au 2026-11-26).",
+ "year": 2026,
+ "retrieved_at": "2026-11-26",
+ "valid_from": "2026-01-01",
+ "valid_to": "2026-12-31",
+ "sources": {
+  "sj26": {
+   "url": "https://www.law.go.kr/법령/상속세및증여세법/제26조",
+   "label": {
+    "ko": "상속세 및 증여세법 제26조·제56조 (세율)",
+    "en": "Inheritance and Gift Tax Act arts. 26 and 56 (rates)"
+   },
+   "published": "2026-01-02",
+   "retrieved": "2026-11-26"
+  },
+  "sj18": {
+   "url": "https://www.law.go.kr/법령/상속세및증여세법/제18조",
+   "label": {
+    "ko": "상속세 및 증여세법 제18조~제24조 (상속공제)",
+    "en": "Inheritance and Gift Tax Act arts. 18 to 24 (deductions)"
+   },
+   "published": "2026-01-02",
+   "retrieved": "2026-11-26"
+  },
+  "sj13": {
+   "url": "https://www.law.go.kr/법령/상속세및증여세법/제13조",
+   "label": {
+    "ko": "상속세 및 증여세법 제13조·제14조 (과세가액, 채무·장례비용)",
+    "en": "Inheritance and Gift Tax Act arts. 13 and 14 (taxable value, debts, funeral costs)"
+   },
+   "published": "2026-01-02",
+   "retrieved": "2026-11-26"
+  },
+  "sjr9": {
+   "url": "https://www.law.go.kr/법령/상속세및증여세법시행령/제9조",
+   "label": {
+    "ko": "상속세 및 증여세법 시행령 제9조 (장례비용)",
+    "en": "Enforcement Decree of the Inheritance and Gift Tax Act art. 9 (funeral costs)"
+   },
+   "published": "2026-10-01",
+   "retrieved": "2026-11-26"
+  },
+  "sj27": {
+   "url": "https://www.law.go.kr/법령/상속세및증여세법/제27조",
+   "label": {
+    "ko": "상속세 및 증여세법 제27조·제57조 (세대를 건너뛴 상속·증여 할증)",
+    "en": "Inheritance and Gift Tax Act arts. 27 and 57 (generation-skipping surcharge)"
+   },
+   "published": "2026-01-02",
+   "retrieved": "2026-11-26"
+  },
+  "sj47": {
+   "url": "https://www.law.go.kr/법령/상속세및증여세법/제47조",
+   "label": {
+    "ko": "상속세 및 증여세법 제47조 (증여세 과세가액, 10년 합산)",
+    "en": "Inheritance and Gift Tax Act art. 47 (ten-year aggregation of gifts)"
+   },
+   "published": "2026-01-02",
+   "retrieved": "2026-11-26"
+  },
+  "sj53": {
+   "url": "https://www.law.go.kr/법령/상속세및증여세법/제53조",
+   "label": {
+    "ko": "상속세 및 증여세법 제53조·제53조의2 (증여재산 공제, 혼인·출산 공제)",
+    "en": "Inheritance and Gift Tax Act arts. 53 and 53-2 (gift deductions, marriage and childbirth)"
+   },
+   "published": "2026-01-02",
+   "retrieved": "2026-11-26"
+  },
+  "sj67": {
+   "url": "https://www.law.go.kr/법령/상속세및증여세법/제67조",
+   "label": {
+    "ko": "상속세 및 증여세법 제67조·제68조 (신고기한)",
+    "en": "Inheritance and Gift Tax Act arts. 67 and 68 (filing deadlines)"
+   },
+   "published": "2026-01-02",
+   "retrieved": "2026-11-26"
+  },
+  "sj69": {
+   "url": "https://www.law.go.kr/법령/상속세및증여세법/제69조",
+   "label": {
+    "ko": "상속세 및 증여세법 제69조 (신고세액공제)",
+    "en": "Inheritance and Gift Tax Act art. 69 (credit for filing on time)"
+   },
+   "published": "2026-01-02",
+   "retrieved": "2026-11-26"
+  },
+  "so55": {
+   "url": "https://www.law.go.kr/법령/소득세법/제55조",
+   "label": {
+    "ko": "소득세법 제55조 (기본세율)",
+    "en": "Income Tax Act art. 55 (basic rates)"
+   },
+   "published": "2026-07-01",
+   "retrieved": "2026-11-26"
+  },
+  "so89": {
+   "url": "https://www.law.go.kr/법령/소득세법/제89조",
+   "label": {
+    "ko": "소득세법 제89조 (1세대 1주택 비과세)",
+    "en": "Income Tax Act art. 89 (single-home exemption)"
+   },
+   "published": "2026-07-01",
+   "retrieved": "2026-11-26"
+  },
+  "so95": {
+   "url": "https://www.law.go.kr/법령/소득세법/제95조",
+   "label": {
+    "ko": "소득세법 제95조 (양도소득금액, 장기보유 특별공제)",
+    "en": "Income Tax Act art. 95 (long-term holding deduction)"
+   },
+   "published": "2026-07-01",
+   "retrieved": "2026-11-26"
+  },
+  "so103": {
+   "url": "https://www.law.go.kr/법령/소득세법/제103조",
+   "label": {
+    "ko": "소득세법 제103조 (양도소득 기본공제)",
+    "en": "Income Tax Act art. 103 (basic deduction)"
+   },
+   "published": "2026-07-01",
+   "retrieved": "2026-11-26"
+  },
+  "so104": {
+   "url": "https://www.law.go.kr/법령/소득세법/제104조",
+   "label": {
+    "ko": "소득세법 제104조 (양도소득세 세율)",
+    "en": "Income Tax Act art. 104 (capital gains tax rates)"
+   },
+   "published": "2026-07-01",
+   "retrieved": "2026-11-26"
+  },
+  "so14": {
+   "url": "https://www.law.go.kr/법령/소득세법/제14조",
+   "label": {
+    "ko": "소득세법 제14조·제129조 (금융소득 종합과세 기준, 원천징수세율)",
+    "en": "Income Tax Act arts. 14 and 129 (financial income threshold, withholding)"
+   },
+   "published": "2026-07-01",
+   "retrieved": "2026-11-26"
+  },
+  "sor154": {
+   "url": "https://www.law.go.kr/법령/소득세법시행령/제154조",
+   "label": {
+    "ko": "소득세법 시행령 제154조 (1세대 1주택의 범위)",
+    "en": "Enforcement Decree of the Income Tax Act art. 154 (single-home conditions)"
+   },
+   "published": "2026-10-01",
+   "retrieved": "2026-11-26"
+  },
+  "sor157": {
+   "url": "https://www.law.go.kr/법령/소득세법시행령/제157조",
+   "label": {
+    "ko": "소득세법 시행령 제157조 (대주주의 범위)",
+    "en": "Enforcement Decree of the Income Tax Act art. 157 (major shareholders)"
+   },
+   "published": "2026-10-01",
+   "retrieved": "2026-11-26"
+  },
+  "sor160": {
+   "url": "https://www.law.go.kr/법령/소득세법시행령/제160조",
+   "label": {
+    "ko": "소득세법 시행령 제160조 (고가주택 양도차익 계산)",
+    "en": "Enforcement Decree of the Income Tax Act art. 160 (high-value homes)"
+   },
+   "published": "2026-10-01",
+   "retrieved": "2026-11-26"
+  },
+  "sor167": {
+   "url": "https://www.law.go.kr/법령/소득세법시행령/제167조의3",
+   "label": {
+    "ko": "소득세법 시행령 제167조의3·제167조의10 (다주택 중과 대상과 제외)",
+    "en": "Enforcement Decree of the Income Tax Act arts. 167-3 and 167-10 (multi-home surcharge)"
+   },
+   "published": "2026-10-01",
+   "retrieved": "2026-11-26"
+  },
+  "jb8": {
+   "url": "https://www.law.go.kr/법령/종합부동산세법/제8조",
+   "label": {
+    "ko": "종합부동산세법 제8조 (과세표준)",
+    "en": "Comprehensive Real Estate Holding Tax Act art. 8 (tax base)"
+   },
+   "published": "2026-01-01",
+   "retrieved": "2026-11-26"
+  },
+  "jb9": {
+   "url": "https://www.law.go.kr/법령/종합부동산세법/제9조",
+   "label": {
+    "ko": "종합부동산세법 제9조·제10조 (세율, 세액공제, 세부담 상한)",
+    "en": "Comprehensive Real Estate Holding Tax Act arts. 9 and 10 (rates, credits, cap)"
+   },
+   "published": "2026-01-01",
+   "retrieved": "2026-11-26"
+  },
+  "jb16": {
+   "url": "https://www.law.go.kr/법령/종합부동산세법/제16조",
+   "label": {
+    "ko": "종합부동산세법 제16조·제20조 (납부기간, 분납)",
+    "en": "Comprehensive Real Estate Holding Tax Act arts. 16 and 20 (payment, instalments)"
+   },
+   "published": "2026-01-01",
+   "retrieved": "2026-11-26"
+  },
+  "jbr2": {
+   "url": "https://www.law.go.kr/법령/종합부동산세법시행령/제2조의4",
+   "label": {
+    "ko": "종합부동산세법 시행령 제2조의4·제4조의3 (공정시장가액비율, 재산세 공제)",
+    "en": "Enforcement Decree of the Holding Tax Act arts. 2-4 and 4-3 (fair market ratio, property tax offset)"
+   },
+   "published": "2026-10-01",
+   "retrieved": "2026-11-26"
+  },
+  "js11": {
+   "url": "https://www.law.go.kr/법령/지방세법/제11조",
+   "label": {
+    "ko": "지방세법 제11조 (부동산 취득세 세율)",
+    "en": "Local Tax Act art. 11 (acquisition tax rates)"
+   },
+   "published": "2026-07-01",
+   "retrieved": "2026-11-26"
+  },
+  "js13": {
+   "url": "https://www.law.go.kr/법령/지방세법/제13조의2",
+   "label": {
+    "ko": "지방세법 제13조의2 (다주택 취득 중과)",
+    "en": "Local Tax Act art. 13-2 (surcharge on additional homes)"
+   },
+   "published": "2026-07-01",
+   "retrieved": "2026-11-26"
+  },
+  "js103": {
+   "url": "https://www.law.go.kr/법령/지방세법/제103조의3",
+   "label": {
+    "ko": "지방세법 제103조의3 (양도소득 개인지방소득세)",
+    "en": "Local Tax Act art. 103-3 (local income tax on capital gains)"
+   },
+   "published": "2026-07-01",
+   "retrieved": "2026-11-26"
+  },
+  "js110": {
+   "url": "https://www.law.go.kr/법령/지방세법/제110조",
+   "label": {
+    "ko": "지방세법 제110조·제111조 (재산세 과세표준과 세율)",
+    "en": "Local Tax Act arts. 110 and 111 (property tax base and rates)"
+   },
+   "published": "2026-07-01",
+   "retrieved": "2026-11-26"
+  },
+  "js111b": {
+   "url": "https://www.law.go.kr/법령/지방세법/제111조의2",
+   "label": {
+    "ko": "지방세법 제111조의2 (1세대 1주택 세율 특례, 2026. 12. 28.까지)",
+    "en": "Local Tax Act art. 111-2 (single-home reduced rates, until 28 December 2026)"
+   },
+   "published": "2026-07-01",
+   "retrieved": "2026-11-26"
+  },
+  "js114": {
+   "url": "https://www.law.go.kr/법령/지방세법/제114조",
+   "label": {
+    "ko": "지방세법 제114조·제115조 (과세기준일, 납기)",
+    "en": "Local Tax Act arts. 114 and 115 (assessment date, due dates)"
+   },
+   "published": "2026-07-01",
+   "retrieved": "2026-11-26"
+  },
+  "js151": {
+   "url": "https://www.law.go.kr/법령/지방세법/제151조",
+   "label": {
+    "ko": "지방세법 제151조 (지방교육세)",
+    "en": "Local Tax Act art. 151 (local education tax)"
+   },
+   "published": "2026-07-01",
+   "retrieved": "2026-11-26"
+  },
+  "jsr109": {
+   "url": "https://www.law.go.kr/법령/지방세법시행령/제109조",
+   "label": {
+    "ko": "지방세법 시행령 제109조 (공정시장가액비율)",
+    "en": "Enforcement Decree of the Local Tax Act art. 109 (fair market value ratio)"
+   },
+   "published": "2026-10-01",
+   "retrieved": "2026-11-26"
+  },
+  "jt36": {
+   "url": "https://www.law.go.kr/법령/지방세특례제한법/제36조의3",
+   "label": {
+    "ko": "지방세특례제한법 제36조의3 (생애최초 주택 취득세 감면)",
+    "en": "Restriction of Special Local Taxation Act art. 36-3 (first-home relief)"
+   },
+   "published": "2026-06-02",
+   "retrieved": "2026-11-26"
+  },
+  "nt5": {
+   "url": "https://www.law.go.kr/법령/농어촌특별세법/제5조",
+   "label": {
+    "ko": "농어촌특별세법 제4조·제5조 (비과세, 세율)",
+    "en": "Act on Special Rural Development Tax arts. 4 and 5"
+   },
+   "published": "2026-05-12",
+   "retrieved": "2026-11-26"
+  },
+  "st5": {
+   "url": "https://www.law.go.kr/법령/증권거래세법시행령/제5조",
+   "label": {
+    "ko": "증권거래세법 시행령 제5조 (탄력세율)",
+    "en": "Enforcement Decree of the Securities Transaction Tax Act art. 5"
+   },
+   "published": "2026-01-02",
+   "retrieved": "2026-11-26"
+  },
+  "jt104": {
+   "url": "https://www.law.go.kr/법령/조세특례제한법/제104조의27",
+   "label": {
+    "ko": "조세특례제한법 제104조의27 (고배당기업 배당소득 분리과세)",
+    "en": "Restriction of Special Taxation Act art. 104-27 (separate taxation of high dividends)"
+   },
+   "published": "2026-09-18",
+   "retrieved": "2026-11-26"
+  },
+  "mb1000": {
+   "url": "https://www.law.go.kr/법령/민법/제1000조",
+   "label": {
+    "ko": "민법 제1000조·제1003조·제1009조 (상속 순위와 법정상속분)",
+    "en": "Civil Act arts. 1000, 1003 and 1009 (order of heirs, statutory shares)"
+   },
+   "published": "2026-03-17",
+   "retrieved": "2026-11-26"
+  },
+  "mb1019": {
+   "url": "https://www.law.go.kr/법령/민법/제1019조",
+   "label": {
+    "ko": "민법 제1019조·제1026조 (승인·포기 기간, 법정단순승인)",
+    "en": "Civil Act arts. 1019 and 1026 (three-month period, deemed acceptance)"
+   },
+   "published": "2026-03-17",
+   "retrieved": "2026-11-26"
+  },
+  "mb1030": {
+   "url": "https://www.law.go.kr/법령/민법/제1030조",
+   "label": {
+    "ko": "민법 제1028조~제1034조 (한정승인)",
+    "en": "Civil Act arts. 1028 to 1034 (qualified acceptance)"
+   },
+   "published": "2026-03-17",
+   "retrieved": "2026-11-26"
+  },
+  "mb1041": {
+   "url": "https://www.law.go.kr/법령/민법/제1041조",
+   "label": {
+    "ko": "민법 제1041조~제1043조 (상속포기)",
+    "en": "Civil Act arts. 1041 to 1043 (renunciation)"
+   },
+   "published": "2026-03-17",
+   "retrieved": "2026-11-26"
+  },
+  "mb1112": {
+   "url": "https://www.law.go.kr/법령/민법/제1112조",
+   "label": {
+    "ko": "민법 제1112조~제1118조 (유류분)",
+    "en": "Civil Act arts. 1112 to 1118 (forced share)"
+   },
+   "published": "2026-03-17",
+   "retrieved": "2026-11-26"
+  },
+  "mb836": {
+   "url": "https://www.law.go.kr/법령/민법/제836조의2",
+   "label": {
+    "ko": "민법 제836조의2 (협의이혼 절차, 숙려기간)",
+    "en": "Civil Act art. 836-2 (divorce by agreement, waiting period)"
+   },
+   "published": "2026-03-17",
+   "retrieved": "2026-11-26"
+  },
+  "mb837": {
+   "url": "https://www.law.go.kr/법령/민법/제837조",
+   "label": {
+    "ko": "민법 제837조 (이혼과 자녀의 양육책임)",
+    "en": "Civil Act art. 837 (care of children after divorce)"
+   },
+   "published": "2026-03-17",
+   "retrieved": "2026-11-26"
+  },
+  "mb839": {
+   "url": "https://www.law.go.kr/법령/민법/제839조의2",
+   "label": {
+    "ko": "민법 제839조의2 (재산분할청구권)",
+    "en": "Civil Act art. 839-2 (division of property)"
+   },
+   "published": "2026-03-17",
+   "retrieved": "2026-11-26"
+  },
+  "mb843": {
+   "url": "https://www.law.go.kr/법령/민법/제843조",
+   "label": {
+    "ko": "민법 제843조·제806조 (이혼과 손해배상)",
+    "en": "Civil Act arts. 843 and 806 (damages on divorce)"
+   },
+   "published": "2026-03-17",
+   "retrieved": "2026-11-26"
+  },
+  "mb766": {
+   "url": "https://www.law.go.kr/법령/민법/제766조",
+   "label": {
+    "ko": "민법 제766조 (손해배상청구권의 소멸시효)",
+    "en": "Civil Act art. 766 (limitation of damages claims)"
+   },
+   "published": "2026-03-17",
+   "retrieved": "2026-11-26"
+  },
+  "gj75": {
+   "url": "https://www.law.go.kr/법령/가족관계의등록등에관한법률/제75조",
+   "label": {
+    "ko": "가족관계의 등록 등에 관한 법률 제75조 (협의이혼 확인과 신고)",
+    "en": "Act on Registration of Family Relations art. 75 (confirmation and report of divorce)"
+   },
+   "published": "2026-03-17",
+   "retrieved": "2026-11-26"
+  },
+  "gs3": {
+   "url": "https://www.law.go.kr/법령/가사소송수수료규칙/제3조",
+   "label": {
+    "ko": "가사소송수수료규칙 제3조 (라류 가사비송 수수료)",
+    "en": "Rules on Fees for Family Litigation art. 3"
+   },
+   "published": "2016-07-01",
+   "retrieved": "2026-11-26"
+  },
+  "songdal": {
+   "url": "https://djgodung.scourt.go.kr/dcboard/new/DcNewsViewAction.work?seqnum=20986&gubun=41",
+   "label": {
+    "ko": "대전고등법원 공지: 송달료 1회분 5,640원 (2026. 7. 1.부터)",
+    "en": "Daejeon High Court notice: service fee per round from 1 July 2026"
+   },
+   "published": "2026-09-28",
+   "retrieved": "2026-11-26"
+  },
+  "ybi": {
+   "url": "https://www.childsupport.or.kr/lay1/program/S1T14C125/selfdiagnosis/supportCalc.do",
+   "label": {
+    "ko": "양육비이행관리원 양육비 계산기 (서울가정법원 2021년 양육비산정기준표 기준)",
+    "en": "Child Support Agency calculator (Seoul Family Court 2021 child support table)"
+   },
+   "retrieved": "2026-11-26"
+  }
+ },
+ "sj": {
+  "bareme": [
+   {
+    "upTo": 100000000,
+    "rate": 0.1
+   },
+   {
+    "upTo": 500000000,
+    "rate": 0.2
+   },
+   {
+    "upTo": 1000000000,
+    "rate": 0.3
+   },
+   {
+    "upTo": 3000000000,
+    "rate": 0.4
+   },
+   {
+    "upTo": null,
+    "rate": 0.5
+   }
+  ],
+  "basic": 200000000,
+  "child": 50000000,
+  "minorPerYear": 10000000,
+  "minorAge": 19,
+  "senior": 50000000,
+  "seniorAge": 65,
+  "lump": 500000000,
+  "spouseMin": 500000000,
+  "spouseMax": 3000000000,
+  "fin": {
+   "allUpTo": 20000000,
+   "rate": 0.2,
+   "min": 20000000,
+   "max": 200000000
+  },
+  "cohab": {
+   "max": 600000000,
+   "years": 10
+  },
+  "funeral": {
+   "min": 5000000,
+   "max": 10000000,
+   "bonganMax": 5000000
+  },
+  "giftBackHeirYears": 10,
+  "giftBackOtherYears": 5,
+  "capGiftsOver": 500000000,
+  "skip": {
+   "rate": 0.3,
+   "rateMinorBig": 0.4,
+   "bigOver": 2000000000
+  },
+  "filingCredit": 0.03,
+  "inheritMonths": 6,
+  "inheritMonthsAbroad": 9,
+  "giftMonths": 3,
+  "gift": {
+   "spouse": 600000000,
+   "ascAdult": 50000000,
+   "ascMinor": 20000000,
+   "desc": 50000000,
+   "otherKin": 10000000,
+   "marriage": 100000000,
+   "marriageYears": 2,
+   "aggregateYears": 10,
+   "aggregateMin": 10000000
+  }
+ },
+ "cgt": {
+  "bareme": [
+   {
+    "upTo": 14000000,
+    "rate": 0.06
+   },
+   {
+    "upTo": 50000000,
+    "rate": 0.15
+   },
+   {
+    "upTo": 88000000,
+    "rate": 0.24
+   },
+   {
+    "upTo": 150000000,
+    "rate": 0.35
+   },
+   {
+    "upTo": 300000000,
+    "rate": 0.38
+   },
+   {
+    "upTo": 500000000,
+    "rate": 0.4
+   },
+   {
+    "upTo": 1000000000,
+    "rate": 0.42
+   },
+   {
+    "upTo": null,
+    "rate": 0.45
+   }
+  ],
+  "exemptPrice": 1200000000,
+  "exemptHoldYears": 2,
+  "exemptLiveYears": 2,
+  "lt1": {
+   "from": 3,
+   "start": 0.06,
+   "perYear": 0.02,
+   "max": 0.3,
+   "maxYears": 15
+  },
+  "lt2": {
+   "holdFrom": 3,
+   "perYear": 0.04,
+   "max": 0.4,
+   "maxYears": 10,
+   "liveTwo": 0.08
+  },
+  "shortHome": {
+   "under1": 0.7,
+   "under2": 0.6
+  },
+  "surcharge": {
+   "two": 0.2,
+   "three": 0.3,
+   "suspendedUntil": "2026-05-09"
+  },
+  "basicDeduction": 2500000,
+  "localRate": 0.1
+ },
+ "jb": {
+  "dedOne": 1200000000,
+  "dedOther": 900000000,
+  "ratio": 0.6,
+  "bareme2": [
+   {
+    "upTo": 300000000,
+    "rate": 0.005
+   },
+   {
+    "upTo": 600000000,
+    "rate": 0.007
+   },
+   {
+    "upTo": 1200000000,
+    "rate": 0.01
+   },
+   {
+    "upTo": 2500000000,
+    "rate": 0.013
+   },
+   {
+    "upTo": 5000000000,
+    "rate": 0.015
+   },
+   {
+    "upTo": 9400000000,
+    "rate": 0.02
+   },
+   {
+    "upTo": null,
+    "rate": 0.027
+   }
+  ],
+  "bareme3": [
+   {
+    "upTo": 300000000,
+    "rate": 0.005
+   },
+   {
+    "upTo": 600000000,
+    "rate": 0.007
+   },
+   {
+    "upTo": 1200000000,
+    "rate": 0.01
+   },
+   {
+    "upTo": 2500000000,
+    "rate": 0.02
+   },
+   {
+    "upTo": 5000000000,
+    "rate": 0.03
+   },
+   {
+    "upTo": 9400000000,
+    "rate": 0.04
+   },
+   {
+    "upTo": null,
+    "rate": 0.05
+   }
+  ],
+  "age": [
+   {
+    "from": 60,
+    "rate": 0.2
+   },
+   {
+    "from": 65,
+    "rate": 0.3
+   },
+   {
+    "from": 70,
+    "rate": 0.4
+   }
+  ],
+  "hold": [
+   {
+    "from": 5,
+    "rate": 0.2
+   },
+   {
+    "from": 10,
+    "rate": 0.4
+   },
+   {
+    "from": 15,
+    "rate": 0.5
+   }
+  ],
+  "creditMax": 0.8,
+  "capRatio": 1.5,
+  "rural": 0.2,
+  "payFrom": "12-01",
+  "payTo": "12-15",
+  "instalOver": 2500000,
+  "instalMonths": 6
+ },
+ "js": {
+  "ratio": 0.6,
+  "ratioOne": [
+   {
+    "upTo": 300000000,
+    "rate": 0.43
+   },
+   {
+    "upTo": 600000000,
+    "rate": 0.44
+   },
+   {
+    "upTo": null,
+    "rate": 0.45
+   }
+  ],
+  "ratioOneYear": 2026,
+  "bareme": [
+   {
+    "upTo": 60000000,
+    "rate": 0.001
+   },
+   {
+    "upTo": 150000000,
+    "rate": 0.0015
+   },
+   {
+    "upTo": 300000000,
+    "rate": 0.0025
+   },
+   {
+    "upTo": null,
+    "rate": 0.004
+   }
+  ],
+  "baremeOne": [
+   {
+    "upTo": 60000000,
+    "rate": 0.0005
+   },
+   {
+    "upTo": 150000000,
+    "rate": 0.001
+   },
+   {
+    "upTo": 300000000,
+    "rate": 0.002
+   },
+   {
+    "upTo": null,
+    "rate": 0.0035
+   }
+  ],
+  "oneMaxGongsi": 900000000,
+  "oneUntil": "2026-12-28",
+  "baseCap": 0.05,
+  "city": 0.0014,
+  "edu": 0.2,
+  "assessDate": "06-01",
+  "singleBillUpTo": 200000
+ },
+ "acq": {
+  "low": 0.01,
+  "lowUpTo": 600000000,
+  "highFrom": 900000000,
+  "high": 0.03,
+  "heavy8": 0.08,
+  "heavy12": 0.12,
+  "heavyBase": 0.04,
+  "refRate": 0.02,
+  "eduFactor": 0.5,
+  "eduShare": 0.2,
+  "ruralShare": 0.1,
+  "ruralExemptM2": 85,
+  "first": {
+   "maxPrice": 1200000000,
+   "relief": 2000000,
+   "reliefSmall": 3000000,
+   "until": "2028-12-31"
+  },
+  "inherit": 0.028,
+  "gift": 0.035
+ },
+ "stock": {
+  "deduction": 2500000,
+  "foreign": 0.2,
+  "major": {
+   "upTo": 300000000,
+   "rate": 0.2,
+   "above": 0.25,
+   "short": 0.3
+  },
+  "minor": {
+   "sme": 0.1,
+   "other": 0.2
+  },
+  "majorKospi": {
+   "share": 0.01,
+   "value": 5000000000
+  },
+  "majorKosdaq": {
+   "share": 0.02,
+   "value": 5000000000
+  },
+  "majorKonex": {
+   "share": 0.04,
+   "value": 5000000000
+  },
+  "trade": {
+   "kospi": 0.0005,
+   "kospiRural": 0.0015,
+   "kosdaq": 0.002,
+   "konex": 0.001
+  },
+  "withhold": 0.14,
+  "localRate": 0.1,
+  "globalOver": 20000000,
+  "highDiv": [
+   {
+    "upTo": 20000000,
+    "rate": 0.14
+   },
+   {
+    "upTo": 300000000,
+    "rate": 0.2
+   },
+   {
+    "upTo": 5000000000,
+    "rate": 0.25
+   },
+   {
+    "upTo": null,
+    "rate": 0.3
+   }
+  ]
+ },
+ "civil": {
+  "optMonths": 3,
+  "noticeDays": 5,
+  "claimMonths": 2,
+  "spouseBonus": 0.5,
+  "forced": {
+   "desc": 0.5,
+   "spouse": 0.5,
+   "asc": 0.3333333333333333
+  },
+  "forcedKnowYears": 1,
+  "forcedMaxYears": 10,
+  "divisionYears": 2,
+  "tortKnowYears": 3,
+  "tortMaxYears": 10,
+  "waitChild": 3,
+  "waitNoChild": 1,
+  "reportMonths": 3,
+  "feePerApplicant": 5000,
+  "songdalUnit": 5640,
+  "songdalSince": "2026-07-01"
+ },
+ "yangyuk": {
+  "version": "2021",
+  "ageBands": [
+   3,
+   6,
+   9,
+   12,
+   15,
+   19
+  ],
+  "rows": [
+   {
+    "upTo": 2000000,
+    "avg": [
+     621000,
+     631000,
+     648000,
+     667000,
+     679000,
+     703000
+    ]
+   },
+   {
+    "upTo": 3000000,
+    "avg": [
+     752000,
+     759000,
+     767000,
+     782000,
+     790000,
+     957000
+    ]
+   },
+   {
+    "upTo": 4000000,
+    "avg": [
+     945000,
+     949000,
+     959000,
+     988000,
+     998000,
+     1227000
+    ]
+   },
+   {
+    "upTo": 5000000,
+    "avg": [
+     1098000,
+     1113000,
+     1140000,
+     1163000,
+     1280000,
+     1402000
+    ]
+   },
+   {
+    "upTo": 6000000,
+    "avg": [
+     1245000,
+     1266000,
+     1292000,
+     1318000,
+     1423000,
+     1604000
+    ]
+   },
+   {
+    "upTo": 7000000,
+    "avg": [
+     1401000,
+     1422000,
+     1479000,
+     1494000,
+     1598000,
+     1794000
+    ]
+   },
+   {
+    "upTo": 8000000,
+    "avg": [
+     1582000,
+     1598000,
+     1614000,
+     1630000,
+     1711000,
+     1964000
+    ]
+   },
+   {
+    "upTo": 9000000,
+    "avg": [
+     1789000,
+     1807000,
+     1850000,
+     1887000,
+     1984000,
+     2163000
+    ]
+   },
+   {
+    "upTo": 10000000,
+    "avg": [
+     1997000,
+     2017000,
+     2065000,
+     2137000,
+     2159000,
+     2246000
+    ]
+   },
+   {
+    "upTo": 12000000,
+    "avg": [
+     2095000,
+     2116000,
+     2137000,
+     2180000,
+     2223000,
+     2540000
+    ]
+   },
+   {
+    "upTo": null,
+    "avg": [
+     2207000,
+     2245000,
+     2312000,
+     2405000,
+     2476000,
+     2883000
+    ]
+   }
+  ]
+ },
+ "exemple": {
+  "_regle": "Personnage d'exemple unique du site : famille à Séoul, père décédé le 2026-09-15, mère et 2 enfants majeurs ; appartement (공시가격 9억, valeur 12억) et 3억 d'épargne ; dettes 1억.",
+  "description": {
+   "ko": "예: 서울의 한 가족. 아버지가 2026년 9월 15일에 돌아가시고 어머니와 성인 자녀 2명이 남았습니다. 아파트(공시가격 9억 원, 시가 12억 원)와 예금 3억 원, 빚 1억 원",
+   "en": "Example for a Seoul family: the father died on 15 September 2026, leaving his wife and two adult children, a flat (official price ₩900 million, market value ₩1.2 billion), ₩300 million in savings and ₩100 million of debt"
+  },
+  "valeurs": {
+   "assets": 1500000000,
+   "home": 1200000000,
+   "gongsi": 900000000,
+   "fin": 300000000,
+   "debts": 100000000,
+   "children": 2,
+   "y": 2026,
+   "m": 9,
+   "d": 15,
+   "buy": 700000000,
+   "sell": 1300000000,
+   "holdY": 10,
+   "gift": 150000000,
+   "salaire": 4000000,
+   "salaire2": 2500000,
+   "childAge": 8,
+   "spGets": 600000000,
+   "bunhalAssets": 600000000,
+   "bunhalDebts": 100000000,
+   "jbGongsi": 2000000000,
+   "splitTotal": 300000000,
+   "base": 235000000,
+   "foreign": 10000000,
+   "kospi": 50000000,
+   "dividends": 2000000
+  }
+ }
+}
