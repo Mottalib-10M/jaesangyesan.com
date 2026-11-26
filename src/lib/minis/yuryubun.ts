@@ -8,9 +8,9 @@ const frac = (x: number, l: L) => { for (let d = 1; d <= 60; d++) { const n = Ma
 export default (l: L): MiniSpec => ({
   title: T(l, '유류분 계산기', 'Forced share (yuryubun) calculator'),
   cta: '',
-  exemple: (v) => T(l, `예: 재산 ${man(v.estate, l)}, 빚 ${man(v.debts, l)}을 남긴 아버지가 유언으로 다른 자녀에게 모두 준 경우, 자녀 ${v.children}명 중 한 명`, `Example for one of ${v.children} children whose father left ${man(v.estate, l)} and ${man(v.debts, l)} of debt, all willed to another child`),
+  exemple: (v) => T(l, `예: 재산 ${man(v.estate, l)}, 빚 ${man(v.debts, l)}을 남긴 고인이 유언으로 한 사람에게 모두 준 경우 (배우자와 자녀 ${v.children}명)`, `Example for an estate of ${man(v.estate, l)} with ${man(v.debts, l)} of debt, all willed to one person, with a spouse and ${v.children} children`),
   inputs: [
-    { id: 'me', label: T(l, '나는 고인의', 'I am the deceased’s'), def: 1, options: opts(l, [['자녀', 'Child'], ['배우자', 'Spouse'], ['부모', 'Parent']]) },
+    { id: 'me', label: T(l, '나는 고인의', 'I am the deceased’s'), def: 0, choisir: T(l, '고인과의 관계를 고르세요', 'Choose your relationship'), options: opts(l, [['자녀', 'Child'], ['배우자', 'Spouse'], ['부모', 'Parent']]) },
     { id: 'estate', label: T(l, '사망 당시 재산', 'Assets at death'), def: X.assets, unit: U(l), max: BIG },
     { id: 'gifts', label: T(l, '더해지는 생전 증여', 'Lifetime gifts added back'), def: 0, unit: U(l), max: BIG, help: T(l, '사망 전 1년 안의 증여, 상속인이 받은 증여', 'Gifts in the last year; gifts to heirs') },
     { id: 'debts', label: T(l, '고인의 빚', 'Debts of the deceased'), def: X.debts, unit: U(l), max: BIG },

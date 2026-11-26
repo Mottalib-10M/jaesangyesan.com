@@ -76,7 +76,7 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
   const enExemple = champsExemple(visibles).length > 0 && resultatExemple(touched);
   const bouton = 'font-medium text-accent-700 underline underline-offset-2 hover:text-accent-800';
   return (
-    <div data-chrome data-mini={kind} className="not-prose rechner-mini my-8 rounded-xl border border-accent-200 bg-white p-4 shadow-sm sm:p-5">
+    <div data-chrome data-mini={kind} className="not-prose rechner-mini my-4 rounded-xl bg-white p-3 sm:p-4">
       <p className="text-base font-semibold text-navy-900">{title ?? spec.title}</p>
       <div className="mt-3 grid gap-5 sm:grid-cols-2 [&>*]:min-w-0">
         <form className="space-y-3" onSubmit={(e) => e.preventDefault()}>

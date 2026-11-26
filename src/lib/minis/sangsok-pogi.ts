@@ -7,10 +7,10 @@ import { T, won, date, yesNo, opts, champsDate, dateDe, X, type L } from './_kit
 export default (l: L): MiniSpec => ({
   title: T(l, '상속포기 기한·다음 상속인 계산기', 'Renunciation deadline and next heirs'),
   cta: '',
-  exemple: (v) => T(l, `예: ${date(dateDe(v, 'k'), l)}에 사망 사실을 안 가족(배우자와 자녀 ${v.children}명) 가운데 자녀가 모두 포기하는 경우`, `Example for a family (spouse and ${v.children} children) who learned of the death on ${date(dateDe(v, 'k'), l)}, where all the children renounce`),
+  exemple: (v) => T(l, `예: ${date(dateDe(v, 'k'), l)}에 사망 사실을 안 가족(배우자와 자녀 ${v.children}명)`, `Example for a family (spouse and ${v.children} children) who learned of the death on ${date(dateDe(v, 'k'), l)}`),
   inputs: [
     ...champsDate(l, 'k', T(l, '사망 사실을 안 날', 'Day you learned of the death'), T(l, '보통은 돌아가신 날입니다', 'Usually the day of death')),
-    { id: 'who', label: T(l, '누가 포기하나요?', 'Who renounces?'), def: 2, options: opts(l, [['자녀 중 나 혼자', 'Only me, one of the children'], ['자녀 모두', 'All the children'], ['배우자와 자녀 모두', 'The spouse and all the children']]) },
+    { id: 'who', label: T(l, '누가 포기하나요?', 'Who renounces?'), def: 0, choisir: T(l, '누가 포기하는지 고르세요', 'Choose who renounces'), options: opts(l, [['자녀 중 나 혼자', 'Only me, one of the children'], ['자녀 모두', 'All the children'], ['배우자와 자녀 모두', 'The spouse and all the children']]) },
     { id: 'sp', label: T(l, '고인의 배우자가 살아 있나요?', 'Is the deceased’s spouse alive?'), def: 1, options: yesNo(l) },
     { id: 'children', label: T(l, '고인의 자녀 수', 'Children of the deceased'), def: X.children, max: 20 },
     { id: 'gc', label: T(l, '고인의 손자녀 수', 'Grandchildren of the deceased'), def: 0, max: 50, avance: true },

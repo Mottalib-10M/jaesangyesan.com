@@ -7,9 +7,9 @@ import { T, date, opts, champsDate, dateDe, X, type L } from './_kit';
 export default (l: L): MiniSpec => ({
   title: T(l, '이혼 위자료 청구 기한 계산기', 'Divorce damages: claim deadline'),
   cta: '',
-  exemple: (v) => T(l, `예: ${date(dateDe(v, 'k'), l)}에 이혼한 뒤 전 배우자에게 위자료를 청구하려는 경우`, `Example for a claim against a former spouse after a divorce on ${date(dateDe(v, 'k'), l)}`),
+  exemple: (v) => T(l, `예: ${date(dateDe(v, 'k'), l)}에 이혼했거나 외도 사실을 안 경우`, `Example for a divorce, or an affair discovered, on ${date(dateDe(v, 'k'), l)}`),
   inputs: [
-    { id: 'to', label: T(l, '누구에게 청구하나요?', 'Who is the claim against?'), def: 1, options: opts(l, [['배우자 (이혼 위자료)', 'My spouse (divorce damages)'], ['배우자의 외도 상대방', 'The third party in the affair']]) },
+    { id: 'to', label: T(l, '누구에게 청구하나요?', 'Who is the claim against?'), def: 0, choisir: T(l, '청구할 상대를 고르세요', 'Choose who the claim is against'), options: opts(l, [['배우자 (이혼 위자료)', 'My spouse (divorce damages)'], ['배우자의 외도 상대방', 'The third party in the affair']]) },
     ...champsDate(l, 'k', T(l, '이혼한 날, 또는 외도 사실과 상대방을 안 날', 'Date of the divorce, or the day you learned of the affair and who it was')),
     ...champsDate(l, 'a', T(l, '마지막 외도 행위가 있었던 날', 'Date of the last act'), undefined, [X.y - 1, 3, 10]).map((c) => ({ ...c, showIf: (v: Record<string, number>) => v.to === 2 })),
   ],

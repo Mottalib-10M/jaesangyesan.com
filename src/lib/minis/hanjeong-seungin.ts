@@ -9,7 +9,7 @@ export default (l: L): MiniSpec => ({
   cta: '',
   exemple: (v) => T(l, `예: ${date(dateDe(v, 'k'), l)}에 사망 사실을 알고, ${date(dateDe(v, 's'), l)}에 법원 결정문을 받은 상속인`, `Example for an heir who learned of the death on ${date(dateDe(v, 'k'), l)} and received the court’s decision on ${date(dateDe(v, 's'), l)}`),
   inputs: [
-    { id: 'mode', label: T(l, '어느 경우인가요?', 'Which case?'), def: 1, options: opts(l, [['사망 사실을 안 지 3개월이 안 됐다', 'Less than 3 months since I learned of the death'], ['3개월이 지난 뒤에야 빚이 더 많다는 것을 알았다', 'I found out after 3 months that debts exceed assets']]) },
+    { id: 'mode', label: T(l, '어느 경우인가요?', 'Which case?'), def: 0, choisir: T(l, '해당하는 경우를 고르세요', 'Choose your case'), options: opts(l, [['사망 사실을 안 지 3개월이 안 됐다', 'Less than 3 months since I learned of the death'], ['3개월이 지난 뒤에야 빚이 더 많다는 것을 알았다', 'I found out after 3 months that debts exceed assets']]) },
     ...champsDate(l, 'k', T(l, '안 날 (사망 사실 또는 빚이 더 많다는 사실)', 'Day you learned (of the death, or of the excess debt)')),
     ...champsDate(l, 's', T(l, '법원 결정문(심판서)을 받은 날', 'Day you received the court’s decision'), T(l, '아직 안 받았으면 예상 날짜를 넣으세요', 'If not yet received, enter an expected date'), [X.y, 11, 10]),
     { id: 'n', label: T(l, '함께 신고하는 사람 수', 'People filing together'), def: 3, max: 30, avance: true },
