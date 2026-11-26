@@ -58,5 +58,15 @@ Outil de lecture : `reports/sources/loi.py <법령명> <제N조>` (texte servi p
 5. **Limite de 20 sous-agents et budget WebSearch commun (200)** atteints dès le début : aucune délégation possible, aucune recherche web après la première.
 6. **Scratchpad commun** : avant de relire la consigne « dossier de travail à soi », j'ai écrit dans le scratchpad de session `dl/a.pdf`, `dl/b.pdf` (un `dl/b.txt` d'un autre agent existait déjà : son `b.pdf` a pu être écrasé), `j.txt`, `b.txt` et le dossier `loi/`. Tout mon travail est ensuite passé dans `reports/sources/` du site.
 
-## Résultats du dernier passage
-(complété en fin de construction)
+## Résultats du dernier passage (commit 7f203b5, 2026-11-26)
+`npm run check:statique` : **RC = 0** (journal `reports/logs/jaesangyesan.com-statique-2026-11-26-b.log`).
+- check-code : 0 défaut · build : 53 pages + 404 · check-snippets : 36 pages indexables conformes
+- vitest : 6 fichiers, 102 tests verts · typo-nbsp : 0 · check-legal : identité complète
+- check-seo : 36 pages indexables, 0 à corriger · check-unique : 36 pages, 0 paire trop proche, 0 question recyclée
+- check-trame : 53 pages, 0 à corriger · check-liens : 57 pages, 0 cible morte
+- check-sources : 80 sources, 0 morte, **2 injoignables** (non bloquant ; le script ne dit pas lesquelles : sans doute l'avis du tribunal de Daejeon et childsupport.or.kr, lents) , 0 bloquée
+- check-simulateurs : 34 pages de contenu, 0 sans simulateur, 0 défaut (7 avertissements « liste courte réglée d'avance », voir plus haut)
+- check-hreflang : 36 / 36 · check-anglais : 18 pages, 0 sans version anglaise · check-portefeuille : 0 paragraphe copié, 0 site lié (59 comparés)
+- check-cookies : 0 · check-droits : 0 · check-regles : 0 règle KO (331 accueils) · check-motcle : 0 / 34
+Non lancés : `check:navigateur` (Playwright, reporté), `tsc` (typescript absent des dépendances du site).
+Disque en fin de construction : 4,6 Go libres sur /System/Volumes/Data (seuil d'arrêt du brief : 4 Go).
