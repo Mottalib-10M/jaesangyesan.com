@@ -4,7 +4,7 @@ import type { MiniSpec } from '../mini-types';
 import { T, man, pct, date, yesNo, U, X, opts, champsDate, dateDe, BIG, type L } from './_kit';
 
 export const RELS: M.GiftRel[] = ['spouse', 'ascAdult', 'ascMinor', 'desc', 'otherKin', 'none'];
-export const relOptions = (l: L) => opts(l, [['배우자에게서', 'From my spouse'], ['부모·조부모에게서 (나는 성인)', 'From a parent or grandparent (I am an adult)'], ['부모·조부모에게서 (나는 미성년자)', 'From a parent or grandparent (I am a minor)'], ['자녀·손자녀에게서', 'From my child or grandchild'], ['형제자매·4촌 이내 친족에게서', 'From a sibling or close relative'], ['친족이 아닌 사람에게서', 'From someone unrelated']]);
+export const relOptions = (l: L) => opts(l, [['배우자에게서', 'My spouse'], ['부모·조부모에게서 (나는 성인)', 'Parent, grandparent (me: adult)'], ['부모·조부모에게서 (나는 미성년자)', 'Parent, grandparent (me: minor)'], ['자녀·손자녀에게서', 'My child or grandchild'], ['형제자매·4촌 이내 친족에게서', 'Sibling or close relative'], ['친족이 아닌 사람에게서', 'Someone unrelated']]);
 
 /** 증여세 : 관계 → 공제, 10년 합산, 혼인·출산 공제, 할증, 신고기한. */
 export default (l: L): MiniSpec => ({
