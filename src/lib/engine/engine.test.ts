@@ -56,6 +56,9 @@ describe('logement', () => {
     expect(r.tax).toBeCloseTo(r.base * 0.06);
     expect(M.cgt({ buy: 5 * E, sell: 6 * E, holdY: 15, liveY: 0, homes: 2 }).ltRate).toBeCloseTo(0.30);
     expect(M.cgt({ buy: 5 * E, sell: 6 * E, holdY: 3, liveY: 2, homes: 1 }).exempt).toBe(true);
+    expect(M.cgt({ buy: 5 * E, sell: 6 * E, holdY: 3, liveY: 1, homes: 1, needLive: true }).exempt).toBe(false);
+    expect(M.cgt({ buy: 5 * E, sell: 6 * E, holdY: 3, liveY: 1, homes: 1, needLive: true }).ltRate).toBeCloseTo(0.06);
+    expect(M.cgt({ buy: 5 * E, sell: 6 * E, holdY: 3, liveY: 2, homes: 1, needLive: true }).exempt).toBe(true);
     const court = M.cgt({ buy: 5 * E, sell: 6 * E, holdY: 0.5, liveY: 0, homes: 1 });
     expect(court.tax).toBeCloseTo((1 * E - 250 * W) * 0.7);
     const lourd = M.cgt({ buy: 5 * E, sell: 6 * E, holdY: 5, liveY: 0, homes: 3, adj: true });

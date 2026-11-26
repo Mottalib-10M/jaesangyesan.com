@@ -9,7 +9,7 @@ const cas = (h: Helpers) => {
     ['배우자 + 부모 2명 (자녀 없음)', 'Spouse and two parents, no children', 'parent', true, 0, 2], ['배우자 + 부모 2명 (자녀 없음)', 'Spouse and two parents, no children', 'spouse', true, 0, 2],
   ];
   const WHO = { child: ['자녀 1명', 'One child'], spouse: ['배우자', 'Spouse'], parent: ['부모 1명', 'One parent'] };
-  return L.map(([ko, en, me, sp, ch, pa]) => { const r = h.M.forcedShare({ estate: X.assets, gifts: 0, debts: X.debts, me, spouse: sp, children: ch, parents: pa, received: 0 }); return [h.lang === 'ko' ? ko : en, WHO[me][h.lang === 'ko' ? 0 : 1], frac(h, r.share), frac(h, r.share * r.frac), h.man(net * r.share * r.frac)]; });
+  return L.map(([ko, en, me, sp, ch, pa]) => { const r = h.M.forcedShare({ estate: X.assets, gifts: 0, debts: X.debts, me, spouse: sp, children: ch, parents: pa, received: 0 }); return [h.lang === 'ko' ? ko : en, WHO[me][h.lang === 'ko' ? 0 : 1], frac(h, r.share), frac(h, r.share * r.frac), h.man(Math.round(net * r.share * r.frac / 1e4) * 1e4)]; });
 };
 
 export default defineGuide({

@@ -1,6 +1,62 @@
-# jaesangyesan.com — rapport de construction (site n° 19, vague « tous les sites d'abord »)
+# jaesangyesan.com — rapport de construction (site n° 19, vague « tous les sites d'abord », 2026-11-26)
 
-## État au 2026-11-26, en cours d'écriture (mis à jour à la fin)
-- Fait : `_cfg` copié dans `_trame/`, `new-site.py`, node_modules en liens durs, trame coréenne portée depuis le modèle beopgyesan.com (code seulement : ContentPage, HomePage réécrite, MethodPage réécrite, guide-types, minis/_kit, _loi, nav, routes, ui), pages de service ko + en réécrites, paramètres `src/data/params-2026.json`, moteur `src/lib/engine/` (4 fichiers, 13 tests verts), 17 outils `src/lib/minis/`, accueil, pages 상속세, 증여세, 상속세율, 증여세율, 양도소득세, 취득세, 재산세, 종합부동산세, 주식 세금 (ko + en).
-- Reste à écrire : 상속포기, 한정승인, 유류분, 재산분할, 양육비, 위자료, 협의이혼 (`src/content/outils/<id>.ts`, modèle : `sangsokse.ts`), puis `bash reports/checks-rapides.sh`, `npm run check:statique`.
-- Lecture des sources : `reports/sources/loi.py <법령명> <제N조>` (texte de law.go.kr, cache `reports/sources/cache-*.txt`).
+Impôts sur le patrimoine, succession, famille — Corée du Sud, coréen + anglais. Port 6519. Commits locaux seulement (aucun remote, aucun push, aucun achat de domaine, aucun déploiement).
+
+## Domaines
+Préféré : **jaesangyesan.com** (재산계산). Autres : segeumgyesan.com, sangsokgyesan.com. Détail et vérification : `reports/DOMAINES.md` (repris de la préparation, `check-domaines.sh` du 2026-11-26 ; `new-site.py` a revérifié « vierge, aucune capture Wayback »).
+
+## Pages
+53 pages HTML (≤ 100) : accueil + 16 pages de contenu, en ko et en en (34) ; 8 pages de service × 2 (16) ; racine de redirection ; 2 pages `/embed/` ; plus 404.
+Les 16 pages (un fichier `src/content/outils/<id>.ts`, deux langues, un outil propre chacune) : 상속세, 증여세, 상속세율, 증여세율, 취득세, 재산세, 양도소득세 (slug `yangdo-sodeukse`), 종합부동산세, 주식 세금, 상속포기, 한정승인, 유류분, 협의이혼 절차, 재산분할, 양육비, 위자료. Accueil : outil d'orientation (événement → page et échéance), 5 boutons.
+Menu : 4 rubriques (상속·증여세 · 집·주식 세금 · 상속 절차 · 이혼).
+
+## Contrôles (voir « Résultats » en fin de fichier pour les chiffres du dernier passage)
+- `npm run build` : sans erreur ; check-snippets 36 pages indexables conformes.
+- `npx vitest run` : 6 fichiers, 102 tests verts (moteur : 13 tests aux bornes et sur le foyer d'exemple).
+- `npm run check:statique` : voir « Résultats ».
+- Non faits (reportés par le brief) : testeurs naïfs, captures, `check:navigateur` (layout, premier écran, contraste, saisie, nombres), Playwright, Keyword Planner page par page (« non mesuré »), SERP géolocalisé dans Chrome.
+
+## Ce qui a été construit
+- `_trame/_cfg-jaesangyesan.com.json` (copie de la préparation), `new-site.py`, `node_modules` en liens durs + `npm install`.
+- Le gabarit sorti de `new-site.py` n'a ni `i18n/routes.ts`, ni `nav.ts`, ni `ui.ts`, ni pages de service coréennes : j'ai repris le **code** du modèle beopgyesan.com (lecture seule : `ContentPage.astro`, `guide-types.ts`, `guides.ts`, `helpers.ts`, `today.ts`, `mini-specs.ts`, `minis/_kit.ts`, `minis/_loi.ts`, `formatWon`/`formatMan`, test `citations-hors-resultat`), et réécrit tout le texte (accueil, méthode, à propos, contact, charte éditoriale, widget ; mentions, confidentialité et cookies adaptés au sujet). Aucun lien vers beopgyesan.com, aucune question en commun (check-portefeuille : 0 paragraphe copié, 0 site lié).
+- Texte de fond dans `<Fond>` (replié), citations de loi dans `out.sources` (repli « 출처 »), un seul personnage d'exemple (`params.exemple` : famille de Séoul, décès le 2026-09-15, appartement 공시가격 9억 / valeur 12억, 3억 d'épargne, 1억 de dettes) ; les outils dont l'exemple du foyer donnerait 0 (종부세 : 공시가격 20억) ou hors sujet (양육비, 재산분할, 주식) ont des valeurs propres rangées dans `params.exemple.valeurs`, et la mention d'exemple le dit.
+- Choix décisifs en boutons sans valeur d'avance (`choisir`) : accueil (événement), 상속포기 (qui renonce), 한정승인 (cas), 유류분 (lien avec le défunt), 위자료 (contre qui). Restent en liste avec valeur d'exemple (avertissement de check-simulateurs, non bloquant) : nombre de logements (양도세, 취득세), nombre de dons (증여세율), 세대생략 (상속세율).
+- Icône propre (maison blanche et signe ₩ bleu sur fond rouge et bande bleue) : `public/favicon.svg`, copiée dans `_trame/icones-propres/jaesangyesan.com.svg` ; PNG/ICO par `gen-icons.mjs` ; images OG par `npm run og`.
+- Charte : bandeau héros rouge (accent), carte d'outil à filet bleu, titres soulignés de bleu (inverse de beopgyesan.com).
+
+## Paramètres : ce qui est lu sur la source, ce qui reste à relire
+Outil de lecture : `reports/sources/loi.py <법령명> <제N조>` (texte servi par law.go.kr `lsInfoR.do`, cache `reports/sources/cache-*.txt`, formules en image lues par leur texte alternatif LaTeX).
+
+**Lu sur law.go.kr le 2026-11-26 (par moi)** : 상증법 시행령 §9 (장례비 500만 / 1 000만 / 봉안 500만) ; 상증법 §21 (일괄공제), §19② (partage du conjoint : 9 mois), §25 (과세최저한 50만), §53 (공제 : 6억 / 5 000만 / 2 000만 / 5 000만 / **1 000만 pour 4촌 혈족·3촌 인척**), §53조의2, §70 (분납 > 1 000만, 2 mois) ; 소득세법 §95② (장특공 exclue pour les biens du §104⑦), §105 (예정신고 2 mois) ; 소득세법 시행령 §160 (formule 고가주택 : × (양도가액 − 12억) / 양도가액, pour la plus-value et pour la 장특공), §167조의10 (중과 배제 jusqu'au 2026-05-09, contrats signés avant et délais 4 / 6 mois) ; 종부세법 §3, §10, §10조의2 (공동명의, demande du 16 au 30 septembre), §16, §20 (분납 > 250만, 6 mois) ; 종부세법 시행령 §2조의4 (60 %), §4조의3 (formule du 재산세 déduit ; logements hérités hors compte) ; 지방세법 §6 19호 (중과기준세율 2 %), §13조의2 (8 % / 12 %), §20 (60 jours), §103조의3 (지방소득세 sur 양도), §111조의2 + 부칙 (특례세율 valable pour les obligations nées jusqu'au 2026-12-28), §114 (1er juin), §115 (juillet / septembre, 20만), §151 (지방교육세 : achat de logement, 중과, 재산세 20 %) ; 지방세법 시행령 §28조의3 (세대), §109 (43 / 44 / 45 % pour 2026 seulement) ; 지방세특례제한법 §36조의3 (생애최초 : 12억, 200만 / 300만, jusqu'au 2028-12-31, **réservé aux nationaux coréens**) ; 농어촌특별세법 §5 (0,15 % KOSPI, 10 % du 취득세 à 2 %, 20 % du 종부세) et 시행령 §4 (서민주택 = 국민주택규모) ; 증권거래세법 시행령 §5 (0,05 / 0,10 / 0,20 %) ; 민법 §§766, 806, 836조의2, 837, 839조의2, 843, 1004조의2, 1005, 1008 (단서 du 2026-03-17), 1008조의2, 1019, 1026, 1030, 1032–1034, 1037, 1038, 1042, 1043, 1112–1118 ; 가족관계등록법 §75 (신고 dans les 3 mois) ; 가사소송수수료규칙 §3 (라류 : 5 000원, par 청구인) ; 가사소송법 §2 (n° 32).
+**Lu par la préparation sur law.go.kr le 2026-11-26 (PLAN-PAGES.md), non relu par moi** : barèmes 상증법 §26, 소득세법 §55, §104, 종부세법 §9, 지방세법 §11, §111, §112 ; 상증법 §§13, 18–20, 22–24, 27, 57, 67–69 ; 소득세법 §89, §103, §14, §129 ; 시행령 §154, §157 ; 조특법 §104조의27 ; 민법 §§1000, 1003, 1009 ; 부칙 de la loi 제21454호 (application aux successions ouvertes depuis le 2026-03-17 : bloc replié sur law.go.kr, non relu).
+
+**À relire avant la mise en ligne (non lu sur la source d'origine, ou lu en extrait)** :
+1. **양육비** : la grille (11 tranches × 6 âges) a été lue cellule par cellule sur le calculateur officiel de 양육비이행관리원 (`/common/childCost.do`, « 2021년 서울가정법원 양육비산정기준표 »), copie dans `reports/sources/yangyukbi-grille-childsupport-2026-11-26.json`. Le PDF du tribunal n'a pas été lu ; fourchettes min–max et pourcentages de 가산·감산 non lus et **non utilisés** (la page le dit).
+2. **송달료** : montant unitaire 5 640원 (avis du tribunal de Daejeon, page en EUC-KR, chiffres lus) ; le nombre de tours pour 상속포기 / 한정승인 n'a pas été lu : l'outil n'affiche que le montant par tour.
+3. **Réforme fiscale 2026** : l'historique des lois sur law.go.kr (lu le 26/11) ne montre aucune loi promulguée après le projet (dernières lois : 종부세법 제21224호 du 2025-12-23, 상증법 제21219호 du 2025-12-23, 지방세법 제21308호 du 2025-12-31). L'état en commission et le contenu du projet n'ont **pas** pu être relus sur assembly.go.kr / moef.go.kr (budget WebSearch de la session épuisé) : le site ne cite aucun chiffre du projet et écrit « non promulgué au 26 novembre 2026 ». À refaire le jour de la mise en ligne (vote attendu début décembre).
+4. **Tableaux en image sans texte sur law.go.kr** : 지방세법 §92 (barème du 지방소득세 ; le site applique 10 %, cohérent avec les taux fixes lus au §103조의3) et §111조의2 (barème 특례 : valeurs de la préparation).
+5. **Jurisprudence et pratique non relues** (connues, à faire relire) : 대법원 2023. 3. 23. 2020그42 (le conjoint hérite seul quand tous les enfants renoncent ; utilisé par l'outil 상속포기) ; point de départ de la prescription du 위자료 entre époux (jour du divorce) ; 사망보험금 = bien propre de l'héritier ; relation commencée après la rupture de fait ; 특별수익 rapportées sans limite de date et évaluées à l'ouverture ; 재산분할 non imposé / 위자료 payé en immobilier = cession ; valeur d'acquisition d'un logement hérité ; 연부연납, 납부유예 ; déclaration des actions étrangères en mai ; évaluation des actions cotées (2 mois avant / après) ; 분할연금 (5 ans) ; deux dates de 확인 en 협의이혼 ; 민법 §174 (mise en demeure : 6 mois) ; liste actuelle des 조정대상지역 (l'outil demande au lecteur).
+6. **Approximations du moteur** (dites à l'écran et sur la page méthode) : 재산세 déduit du 종부세 calculé comme pour un seul logement ; 과세표준상한 et 세부담상한 non calculés ; 지역자원시설세 absente ; 배우자공제 = min(reçu, part légale) sans 사전증여 du conjoint ; 증여세 des dons antérieurs supposé au barème actuel ; 지방교육세 / 농특세 après 생애최초 감면 non recalculés ; jours fériés coréens non gérés dans les délais (week-ends reportés au lundi).
+7. Chiffres écrits en toutes lettres dans le texte (non tirés des paramètres) : dates de lois (2024-04-25, 2024-09-20, 2026-03-17), « 60 jours », « 2 mois », « 9 mois », « 6 mois », seuils 1 000만 / 50만, exemples chiffrés de FAQ (1천만 원, 400만 원), parts de logement hérité (40 %, 6억 / 3억), numéros 126 / 132 / 1644-6621 (ce dernier lu sur childsupport.or.kr).
+
+## Échéances signalées sur le site
+- 양도세 : fin de la suspension du 중과 au 2026-05-09 (alerte de l'outil quand 2 logements ou plus en 조정대상지역 ; section de la page).
+- 재산세 : 특례세율 du logement unique valable pour les obligations nées jusqu'au 2026-12-28 → 2027 au barème standard sauf prorogation ; ratio 43–45 % fixé pour 2026 seulement.
+- Aucune valeur 2027 : pas de `params-2027.json`.
+
+## Ce qui reste avant la mise en ligne
+1. `check:navigateur` + captures + trois testeurs naïfs (phase de test) ; en-tête à 1 024 px à vérifier (4 rubriques courtes).
+2. Volume page par page au Keyword Planner ; SERP à refaire dans Chrome géolocalisé.
+3. Relecture des points « à relire » ci-dessus, d'abord l'état de la réforme 2026 et le PDF du barème 양육비.
+4. Achat du domaine, dépôt, DNS, GA4 / Clarity, Search Console (éditeur).
+
+## Défauts de factory rencontrés
+1. **`new-site.py` l. 174–178** : l'icône n'est inscrite dans `_trame/icones-drapeau.txt` que si la config porte `"flag"` ; le `_cfg` de la préparation (comme celui de beopgyesan.com) n'en a pas → **aucune ligne pour jaesangyesan.com dans le registre** (non ajoutée à la main, comme demandé).
+2. **Gabarit `_template`** : `astro.config.mjs` importe `./src/i18n/routes.js`, mais le gabarit n'a ni `routes.ts`, ni `nav.ts`, ni `ui.ts`, ni pages de service pour le coréen (`gen-service-pages.py` / `gen-legal-pages.py` ne gèrent pas `ko`) : un site coréen ne se construit qu'en reprenant ces fichiers d'un autre site.
+3. **`check-regles.py` l. 57 et 72** : cache partagé relu / réécrit sans écriture atomique → `JSONDecodeError` quand deux agents tournent en même temps (vu une fois, passé au second lancement).
+4. **`guide-types.ts` (commentaire `resume`)** dit « ko : ≥ 300 caractères » ; `check-seo.py` compte 120 « mots » = 300 caractères **hors espaces**, et `check-trame.py` l. 324–328 exige des réponses de FAQ de 120 à 280 caractères hors espaces : non documenté, 26 réponses et 2 résumés à rallonger après coup.
+5. **Limite de 20 sous-agents et budget WebSearch commun (200)** atteints dès le début : aucune délégation possible, aucune recherche web après la première.
+6. **Scratchpad commun** : avant de relire la consigne « dossier de travail à soi », j'ai écrit dans le scratchpad de session `dl/a.pdf`, `dl/b.pdf` (un `dl/b.txt` d'un autre agent existait déjà : son `b.pdf` a pu être écrasé), `j.txt`, `b.txt` et le dossier `loi/`. Tout mon travail est ensuite passé dans `reports/sources/` du site.
+
+## Résultats du dernier passage
+(complété en fin de construction)

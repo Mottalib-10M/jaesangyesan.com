@@ -3,12 +3,14 @@ import { P } from './params';
 import { progressive, marginal } from './tax';
 
 const C = P.cgt;
-export interface CgtIn { buy: number; sell: number; costs?: number; holdY: number; liveY: number; homes: number; adj?: boolean }
+export interface CgtIn { buy: number; sell: number; costs?: number; holdY: number; liveY: number; homes: number; adj?: boolean;
+  /** Logement acquis en 조정대상지역 : l'exonération exige aussi 2 ans d'habitation (시행령 제154조 ①). */
+  needLive?: boolean }
 /** 양도소득세 d'un logement. homes : nombre de logements du foyer au jour de la vente ; adj : logement vendu en 조정대상지역 (중과). */
 export function cgt(i: CgtIn) {
   const gain = Math.max(0, i.sell - i.buy - (i.costs ?? 0));
   const one = i.homes <= 1;
-  const exemptOk = one && i.holdY >= C.exemptHoldYears;                                   // 거주요건 (조정대상지역 취득분) : question de la page, voir note
+  const exemptOk = one && i.holdY >= C.exemptHoldYears && (!i.needLive || i.liveY >= C.exemptLiveYears);
   const exempt = exemptOk && i.sell <= C.exemptPrice;
   const share = exemptOk ? Math.max(0, (i.sell - C.exemptPrice) / i.sell) : 1;            // 시행령 제160조
   const taxableGain = exempt ? 0 : gain * share;
