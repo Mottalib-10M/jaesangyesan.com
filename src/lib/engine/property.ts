@@ -73,7 +73,7 @@ export function acquisition(i: AcqIn) {
   const n = i.homesAfter;
   const heavy = (n === 2 && i.adj) || (n === 3 && !i.adj) ? A.heavy8 : (n >= 3 && i.adj) || n >= 4 ? A.heavy12 : 0;
   const eok = i.price / 1e8;
-  const std = i.price <= A.lowUpTo ? A.low : i.price > A.highFrom ? A.high : Math.round((eok * 2 / 3 - 3) * 1e4) / 1e6;   // % à 4 décimales
+  const std = i.price <= A.lowUpTo ? A.low : i.price > A.highFrom ? A.high : Math.round((eok * 2 / 3 - 3) * 100) / 1e4;   // taux arrondi à 4 décimales : 7억 → 1,67 % (제11조 ① 8호 나목)
   const rate = heavy || std;
   const tax = i.price * rate;
   const edu = heavy ? i.price * (A.heavyBase - A.refRate) * A.eduShare : i.price * std * A.eduFactor * A.eduShare;

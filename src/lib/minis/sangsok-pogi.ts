@@ -35,7 +35,7 @@ export default (l: L): MiniSpec => ({
         [T(l, '송달료 1회분', 'Service fee per round'), won(P.civil.songdalUnit, l)],
       ],
       alert: r.rank === 'children' || r.rank === 'spouseOnly' ? undefined : T(l, '다음 순위 가족도 자기가 상속인이 된 것을 안 날부터 3개월 안에 포기해야 빚을 넘겨받지 않습니다.', 'The next relatives must also renounce within three months of learning that they became heirs, or they take on the debts.'),
-      note: T(l, '마지막 날이 토요일·일요일이면 다음 월요일로 계산했습니다(공휴일은 반영하지 않음). 기한 전에 고인의 예금을 쓰거나 재산을 팔면 상속을 받아들인 것으로 봅니다. 송달 횟수는 법원이 정합니다.', 'A deadline falling on a Saturday or Sunday is moved to Monday (public holidays not counted). Spending the deceased’s savings or selling assets before filing counts as accepting the inheritance. The court sets the number of service rounds.'),
+      note: T(l, '마지막 날이 토요일·일요일이거나 날짜가 정해진 공휴일이면 다음 평일로 계산했습니다(설·추석 연휴, 부처님 오신 날, 대체공휴일은 반영하지 않음). 기한 전에 고인의 예금을 쓰거나 재산을 팔면 상속을 받아들인 것으로 봅니다. 송달 횟수는 법원이 정합니다.', 'A deadline falling on a weekend or a fixed-date public holiday is moved to the next working day (lunar and substitute holidays are not counted). Spending the deceased’s savings or selling assets before filing counts as accepting the inheritance. The court sets the number of service rounds.'),
       sources: T(l, '민법 제1000조, 제1003조, 제1019조, 제1026조, 제1041조~제1043조; 가사소송수수료규칙 제3조; 대법원 2023. 3. 23.자 2020그42 전원합의체 결정', 'Civil Act arts. 1000, 1003, 1019, 1026, 1041 to 1043; Rules on Fees for Family Litigation art. 3; Supreme Court en banc order 2020Geu42 of 23 March 2023'),
     };
   },

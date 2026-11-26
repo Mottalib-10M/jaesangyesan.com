@@ -47,7 +47,7 @@ ${h.table(['조건', '공제율'], [
 <h2>언제, 어떻게 내나요</h2>
 <p>세무서가 계산해 11월 말에 고지서를 보내고 12월 1일부터 15일까지 냅니다. 고지 내용이 사실과 다르면 같은 기간에 직접 신고할 수도 있습니다. 세액이 ${h.man(B.instalOver)}을 넘으면 분납할 수 있습니다.</p>
 <h2>2026년 세제개편안과 이 계산기</h2>
-<p>정부가 2026년에 낸 세제개편안에 종합부동산세를 고치는 내용이 들어 있다고 보도되었습니다. 그러나 ${h.date(h.P.retrieved_at)}에 국가법령정보센터 연혁을 확인했을 때 종합부동산세법의 최근 개정은 ${h.date(h.P.sources.jb8.published!)} 시행분이 마지막이었습니다. 공제금액 ${h.man(B.dedOne)}과 공정시장가액비율 ${p0(h, B.ratio)}는 그대로이며, 이 계산기는 2026년 12월에 내는 세금을 시행 중인 법으로 계산합니다. 2027년분 숫자는 법이 공포된 뒤에 싣겠습니다.</p>`;
+<p>정부의 2026년 세제개편안은 아직 법이 아니어서 이 계산기에 넣지 않았습니다. ${h.date(h.P.retrieved_at)}에 국가법령정보센터 연혁을 확인했을 때 종합부동산세법의 최근 개정은 ${h.date(h.P.sources.jb8.published!)} 시행분이 마지막이었습니다. 공제금액 ${h.man(B.dedOne)}과 공정시장가액비율 ${p0(h, B.ratio)}는 그대로이며, 이 계산기는 2026년 12월에 내는 세금을 시행 중인 법으로 계산합니다. 2027년분 숫자는 법이 공포된 뒤에 싣겠습니다.</p>`;
     },
   },
   en: {
@@ -89,7 +89,7 @@ ${h.table(['Condition', 'Credit'], [
 <h2>When and how to pay</h2>
 <p>The tax office computes the tax, sends the bill in late November, and payment runs from 1 to 15 December. An owner who disagrees with the bill can file a return in the same window. Above ${h.man(B.instalOver)}, instalments are possible.</p>
 <h2>The 2026 reform plan and this calculator</h2>
-<p>Press reports say the government’s 2026 tax reform plan includes changes to the holding tax. When the amendment history was read on the National Law Information Center on ${h.date(h.P.retrieved_at)}, the latest amendment of the Act was the one in force since ${h.date(h.P.sources.jb8.published!)}. The ${h.man(B.dedOne)} allowance and the ${p0(h, B.ratio)} ratio stand, and this calculator computes the tax due in December 2026 under the law in force. Figures for 2027 will be added once a law is promulgated.</p>`;
+<p>The government’s 2026 tax reform plan is not yet law and is not in this calculator. When the amendment history was read on the National Law Information Center on ${h.date(h.P.retrieved_at)}, the latest amendment of the Act was the one in force since ${h.date(h.P.sources.jb8.published!)}. The ${h.man(B.dedOne)} allowance and the ${p0(h, B.ratio)} ratio stand, and this calculator computes the tax due in December 2026 under the law in force. Figures for 2027 will be added once a law is promulgated.</p>`;
     },
   },
 });

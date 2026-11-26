@@ -7,11 +7,11 @@ import { T, man, pct, yesNo, U, X, opts, BIG, type L } from './_kit';
 export default (l: L): MiniSpec => ({
   title: T(l, '주택 취득세 계산기 (매매)', 'Home acquisition tax calculator (purchase)'),
   cta: '',
-  exemple: (v) => T(l, `예: ${man(v.price, l)}짜리 아파트를 사서 집이 한 채가 되는 경우`, `Example for buying a ${man(v.price, l)} flat that becomes the household’s only home`),
+  exemple: (v) => T(l, `예: ${man(v.price, l)}짜리 아파트를 사는 경우`, `Example for buying a ${man(v.price, l)} flat`),
   inputs: [
     { id: 'price', label: T(l, '사는 가격', 'Purchase price'), def: X.home, unit: U(l), max: BIG },
-    { id: 'n', label: T(l, '이 집을 사면 세대가 가진 집은?', 'Homes the household will own after this purchase'), def: 1, options: opts(l, [['1채', 'One'], ['2채', 'Two'], ['3채', 'Three'], ['4채 이상', 'Four or more']]) },
-    { id: 'adj', label: T(l, '사는 집이 조정대상지역에 있나요?', 'Is the home in a designated adjustment area?'), def: 0, options: yesNo(l), showIf: (v) => v.n >= 2 },
+    { id: 'n', label: T(l, '이 집을 사면 우리 세대가 가진 집은 모두 몇 채가 되나요?', 'How many homes will the household own after this purchase?'), def: 0, choisir: T(l, '집이 몇 채가 되는지 고르세요', 'Choose the number of homes'), options: opts(l, [['1채', 'One'], ['2채', 'Two'], ['3채', 'Three'], ['4채 이상', 'Four or more']]) },
+    { id: 'adj', label: T(l, '사는 집이 조정대상지역에 있나요?', 'Is the home in a designated adjustment area?'), def: 0, options: yesNo(l), showIf: (v) => v.n >= 2, help: T(l, '정부가 집값이 많이 오른다고 지정한 지역입니다. 구청이나 국토교통부 공고에서 확인할 수 있습니다', 'An area the government has designated because prices are rising fast; the district office or the Ministry of Land notice tells you') },
     { id: 'first', label: T(l, '생애 처음 사는 집인가요?', 'First home you have ever bought?'), def: 0, options: yesNo(l), showIf: (v) => v.n === 1 },
     { id: 'over85', label: T(l, '전용면적이 85㎡를 넘나요?', 'Is the floor area over 85 m²?'), def: 0, options: yesNo(l) },
   ],

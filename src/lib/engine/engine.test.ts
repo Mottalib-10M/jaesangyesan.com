@@ -10,6 +10,8 @@ describe('dates (민법 제157조·제160조·제161조)', () => {
     expect(M.endOfMonthPlus('2026-11-26', 3)).toBe('2027-02-28');
     expect(M.optionDeadline('2026-09-15')).toBe('2026-12-15');
     expect(M.optionDeadline('2026-09-12')).toBe('2026-12-14'); // 12 décembre 2026 = samedi
+    expect(M.optionDeadline('2026-10-01')).toBe('2027-01-04'); // 1er janvier férié (vendredi), puis week-end
+    expect(M.optionDeadline('2026-11-30')).toBe('2027-03-02'); // 28 février dimanche, 1er mars férié
     expect(M.limitedSteps('2026-12-01')).toEqual({ notice: '2026-12-06', claimsEnd: '2027-02-06' });
     expect(M.agreedDivorce('2026-09-15', true)).toEqual({ confirm: '2026-12-16', reportBy: '2027-03-16' });
     expect(M.agreedDivorce('2026-09-15', false).confirm).toBe('2026-10-16');
@@ -84,7 +86,7 @@ describe('logement', () => {
   it('취득세 : 1 % → 3 %, 중과, 생애최초', () => {
     expect(M.acquisition({ price: 6 * E, homesAfter: 1 }).rate).toBe(0.01);
     expect(M.acquisition({ price: 7.5 * E, homesAfter: 1 }).rate).toBeCloseTo(0.02);
-    expect(M.acquisition({ price: 7 * E, homesAfter: 1 }).rate).toBeCloseTo(0.016667);
+    expect(M.acquisition({ price: 7 * E, homesAfter: 1 }).rate).toBe(0.0167);
     expect(M.acquisition({ price: 10 * E, homesAfter: 1 }).rate).toBe(0.03);
     const h = M.acquisition({ price: 10 * E, homesAfter: 2, adj: true, over85: true });
     expect(h.rate).toBe(0.08); expect(h.edu).toBeCloseTo(400 * W); expect(h.rural).toBeCloseTo(600 * W);

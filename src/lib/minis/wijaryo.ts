@@ -23,8 +23,8 @@ export default (l: L): MiniSpec => ({
     return {
       head: [T(l, '위자료를 청구할 수 있는 마지막 날', 'Last day to claim damages'), date(v.to === 2 ? t.last : t.known, l)],
       rows,
-      note: T(l, '배우자에 대한 이혼 위자료는 이혼이 성립한 날부터 기간을 셉니다. 이혼 소송을 하면서 함께 청구하는 것이 보통입니다. 교통사고 등 다른 사고의 위자료는 이 페이지에서 다루지 않습니다.', 'For damages against a spouse the period runs from the day the divorce takes effect; the claim is usually joined to the divorce suit. Damages for accidents are not covered on this page.'),
-      sources: T(l, '민법 제766조, 제806조, 제843조', 'Civil Act arts. 766, 806, 843'),
+      note: T(l, `법은 ‘손해와 가해자를 안 날부터 ${P.civil.tortKnowYears}년’이라고만 정합니다. 배우자에 대한 이혼 위자료는 손해가 이혼 시점에 확정된다는 대법원 판례에 따라 이혼이 성립한 날부터 세었습니다. 기한이 가깝다면 더 서두르고, 이혼 소송을 하면서 함께 청구하는 것이 보통입니다. 교통사고 등 다른 사고의 위자료는 이 페이지에서 다루지 않습니다.`, `The statute only says ${P.civil.tortKnowYears} years from knowing the damage and the person liable. For a spouse, this tool counts from the day the divorce takes effect, because the Supreme Court holds that the damage is fixed at the time of divorce. If the date is close, act earlier; the claim is usually joined to the divorce suit. Damages for accidents are not covered on this page.`),
+      sources: T(l, '민법 제766조, 제806조, 제843조; 대법원 1993. 5. 27. 선고 92므143 판결', 'Civil Act arts. 766, 806, 843; Supreme Court, 27 May 1993, 92Meu143'),
     };
   },
 });

@@ -25,7 +25,7 @@ export default (l: L): MiniSpec => ({
         [T(l, '자녀 1명당 금액', 'Amount per child'), won(Math.round(r.perChild), l)],
       ],
       note: T(l, `참고용 추정입니다. 서울가정법원 ${P.yangyuk.version}년 양육비산정기준표는 자녀 2명인 4인 가구의 자녀 1명당 평균 금액이며, 법원은 자녀 수, 거주 지역, 치료비·교육비, 부모의 재산을 보고 더하거나 줄입니다. 법적 구속력은 없습니다.`, `An estimate. The Seoul Family Court ${P.yangyuk.version} table gives the average per child for a four-person household with two children; courts adjust for the number of children, where they live, medical or education costs and the parents’ assets. It is not binding.`),
-      sources: T(l, '민법 제837조; 서울가정법원 2021년 양육비산정기준표 (양육비이행관리원 양육비 계산기에서 확인)', 'Civil Act art. 837; Seoul Family Court 2021 child support table (as applied by the Child Support Agency calculator)'),
+      sources: T(l, '민법 제837조; 서울가정법원 2021년 양육비산정기준표 (법원 공고의 기준표에서 확인)', 'Civil Act art. 837; Seoul Family Court 2021 child support table (read in the court’s published notice)'),
     };
   },
 });

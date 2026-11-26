@@ -30,7 +30,7 @@ export default defineGuide({
       return `
 <h2>상속포기 기한은 이렇게 셉니다</h2>
 <p>안 날은 넣지 않고 다음 날부터 세어 ${V.optMonths}개월째 되는 달의 같은 날에 끝납니다. ${h.date(e.d)}에 알았다면 ${h.date(e.last)}이 마지막 날입니다. 그날이 토요일이나 공휴일이면 다음 평일로 넘어갑니다. 우편으로 낼 때는 법원에 도착한 날이 기준이므로 여유를 두십시오. 전자소송으로도 낼 수 있습니다.</p>
-${h.table(['안 날', '신고 마지막 날'], ['2026-08-31', '2026-09-12', '2026-10-01', '2026-11-30', '2026-12-15'].map((d) => [h.date(d), h.date(h.M.optionDeadline(d))]), '토·일요일은 다음 월요일로 계산, 공휴일은 반영하지 않음')}
+${h.table(['안 날', '신고 마지막 날'], ['2026-08-31', '2026-09-12', '2026-10-01', '2026-11-30', '2026-12-15'].map((d) => [h.date(d), h.date(h.M.optionDeadline(d))]), '토·일요일과 날짜가 정해진 공휴일(1월 1일, 3월 1일 등)은 다음 평일로 계산 · 설·추석 연휴와 대체공휴일은 반영하지 않음')}
 <h2>포기한 뒤 빚은 누구에게 넘어가나</h2>
 ${h.table(['순위', '상속인', '배우자'], [
   ['1순위', '직계비속 (자녀, 자녀가 없거나 모두 포기하면 손자녀)', '함께 상속'],
@@ -76,7 +76,7 @@ ${h.table(['순위', '상속인', '배우자'], [
       return `
 <h2>Renouncing an inheritance in Korea: counting the three months</h2>
 <p>The day you learned is not counted; the period ends on the same date ${V.optMonths} months later. Learning on ${h.date(e.d)} gives ${h.date(e.last)} as the last day, moved to the next working day if it falls on a Saturday or a public holiday. A petition sent by post must reach the court by then. Electronic filing is available.</p>
-${h.table(['Day you learned', 'Last day to file'], ['2026-08-31', '2026-09-12', '2026-10-01', '2026-11-30', '2026-12-15'].map((d) => [h.date(d), h.date(h.M.optionDeadline(d))]), 'Weekends moved to Monday; public holidays not counted')}
+${h.table(['Day you learned', 'Last day to file'], ['2026-08-31', '2026-09-12', '2026-10-01', '2026-11-30', '2026-12-15'].map((d) => [h.date(d), h.date(h.M.optionDeadline(d))]), 'Weekends and fixed-date public holidays (1 January, 1 March…) moved to the next working day; lunar and substitute holidays not counted')}
 <h2>Who inherits the debts after a renunciation</h2>
 ${h.table(['Rank', 'Heirs', 'Spouse'], [
   ['First', 'Descendants (children; grandchildren if there are no children or all renounce)', 'Inherits with them'],

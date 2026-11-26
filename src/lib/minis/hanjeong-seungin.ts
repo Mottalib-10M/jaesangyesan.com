@@ -26,7 +26,7 @@ export default (l: L): MiniSpec => ({
         [T(l, `법원 인지액 (1명당 ${won(P.civil.feePerApplicant, l)})`, `Court stamp (${won(P.civil.feePerApplicant, l)} per person)`), won(M.courtFee(v.n), l)],
       ],
       alert: v.mode === 2 ? T(l, '특별한정승인: 빚이 재산보다 많다는 것을 큰 잘못 없이 몰랐다는 점을 법원에 설명해야 합니다. 이미 처분한 재산이 있으면 그 목록과 금액도 냅니다.', 'Special qualified acceptance: you must show the court that you did not know, without gross negligence, that debts exceeded assets. List any asset already disposed of, with its value.') : undefined,
-      note: T(l, '마지막 날이 토요일·일요일이면 다음 월요일로 계산했습니다(공휴일은 반영하지 않음). 채권 신고기간이 끝난 뒤, 물려받은 재산 범위 안에서 채권자들에게 비율대로 갚습니다. 신문 공고 비용은 따로 듭니다.', 'A deadline falling on a weekend is moved to Monday (public holidays not counted). After the claims period you pay creditors pro rata, only out of the inherited assets. The newspaper notice is an extra cost.'),
+      note: T(l, '마지막 날이 토요일·일요일이거나 날짜가 정해진 공휴일이면 다음 평일로 계산했습니다(설·추석 연휴, 부처님 오신 날, 대체공휴일은 반영하지 않음). 채권 신고기간이 끝난 뒤, 물려받은 재산 범위 안에서 채권자들에게 비율대로 갚습니다. 신문 공고 비용은 따로 듭니다.', 'A deadline falling on a weekend or a fixed-date public holiday is moved to the next working day (lunar and substitute holidays are not counted). After the claims period you pay creditors pro rata, only out of the inherited assets. The newspaper notice is an extra cost.'),
       sources: T(l, '민법 제1019조, 제1028조, 제1030조, 제1032조, 제1034조; 가사소송수수료규칙 제3조', 'Civil Act arts. 1019, 1028, 1030, 1032, 1034; Rules on Fees for Family Litigation art. 3'),
     };
   },

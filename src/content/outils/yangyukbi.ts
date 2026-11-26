@@ -16,13 +16,13 @@ export default defineGuide({
     intro: '양육비 계산기는 법원이 출발점으로 삼는 양육비산정기준표에서 금액을 찾고, 부모의 소득 비율대로 나눕니다. 두 사람의 월 소득과 자녀 나이를 넣어 보세요.',
     resume: (h) => {
       const X = h.P.exemple.valeurs; const Y = h.P.yangyuk; const r = h.M.childSupport(X.salaire2, X.salaire, X.childAge, 1);
-      return `이혼하는 부모는 자녀를 누가 키울지와 양육비를 어떻게 부담할지를 협의로 정하고, 협의가 안 되면 가정법원이 정합니다. 법에는 양육비 금액이 없습니다. 법원은 서울가정법원이 공표한 양육비산정기준표를 출발점으로 삼습니다. 현재 쓰이는 표는 ${Y.version}년에 개정된 것으로, 부모의 세전 소득을 합친 금액과 자녀의 만 나이에 따라 자녀 1명당 표준양육비를 정해 두었습니다. 가장 낮은 칸은 월 ${h.won(Y.rows[0].avg[0])}, 가장 높은 칸은 ${h.won(Y.rows[Y.rows.length - 1].avg[5])}입니다. 이 표준양육비를 부모의 소득 비율로 나눈 금액 가운데 자녀를 키우지 않는 부모의 몫이 양육비입니다. 예를 들어 양육자의 월 소득이 ${h.man(X.salaire2)}, 비양육자가 ${h.man(X.salaire)}이고 자녀가 만 ${X.childAge}세이면 합산 소득 ${h.man(r.total)}에 해당하는 표준양육비는 ${h.won(r.avg)}, 비양육자의 분담 비율은 ${h.pct(r.share, 1)}여서 월 ${h.man(r.monthly)}입니다. 표는 자녀가 2명인 4인 가구를 기준으로 만든 평균이며, 법원은 자녀 수, 거주 지역, 치료비와 교육비, 부모의 재산을 보고 더하거나 줄입니다.`;
+      return `이혼하는 부모는 자녀를 누가 키울지와 양육비를 어떻게 부담할지를 협의로 정하고, 협의가 안 되면 가정법원이 정합니다. 법에는 양육비 금액이 없습니다. 법원은 서울가정법원이 공표한 양육비산정기준표를 출발점으로 삼습니다. 현재 쓰이는 표는 ${Y.version}년에 개정된 것으로, 부모의 세전 소득을 합친 금액과 자녀의 만 나이에 따라 자녀 1명당 표준양육비를 정해 두었습니다. 가장 낮은 칸은 월 ${h.won(Y.rows[0].avg[0])}, 가장 높은 칸은 ${h.won(Y.rows[Y.rows.length - 1].avg[5])}입니다. 이 표준양육비를 부모의 소득 비율로 나눈 금액 가운데 자녀를 키우지 않는 부모의 몫이 양육비입니다. 예를 들어 양육자의 월 소득이 ${h.man(X.salaire2)}, 비양육자가 ${h.man(X.salaire)}이고 자녀가 만 ${X.childAge}세이면 합산 소득 ${h.man(r.total)}에 해당하는 표준양육비는 ${h.won(r.avg)}, 비양육자의 분담 비율은 ${h.pct(r.share, 1)}여서 월 ${h.won(Math.round(r.monthly))}입니다. 표는 자녀가 2명인 4인 가구를 기준으로 만든 평균이며, 법원은 자녀 수, 거주 지역, 치료비와 교육비, 부모의 재산을 보고 더하거나 줄입니다.`;
     },
     faqs: (h) => {
       const Y = h.P.yangyuk;
       return [
         { q: '양육비산정기준표 금액은 반드시 따라야 하나요?', a: '기준표는 법적 구속력이 없는 참고 자료입니다. 부모가 협의로 더 많거나 적은 금액을 정할 수 있고, 법원도 자녀의 복리를 기준으로 사정에 맞게 조정합니다. 다만 협의 금액이 기준표보다 지나치게 낮으면 협의이혼 확인 과정에서 법원이 보정을 요구할 수 있습니다. 재판에서는 기준표가 사실상 출발점이 됩니다.' },
-        { q: '소득이 없는 부모도 양육비를 내야 하나요?', a: `자녀에 대한 부양의무는 소득이 없다고 사라지지 않습니다. 양육비이행관리원의 안내도 양육비를 지급하는 쪽은 소득이 없더라도 최소 부담분을 고려할 수 있다고 밝힙니다. 실무에서는 합산 소득이 가장 낮은 구간(자녀 1명당 월 ${h.won(Y.rows[0].avg[0])}부터)을 기준으로 일부를 부담시키는 경우가 많습니다. 재산과 소득 능력도 함께 봅니다.` },
+        { q: '소득이 없는 부모도 양육비를 내야 하나요?', a: `자녀에 대한 부양의무는 소득이 없다고 사라지지 않습니다. 기준표의 기본원칙도 부모는 지금 소득이 없더라도 최소한의 양육비는 나누어 책임진다고 적고 있습니다. 실무에서는 합산 소득이 가장 낮은 구간(자녀 1명당 월 ${h.won(Y.rows[0].avg[0])}부터)을 기준으로 일부를 부담시키는 경우가 많습니다. 재산과 소득 능력도 함께 봅니다.` },
         { q: '양육비는 자녀가 몇 살이 될 때까지 받나요?', a: '보통 자녀가 성년(만 19세)이 되기 전날까지로 정합니다. 기준표의 마지막 나이 구간이 15세부터 18세까지인 것도 그 때문입니다. 대학 등록금 같은 성년 이후의 비용은 부모가 따로 합의해야 하며, 합의가 없으면 양육비로 청구하기 어렵습니다. 나이 구간이 바뀌면 표준양육비도 달라지므로 금액 변경을 청구할 수 있습니다.' },
         { q: '상대방이 양육비를 주지 않으면 어떻게 하나요?', a: '협의이혼 때 법원이 작성한 양육비부담조서나 판결문이 있으면 바로 강제집행을 할 수 있습니다. 가정법원에 양육비 직접지급명령(급여에서 바로 받는 방법), 담보제공명령, 이행명령을 신청할 수 있고, 이행명령을 어기면 과태료나 감치가 가능합니다. 양육비이행관리원(1644-6621)이 상담과 추심을 무료로 돕습니다.' },
       ];
@@ -32,7 +32,7 @@ export default defineGuide({
       return `
 <h2>양육비 계산기가 쓰는 양육비산정기준표</h2>
 <p>자녀 1명당 월 평균 양육비(원)입니다. 부모 합산 소득은 세전 기준이며 근로·사업·임대·이자소득과 정부보조금, 연금을 모두 더합니다.</p>
-${h.table(['부모 합산 소득 (월)', ...AGES.ko], grille(h), `서울가정법원 ${Y.version}년 양육비산정기준표 · ${h.src('ybi', '양육비이행관리원 계산기')}에서 ${h.date(h.P.sources.ybi.retrieved)} 확인`, ['l', 'r', 'r', 'r', 'r', 'r', 'r'])}
+${h.table(['부모 합산 소득 (월)', ...AGES.ko], grille(h), `${h.src('ybi', `서울가정법원 ${Y.version}년 양육비산정기준표`)} · 법원 공고의 표를 ${h.date(h.P.sources.ybi.retrieved)}에 확인`, ['l', 'r', 'r', 'r', 'r', 'r', 'r'])}
 <h2>분담 비율 계산</h2>
 <p>표준양육비 × (비양육자 소득 ÷ 부모 합산 소득)이 비양육자가 낼 금액입니다. 만 ${X.childAge}세 자녀 1명의 예입니다.</p>
 ${h.table(['비양육자 소득', '양육자 소득', '표준양육비', '비양육자 비율', '월 양육비'], parts(h), undefined, ['r', 'r', 'r', 'r', 'r'])}
@@ -66,7 +66,7 @@ ${h.table(['비양육자 소득', '양육자 소득', '표준양육비', '비양
       const Y = h.P.yangyuk;
       return [
         { q: 'Is the court table binding?', a: 'No. It is a reference without legal force: parents may agree a higher or lower amount, and a court adjusts it to the case with the child’s welfare as the test. An agreed amount far below the table can lead the court to ask for a correction when confirming a divorce by agreement, and in litigation the table is the practical starting point.' },
-        { q: 'Does a parent with no income still pay?', a: `The duty to support a child does not end with a loss of income. The Child Support Agency states that a minimum share can be considered for the paying parent even without income; in practice courts often start from the lowest income band, where the standard cost begins at ${h.won(Y.rows[0].avg[0])} a month per child, and also look at assets and earning capacity.` },
+        { q: 'Does a parent with no income still pay?', a: `The duty to support a child does not end with a loss of income. The table’s own principles say that a parent shares at least a minimum of the child’s cost even with no current income; in practice courts often start from the lowest income band, where the standard cost begins at ${h.won(Y.rows[0].avg[0])} a month per child, and also look at assets and earning capacity.` },
         { q: 'Until what age is support paid?', a: 'Normally until the day before the child reaches majority at 19, which is why the last age band of the table runs from 15 to 18. Costs after majority, such as university fees, need a separate agreement. When the child moves into a higher age band the standard cost changes, and a parent can ask for the amount to be revised.' },
         { q: 'What if the other parent does not pay?', a: 'A support record drawn up by the court on a divorce by agreement, or a judgment, can be enforced directly. The family court can order payment straight from the debtor’s salary, order security or issue a compliance order backed by a fine or detention. The Child Support Agency (1644-6621) gives free advice and help with collection.' },
       ];
@@ -76,7 +76,7 @@ ${h.table(['비양육자 소득', '양육자 소득', '표준양육비', '비양
       return `
 <h2>Child support in Korea: the court table</h2>
 <p>Average monthly cost per child, in won. Combined income is gross and includes earnings, business, rental and interest income, state benefits and pensions.</p>
-${h.table(['Parents’ combined income (month)', ...AGES.en], grille(h), `Seoul Family Court ${Y.version} table, as applied by the ${h.src('ybi', 'Child Support Agency calculator')}, read on ${h.date(h.P.sources.ybi.retrieved)}`, ['l', 'r', 'r', 'r', 'r', 'r', 'r'])}
+${h.table(['Parents’ combined income (month)', ...AGES.en], grille(h), `${h.src('ybi', `Seoul Family Court ${Y.version} table`)}, read in the court’s notice on ${h.date(h.P.sources.ybi.retrieved)}`, ['l', 'r', 'r', 'r', 'r', 'r', 'r'])}
 <h2>Splitting the cost by income</h2>
 <p>Standard cost × (non-custodial income ÷ combined income) is what the non-custodial parent pays. Example for one child aged ${X.childAge}.</p>
 ${h.table(['Non-custodial income', 'Custodial income', 'Standard cost', 'Non-custodial share', 'Monthly support'], parts(h), undefined, ['r', 'r', 'r', 'r', 'r'])}

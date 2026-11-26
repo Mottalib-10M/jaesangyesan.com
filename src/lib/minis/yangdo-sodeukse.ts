@@ -7,15 +7,15 @@ import { T, man, pct, num, yesNo, U, X, opts, date, BIG, type L } from './_kit';
 export default (l: L): MiniSpec => ({
   title: T(l, '주택 양도소득세 계산기', 'Home capital gains tax calculator'),
   cta: '',
-  exemple: (v) => T(l, `예: ${man(v.buy, l)}에 사서 ${num(v.holdY, l)}년 보유·거주한 집 한 채를 ${man(v.sell, l)}에 파는 경우`, `Example for an only home bought for ${man(v.buy, l)}, owned and lived in for ${num(v.holdY, l)} years, sold for ${man(v.sell, l)}`),
+  exemple: (v) => T(l, `예: ${man(v.buy, l)}에 사서 ${num(v.holdY, l)}년 보유·거주한 집을 ${man(v.sell, l)}에 파는 경우`, `Example for a home bought for ${man(v.buy, l)}, owned and lived in for ${num(v.holdY, l)} years, sold for ${man(v.sell, l)}`),
   inputs: [
     { id: 'sell', label: T(l, '파는 가격', 'Sale price'), def: X.sell, unit: U(l), max: BIG },
     { id: 'buy', label: T(l, '산 가격', 'Purchase price'), def: X.buy, unit: U(l), max: BIG },
     { id: 'holdY', label: T(l, '보유 기간', 'Years owned'), def: X.holdY, unit: T(l, '년', 'years'), max: 80 },
     { id: 'liveY', label: T(l, '실제로 산 기간', 'Years lived in'), def: X.holdY, unit: T(l, '년', 'years'), max: 80 },
-    { id: 'homes', label: T(l, '파는 날 세대가 가진 집', 'Homes the household owns on the sale date'), def: 1, options: opts(l, [['1채', 'One'], ['2채', 'Two'], ['3채 이상', 'Three or more']]) },
-    { id: 'acq', label: T(l, '살 때 조정대상지역이었나요?', 'Was it in a designated adjustment area when bought?'), def: 0, options: yesNo(l), showIf: (v) => v.homes === 1, help: T(l, '그렇다면 2년 이상 살아야 비과세됩니다', 'If so, two years of residence are needed for the exemption') },
-    { id: 'adj', label: T(l, '파는 집이 조정대상지역에 있나요?', 'Is the home in a designated adjustment area?'), def: 0, options: yesNo(l), showIf: (v) => v.homes > 1 },
+    { id: 'homes', label: T(l, '파는 날 우리 세대가 가진 집은 모두 몇 채인가요?', 'How many homes does the household own on the sale date?'), def: 0, choisir: T(l, '집이 몇 채인지 고르세요', 'Choose the number of homes'), options: opts(l, [['1채', 'One'], ['2채', 'Two'], ['3채 이상', 'Three or more']]) },
+    { id: 'acq', label: T(l, '살 때 조정대상지역이었나요?', 'Was it in a designated adjustment area when bought?'), def: 0, options: yesNo(l), showIf: (v) => v.homes === 1, help: T(l, '조정대상지역은 정부가 집값이 많이 오른다고 지정한 지역입니다. 구청이나 국토교통부 공고에서 확인할 수 있습니다. 그렇다면 2년 이상 살아야 비과세됩니다', 'A designated adjustment area is an area the government has designated because prices are rising fast; the district office or the Ministry of Land notice tells you. If so, two years of residence are needed for the exemption') },
+    { id: 'adj', label: T(l, '파는 집이 조정대상지역에 있나요?', 'Is the home in a designated adjustment area?'), def: 0, options: yesNo(l), showIf: (v) => v.homes > 1, help: T(l, '정부가 집값이 많이 오른다고 지정한 지역입니다. 구청이나 국토교통부 공고에서 확인할 수 있습니다', 'An area the government has designated because prices are rising fast; the district office or the Ministry of Land notice tells you') },
     { id: 'costs', label: T(l, '필요경비 (중개수수료, 취득세, 공사비 등)', 'Deductible costs (agent fees, acquisition tax, works)'), def: 0, unit: U(l), max: BIG, avance: true },
   ],
   run: (v) => {

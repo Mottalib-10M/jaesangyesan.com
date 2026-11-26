@@ -44,7 +44,7 @@ ${h.table(['단계', '기한', `예 (${h.date(e.d)}에 안 경우)`], [
 <h2>누가 한정승인을 하고 누가 포기할까</h2>
 <p>공동상속인은 각자 따로 정할 수 있습니다. 흔한 방법은 1순위 상속인 가운데 한 사람만 한정승인을 하고 나머지는 ${h.a('sangsok-pogi', '상속포기')}를 하는 것입니다. 한 사람이라도 상속인으로 남으면 빚이 다음 순위 친척에게 넘어가지 않기 때문입니다. 신고 인지액은 1명당 ${h.won(V.feePerApplicant)}입니다.</p>
 <h2>기한 계산에서 주의할 점</h2>
-<p>계산기는 마지막 날이 토요일이나 일요일이면 다음 월요일로 계산합니다. 공휴일은 반영하지 않으므로 연휴가 끼어 있으면 법원에 확인하십시오. 채권 신고기간은 '2개월 이상'이라 공고문에 정한 날짜가 기준이 됩니다. 재산이 빚보다 많다는 것이 분명하면 한정승인 대신 그대로 상속받고 ${h.a('sangsokse', '상속세')} 신고를 준비하십시오. 이 페이지는 ${h.date(h.P.sources.mb1030.published!)} 시행 민법을 ${h.date(h.P.retrieved_at)}에 확인해 썼습니다.</p>`;
+<p>계산기는 마지막 날이 토요일, 일요일이거나 날짜가 정해진 공휴일이면 다음 평일로 계산합니다. 설·추석 연휴와 대체공휴일은 반영하지 않으므로 연휴가 끼어 있으면 법원에 확인하십시오. 채권 신고기간은 '2개월 이상'이라 공고문에 정한 날짜가 기준이 됩니다. 재산이 빚보다 많다는 것이 분명하면 한정승인 대신 그대로 상속받고 ${h.a('sangsokse', '상속세')} 신고를 준비하십시오. 이 페이지는 ${h.date(h.P.sources.mb1030.published!)} 시행 민법을 ${h.date(h.P.retrieved_at)}에 확인해 썼습니다.</p>`;
     },
   },
   en: {
@@ -85,7 +85,7 @@ ${h.table(['Step', 'Time limit', `Example (learned on ${h.date(e.d)})`], [
 <h2>Who accepts and who renounces</h2>
 <p>Each co-heir decides separately. A common arrangement is for one first-rank heir to file a qualified acceptance while the others ${h.a('sangsok-pogi', 'renounce')}: as long as one heir remains, the debts do not move on to the next rank of relatives. The stamp is ${h.won(V.feePerApplicant)} per person filing.</p>
 <h2>Points to watch in the dates</h2>
-<p>The calculator moves a last day falling on a Saturday or Sunday to Monday and ignores public holidays, so check with the court around a holiday. The claims period is “at least” ${V.claimMonths} months: the date printed in your notice is the one that counts. If assets clearly exceed debts, accept the inheritance and prepare the ${h.a('sangsokse', 'inheritance tax')} return instead. This page follows the Civil Act in force since ${h.date(h.P.sources.mb1030.published!)}, as read on ${h.date(h.P.retrieved_at)}.</p>`;
+<p>The calculator moves a last day falling on a weekend or a fixed-date public holiday to the next working day; lunar holidays (Seollal, Chuseok) and substitute holidays are not handled, so check with the court around them. The claims period is “at least” ${V.claimMonths} months: the date printed in your notice is the one that counts. If assets clearly exceed debts, accept the inheritance and prepare the ${h.a('sangsokse', 'inheritance tax')} return instead. This page follows the Civil Act in force since ${h.date(h.P.sources.mb1030.published!)}, as read on ${h.date(h.P.retrieved_at)}.</p>`;
     },
   },
 });

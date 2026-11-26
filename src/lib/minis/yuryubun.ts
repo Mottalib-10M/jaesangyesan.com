@@ -26,7 +26,7 @@ export default (l: L): MiniSpec => ({
     const r = M.forcedShare({ estate: v.estate, gifts: v.gifts, debts: v.debts, me, spouse: v.sp === 1 || me === 'spouse', children: Math.round(v.children), parents: me === 'parent' ? Math.max(1, v.parents) : v.parents, received: v.got });
     const t = M.forcedDeadlines(dateDe(v, 'k'), dateDe(v, 'd'));
     if (r.share === 0) return { head: [T(l, '내 유류분', 'My forced share'), T(l, '없음', 'None')], rows: [], vide: false,
-      note: T(l, '자녀가 있으면 부모는 상속인이 아니어서 유류분이 없습니다. 형제자매는 2024년 9월 20일부터 유류분 권리자가 아닙니다.', 'Parents are not heirs when there are children, so they have no forced share. Siblings have had none since 20 September 2024.') };
+      note: T(l, '자녀가 있으면 부모는 상속인이 아니어서 유류분이 없습니다. 형제자매는 2024년 4월 25일 헌법재판소 결정 이후 유류분 권리자가 아닙니다.', 'Parents are not heirs when there are children, so they have no forced share. Siblings have had none since the Constitutional Court’s decision of 25 April 2024.') };
     return {
       head: [T(l, '내 유류분', 'My forced share'), man(r.forced, l)],
       rows: [

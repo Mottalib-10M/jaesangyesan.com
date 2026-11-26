@@ -14,7 +14,7 @@ export default defineGuide({
     intro: '이혼 위자료는 혼인을 깨뜨린 잘못으로 입은 정신적 고통에 대한 배상입니다. 날짜를 넣으면 위자료를 청구할 수 있는 마지막 날을 계산해 드립니다.',
     resume: (h) => {
       const e = ex(h); const V = h.P.civil;
-      return `위자료는 정신적 고통에 대한 손해배상입니다. 이 페이지는 이혼과 관련된 위자료만 다룹니다. 민법은 재판상 이혼에 따른 손해배상에 약혼 해제의 규정을 준용해, 잘못이 있는 배우자에게 재산상 손해와 함께 정신상 고통에 대한 배상을 청구할 수 있게 합니다. 배우자의 외도 상대방처럼 혼인을 깨뜨리는 데 가담한 제3자에게도 불법행위를 이유로 청구할 수 있습니다. 금액을 정한 법 조문이나 공식 기준표는 없고, 법원이 혼인 기간, 잘못의 내용과 정도, 나이와 재산 상태 등을 종합해 정합니다. 그래서 이 계산기는 금액 대신 기한을 계산합니다. 손해배상청구권은 손해와 가해자를 안 날부터 ${V.tortKnowYears}년, 불법행위가 있은 날부터 ${V.tortMaxYears}년이 지나면 시효로 사라집니다. 배우자에 대한 이혼 위자료는 이혼이 성립한 날부터 ${V.tortKnowYears}년으로 봅니다. 예를 들어 ${h.date(e.d)}에 이혼했다면 ${h.date(e.t.known)}까지 청구해야 합니다. 재산분할은 잘못과 상관없이 혼인 중 모은 재산을 나누는 것이어서 위자료와 따로 청구하고 따로 계산합니다.`;
+      return `위자료는 정신적 고통에 대한 손해배상입니다. 이 페이지는 이혼과 관련된 위자료만 다룹니다. 민법은 재판상 이혼에 따른 손해배상에 약혼 해제의 규정을 준용해, 잘못이 있는 배우자에게 재산상 손해와 함께 정신상 고통에 대한 배상을 청구할 수 있게 합니다. 배우자의 외도 상대방처럼 혼인을 깨뜨리는 데 가담한 제3자에게도 불법행위를 이유로 청구할 수 있습니다. 금액을 정한 법 조문이나 공식 기준표는 없고, 법원이 혼인 기간, 잘못의 내용과 정도, 나이와 재산 상태 등을 종합해 정합니다. 그래서 이 계산기는 금액 대신 기한을 계산합니다. 손해배상청구권은 손해와 가해자를 안 날부터 ${V.tortKnowYears}년, 불법행위가 있은 날부터 ${V.tortMaxYears}년이 지나면 시효로 사라집니다. 배우자에 대한 이혼 위자료는 손해가 이혼 시점에 확정된다는 대법원 판례(1993. 5. 27. 선고 92므143)에 따라 이혼이 성립한 날부터 ${V.tortKnowYears}년으로 계산했습니다. 예를 들어 ${h.date(e.d)}에 이혼했다면 ${h.date(e.t.known)}까지 청구해야 합니다. 재산분할은 잘못과 상관없이 혼인 중 모은 재산을 나누는 것이어서 위자료와 따로 청구하고 따로 계산합니다.`;
     },
     faqs: (h) => {
       const V = h.P.civil;
@@ -49,7 +49,7 @@ ${h.table(['', '위자료', '재산분할'], [
 <h2>세금</h2>
 <p>정신적 손해에 대한 배상으로 받은 위자료 자체에는 소득세나 증여세를 매기지 않는 것이 과세 실무입니다. 다만 위자료를 돈 대신 부동산으로 주면 준 사람이 그 부동산을 판 것으로 보아 ${h.a('yangdo-sodeukse', '양도소득세')}가 나올 수 있습니다. 이 점이 부동산을 넘겨줘도 양도로 보지 않는 재산분할과 다릅니다.</p>
 <h2>이 페이지가 다루지 않는 위자료</h2>
-<p>교통사고, 의료사고, 명예훼손 등 다른 불법행위의 위자료는 기준과 절차가 달라 여기서 다루지 않습니다. 이 페이지의 기한은 ${h.date(h.P.sources.mb766.published!)} 시행 민법을 ${h.date(h.P.retrieved_at)}에 확인해 계산한 것이며, 이혼 위자료의 기산일에 관한 부분은 판례에 따른 설명입니다. 절차와 날짜는 ${h.a('hyeobui-ihon', '협의이혼 절차')}에 있습니다.</p>`;
+<p>교통사고, 의료사고, 명예훼손 등 다른 불법행위의 위자료는 기준과 절차가 달라 여기서 다루지 않습니다. 이 페이지의 기한은 ${h.date(h.P.sources.mb766.published!)} 시행 민법을 ${h.date(h.P.retrieved_at)}에 확인해 계산한 것이며, 이혼 위자료를 이혼한 날부터 세는 부분은 법 조문이 아니라 판례에 따른 설명이므로, 기한이 가깝다면 전문가에게 확인하십시오. 절차와 날짜는 ${h.a('hyeobui-ihon', '협의이혼 절차')}에 있습니다.</p>`;
     },
   },
   en: {
@@ -60,7 +60,7 @@ ${h.table(['', '위자료', '재산분할'], [
     intro: 'Divorce damages in Korea (wijaryo) compensate the distress caused by the fault that ended the marriage. Enter a date to see the last day on which a claim can still be brought.',
     resume: (h) => {
       const e = ex(h); const V = h.P.civil;
-      return `Wijaryo means damages for mental distress; this page covers only those linked to a divorce. The Civil Act applies the rules on a broken engagement to judicial divorce, so a spouse can claim compensation for property loss and for mental suffering from the spouse at fault. A third party who helped to break the marriage, such as the other person in an affair, can be sued in tort as well. No statute or official scale sets the amount: the court weighs the length of the marriage, the nature and degree of the fault, and the parties’ ages and means. This calculator therefore computes the time limit, not an amount. A claim for damages is time-barred ${V.tortKnowYears} years after the victim learned of the damage and of the person liable, and ${V.tortMaxYears} years after the wrongful act. Against a spouse, the ${V.tortKnowYears} years run from the day the divorce takes effect: a divorce on ${h.date(e.d)} allows a claim until ${h.date(e.t.known)}. Property division, by contrast, shares what was built up during the marriage whoever was at fault, and is claimed and computed separately.`;
+      return `Wijaryo means damages for mental distress; this page covers only those linked to a divorce. The Civil Act applies the rules on a broken engagement to judicial divorce, so a spouse can claim compensation for property loss and for mental suffering from the spouse at fault. A third party who helped to break the marriage, such as the other person in an affair, can be sued in tort as well. No statute or official scale sets the amount: the court weighs the length of the marriage, the nature and degree of the fault, and the parties’ ages and means. This calculator therefore computes the time limit, not an amount. A claim for damages is time-barred ${V.tortKnowYears} years after the victim learned of the damage and of the person liable, and ${V.tortMaxYears} years after the wrongful act. Against a spouse, this page counts the ${V.tortKnowYears} years from the day the divorce takes effect, since the Supreme Court holds that the damage is fixed at the time of divorce (27 May 1993, 92Meu143): a divorce on ${h.date(e.d)} allows a claim until ${h.date(e.t.known)}. Property division, by contrast, shares what was built up during the marriage whoever was at fault, and is claimed and computed separately.`;
     },
     faqs: (h) => {
       const V = h.P.civil;
@@ -95,7 +95,7 @@ ${h.table(['', 'Damages', 'Property division'], [
 <h2>Tax</h2>
 <p>Damages for mental distress are not treated as income or as a gift in tax practice. If they are paid in real estate rather than money, however, the payer is treated as having sold the property and ${h.a('yangdo-sodeukse', 'capital gains tax')} can be due. That is the difference from property division, where a transfer of real estate is not treated as a sale.</p>
 <h2>What this page does not cover</h2>
-<p>Damages for road accidents, medical accidents or defamation follow other standards and are not covered here. The time limits follow the Civil Act in force since ${h.date(h.P.sources.mb766.published!)}, as read on ${h.date(h.P.retrieved_at)}; the starting point for claims between spouses comes from case law. Steps and dates are on the ${h.a('hyeobui-ihon', 'uncontested divorce')} page.</p>`;
+<p>Damages for road accidents, medical accidents or defamation follow other standards and are not covered here. The time limits follow the Civil Act in force since ${h.date(h.P.sources.mb766.published!)}, as read on ${h.date(h.P.retrieved_at)}; the starting point for claims between spouses comes from case law, not from the text of the Act, so have it checked if the date is close. Steps and dates are on the ${h.a('hyeobui-ihon', 'uncontested divorce')} page.</p>`;
     },
   },
 });

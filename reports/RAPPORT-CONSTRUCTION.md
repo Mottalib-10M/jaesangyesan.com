@@ -70,3 +70,56 @@ Outil de lecture : `reports/sources/loi.py <법령명> <제N조>` (texte servi p
 - check-cookies : 0 · check-droits : 0 · check-regles : 0 règle KO (331 accueils) · check-motcle : 0 / 34
 Non lancés : `check:navigateur` (Playwright, reporté), `tsc` (typescript absent des dépendances du site).
 Disque en fin de construction : 4,6 Go libres sur /System/Volumes/Data (seuil d'arrêt du brief : 4 Go).
+
+---
+
+# Relecture avant la phase de test (2026-11-26, second passage)
+
+Outils de lecture laissés dans `reports/sources/relecture/` : `../loi.py` (texte en vigueur d'une loi), `hist.py` (historique des versions promulguées), `prec.py` (décision de justice sur law.go.kr), `lire.py` (texte visible d'une page de `dist/`, pour la lecture naïve). Les articles ont été relus sur un téléchargement neuf de law.go.kr (et non sur les caches du premier passage) ; les caches gardés dans `reports/sources/` sont ceux du premier passage, plus cinq lois nouvelles (조세특례제한법, 국민연금법, 헌법재판소법, 관공서의 공휴일에 관한 규정, 국경일에 관한 법률). `loi.py` se lance depuis `reports/sources/`.
+
+## Confirmé sur la source (lu le 2026-11-26)
+| Point | Source lue | Ce qui a été lu |
+|---|---|---|
+| Barème 상속세·증여세 | law.go.kr/법령/상속세및증여세법/제26조 (시행 2026-01-02) | 1억 이하 10 % ; 5억 이하 20 % ; 10억 이하 30 % ; 30억 이하 40 % ; 초과 50 % ; §56 renvoie au §26 |
+| 할증 세대생략 | 같은 법 §27, §57 | 30 % ; 40 % si mineur et plus de 20억 |
+| 상속공제, 과세가액, 신고 | 같은 법 §13, §18, §19, §20, §21, §22, §23조의2, §24, §47, §53, §53조의2, §67, §68, §69 | 10 ans / 5 ans ; 2억 ; 30억 et minimum 5억 ; 5 000만 par enfant, 1 000만 × années jusqu'à 19 ans, 65 ans ; 5억 ; 20 % (2 000만 à 2억) ; 6억 / 10 ans ; plafond du §24 ; 6억 / 5 000만 / 2 000만 / 1 000만 ; 1억 mariage-naissance ; 6 mois (9 mois à l'étranger) ; 3 mois ; 3 % |
+| Barème de l'impôt sur le revenu | 소득세법 §55 (시행 2026-07-01) | 8 tranches de 6 % à 45 % (1 400만, 5 000만, 8 800만, 1,5억, 3억, 5억, 10억) |
+| 양도소득세 | 소득세법 §89, §95 (표 1 et 표 2), §103, §104 ; 시행령 §154, §157 | 12억 ; 6 % → 30 % ; 4 % par an × 2, 8 % pour 2 à 3 ans d'habitation ; 250만 ; 70 % / 60 % ; +20 / +30 points ; actions : 20 % / 25 % au-delà de 3억, 30 %, 10 % / 20 % ; 대주주 1 % / 2 % / 4 % ou 50억 |
+| Dividendes | 소득세법 §14, §129 ; 조특법 §104조의27 | 2 000만 ; 14 % ; 14 / 20 / 25 / 30 % jusqu'à l'exercice 2028 |
+| 종합부동산세 | 종부세법 §8, §9 ; 시행령 §4조의2 | 12억 / 9억 ; 60 %–100 % ; deux barèmes (0,5 % → 2,7 % et → 5 %) ; âge 20 / 30 / 40 % ; durée 20 / 40 / 50 % ; plafond 80 % ; logement hérité : 5 ans, 40 %, 6억 (3억 hors région capitale) |
+| 취득세, 재산세 | 지방세법 §11, §111, §111조의2, §112 | 2,8 % succession, 3,5 % donation, 1 % / formule / 3 % ; 0,1 → 0,4 % ; 특례 0,05 → 0,35 % (le tableau, donné « en image » au premier passage, se lit par son texte alternatif) jusqu'au 2026-12-28 ; 도시지역분 0,14 % |
+| Droit civil | 민법 §1000, §1003, §1008, §1009, §1019, §1043, §1112–§1118, §839조의2, §766, §806, §843, §836조의2, §174, §4 ; 부칙 des lois 제20432호 et 제21454호 | ordre des héritiers ; +50 % du conjoint ; 유류분 1/2, 1/2, 1/3, 4호 supprimé ; 1 an / 10 ans ; 2 ans ; 3 ans / 10 ans ; 3 mois / 1 mois ; mise en demeure 6 mois ; majorité 19 ans |
+| 대법원 2020그42 | law.go.kr/판례/(2020그42) | « 대법원 2023. 3. 23. 자 2020그42 전원합의체 결정 » : « 자녀 전부가 상속을 포기한 경우 … 배우자가 단독상속인이 된다 » |
+| 양육비 : les 66 cases | PDF officiel « 2021 양육비산정기준표.pdf » joint à l'avis de 서울가정법원 (slfamily.scourt.go.kr/dcboard/new/DcNewsViewAction.work?seqnum=9654&gubun=41), copie `reports/sources/yangyukbi-2021-seoul-family-court.pdf` | les 11 tranches × 6 âges sont identiques aux paramètres ; revenu avant impôt ; moyenne par enfant d'un foyer de 4 personnes à 2 enfants ; exemple officiel 2 542 000 × 60 % = 1 525 200 |
+| Réforme fiscale 2026 | historique law.go.kr (`hist.py`) des 13 lois et décrets du site | aucune loi promulguée après le projet : dernières modifications de fond 상증법 제21219호 (2025-12-23), 소득세법 제21221호 (2025-12-23), 종부세법 제21224호 (2025-12-23), 지방세법 제21308호 (2025-12-31) |
+| Divers en dur | 상증법 §63 (2 mois avant / après) ; 소득세법 §110 (mai), §105 (2 mois) ; 국민연금법 §64 (5 ans) ; klac.or.kr (132) ; nts.go.kr (126) | conformes au texte du site |
+
+## Corrigé selon la source
+1. **취득세, logement de 6억 à 9억** (`engine/property.ts`) : le taux était arrondi à 4 décimales de pour-cent (7억 → 1,6667 %) ; 지방세법 §11 ① 8호 나목 dit d'arrondir le **taux** à la quatrième décimale (7억 → 1,67 %, soit 11 690 000원 au lieu de 11 666 900원). Test du moteur mis à jour.
+2. **Loi civile du 2026-03-17 (제21454호), disposition transitoire** : la 가액 반환 du §1115 ① s'applique bien aux successions ouvertes à partir du 2026-03-17 (부칙 제3조, confirmé) ; mais la 단서 du §1008 s'applique aux successions ouvertes depuis le **2024-04-25** (부칙 제2조) : phrase ajoutée. La 상속권 상실 선고 (§1004조의2) était attribuée à la loi de 2026 : elle vient de la loi du 2024-09-20, en vigueur le **2026-01-01** : corrigé (ko + en).
+3. **유류분 des frères et sœurs** : le site écrivait « depuis le 2024-09-20 » ; la décision du 2024-04-25 est une 위헌 simple, qui prive le texte d'effet le jour même (헌법재판소법 §47 ②, lu) ; le 2024-09-20 est la date de la loi qui supprime l'alinéa. Corrigé sur l'accueil, la page et l'outil (ko + en).
+4. **상속포기 / 한정승인, dernier jour** : l'outil et le tableau donnaient le 1er janvier 2027 et le 1er mars 2027, jours fériés. `rollWeekend` saute maintenant les fériés à date fixe (관공서의 공휴일에 관한 규정 §2 et 국경일에 관한 법률 §2, lus : 1/1, 3/1, 5/1, 5/5, 6/6, 7/17, 8/15, 10/3, 10/9, 12/25). Fériés lunaires, 대체공휴일 et jours d'élection restent non gérés : dit à l'écran. Deux tests ajoutés.
+5. **양육비** : la source des paramètres et de la page est maintenant l'avis du tribunal (et non le calculateur de 양육비이행관리원) ; la phrase sur le parent sans revenu cite le principe écrit dans le barème.
+
+## Retiré ou nuancé (source non lue)
+1. **Contenu de la réforme 2026** : « il est rapporté que le projet modifie le 종부세 / le 양도세 » retiré des pages 종합부동산세 et 양도소득세 (ko + en). Le site dit seulement que le projet n'est pas promulgué au 26 novembre 2026. assembly.go.kr n'a pas été lu.
+2. **Prescription du 위자료 entre époux** : aucune décision lue ne fixe mot pour mot le point de départ au jour du divorce. Lu : 대법원 1993. 5. 27. 선고 92므143 (law.go.kr/판례/(92므143)) : le droit « 이혼시점에서 확정, 평가 ». L'outil et la page disent maintenant que la loi ne parle que de « 손해와 가해자를 안 날부터 3년 », que le calcul part du jour du divorce d'après cette décision, et de faire vérifier si la date est proche.
+
+## Défauts trouvés à la lecture du HTML, corrigés
+- Aucune étape suivante sous le résultat (les 16 outils avaient `cta: ''`) : un lien par outil, posé une fois dans `mini-specs.ts` (`SUITE`).
+- Deux listes courtes réglées d'avance étaient des choix décisifs (nombre de logements : 양도세, 취득세 ; l'impôt varie de 1 à 400) : passées en boutons sans valeur d'avance, libellé en question entière. Les deux autres restent des listes, à dessein : nombre de dons (증여세율 : c'est le paramètre de la comparaison) et 세대생략 (상속세율 : oui / non, « non » dans presque tous les cas).
+- « 조정대상지역 » sans explication dans trois champs : aide ajoutée en mots simples.
+- Particules fautives après un montant (« 360만 원를 », « 360만 원로 ») ; « 월 91만 154원 » → « 910,154원 ».
+- FAQ de l'accueil : « aucune loi promulguée portant des valeurs 2027 » était inexact (la loi 소득세법 제21221호 de 2025 a des articles au 2027-01-01) → « aucune loi promulguée reprenant ce projet ».
+- Aucun reste d'un autre site vu (nom, pays, monnaie, mentions).
+
+## Ce qui reste à relire par un humain
+- Le jour de la mise en ligne : refaire `hist.py` (vote de la réforme attendu début décembre) ; si une loi est promulguée, `params-2027.json`.
+- Prolongation du 재산세 특례세율 au-delà du 2026-12-28 (même contrôle).
+- Point de départ de la prescription du 위자료 entre époux (avocat).
+- Jurisprudence et pratique toujours non relues : 사망보험금 bien propre de l'héritier ; relation née après la rupture de fait ; 특별수익 sans limite de date ; 재산분할 non imposé / 위자료 payé en immobilier = cession ; 연부연납 ; deux dates de 확인 en 협의이혼 ; nombre de tours de 송달료.
+- 지방세법 §92 (barème du 지방소득세, non relu : le site applique 10 %).
+- Les pages de contenu ont été relues par balayage de tous les nombres écrits hors paramètres (liste complète vérifiée ci-dessus) et par lecture du HTML de 14 pages (8 ko, 6 en), pas phrase à phrase pour les 34.
+
+## Résultats du passage de relecture (2026-11-26)
+`npm run check:statique` : **RC = 0** (journal `reports/logs/jaesangyesan.com-statique-2026-11-26-relecture.log`) : build 53 pages + 404 ; vitest 6 fichiers, 102 tests verts ; check-seo, check-unique, check-trame, check-liens, check-hreflang, check-anglais, check-portefeuille, check-regles, check-motcle à 0 ; check-sources 100 sources, 0 morte, 3 injoignables (non bloquant, le script ne les nomme pas) ; check-simulateurs 0 défaut, 4 avertissements « liste courte » (les deux listes gardées à dessein, en ko et en en). Plan de test : `reports/PLAN-TEST.md`.

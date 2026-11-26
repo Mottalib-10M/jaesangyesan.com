@@ -51,7 +51,7 @@ ${h.table(['판 값', '1주택: 과세되는 차익', '1주택: 낼 세금', '2�
 <h2>신고와 납부</h2>
 <p>잔금을 받은 날(또는 등기 접수일 가운데 빠른 날)이 속한 달의 말일부터 2개월 안에 주소지 세무서에 예정신고를 하고 냅니다. 비과세라도 판 값이 ${h.man(C.exemptPrice)}을 넘으면 신고해야 합니다. 집을 사는 쪽의 세금은 ${h.a('chwideukse', '취득세 계산기')}에 있습니다.</p>
 <h2>개정안에 대해</h2>
-<p>정부의 2026년 세제개편안에는 주택 양도소득세를 바꾸는 내용이 들어 있다고 보도되었지만, ${h.date(h.P.retrieved_at)} 현재 공포된 법이 아니어서 이 계산에는 넣지 않았습니다. 이 페이지는 ${h.date(h.P.sources.so95.published!)} 시행 소득세법과 ${h.date(h.P.sources.sor160.published!)} 시행 시행령을 기준으로 합니다.</p>`;
+<p>정부의 2026년 세제개편안은 ${h.date(h.P.retrieved_at)} 현재 공포된 법이 아니어서, 그 내용이 무엇이든 이 계산에는 넣지 않았습니다. 이 페이지는 ${h.date(h.P.sources.so95.published!)} 시행 소득세법과 ${h.date(h.P.sources.sor160.published!)} 시행 시행령을 기준으로 합니다.</p>`;
     },
   },
   en: {
@@ -97,7 +97,7 @@ ${h.table(['Sale price', 'Only home: taxable gain', 'Only home: tax', 'Two homes
 <h2>Filing and payment</h2>
 <p>A preliminary return and payment are due at the tax office within two months of the end of the month in which the balance was paid (or the registration filed, if earlier). An exempt sale above ${h.man(C.exemptPrice)} must still be declared. The buyer’s side is on the ${h.a('chwideukse', 'acquisition tax')} page.</p>
 <h2>About the reform plan</h2>
-<p>Press reports say the government’s 2026 tax reform plan would change the taxation of home sales. It was not promulgated law on ${h.date(h.P.retrieved_at)} and is not in this calculation, which follows the Income Tax Act in force since ${h.date(h.P.sources.so95.published!)} and its decree in force since ${h.date(h.P.sources.sor160.published!)}.</p>`;
+<p>The government’s 2026 tax reform plan was not promulgated law on ${h.date(h.P.retrieved_at)}; whatever it contains, it is not in this calculation, which follows the Income Tax Act in force since ${h.date(h.P.sources.so95.published!)} and its decree in force since ${h.date(h.P.sources.sor160.published!)}.</p>`;
     },
   },
 });

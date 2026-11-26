@@ -12,8 +12,15 @@ export const addMonths = (s: string, n: number): string => {
   return mkDate(y + Math.floor(t / 12), ((t % 12) + 12) % 12 + 1, d);
 };
 export const addYears = (s: string, n: number): string => addMonths(s, 12 * n);
-/** Samedi ou dimanche → lundi (제161조). shortcut: jours fériés coréens non gérés, à ajouter si un outil doit donner le jour exact du greffe. */
-export const rollWeekend = (s: string): string => { const w = new Date(`${s}T00:00:00Z`).getUTCDay(); return w === 6 ? addDays(s, 2) : w === 0 ? addDays(s, 1) : s; };
+/** Jours fériés à date fixe (관공서의 공휴일에 관한 규정 제2조, 국경일에 관한 법률 제2조 ; lus sur law.go.kr le 2026-11-26). */
+const FERIES = ['01-01', '03-01', '05-01', '05-05', '06-06', '07-17', '08-15', '10-03', '10-09', '12-25'];
+/** Samedi, dimanche ou férié à date fixe → jour ouvrable suivant (제161조).
+ *  shortcut: 설·추석·부처님 오신 날 (lunaires), 대체공휴일 et jours d'élection non gérés ; à ajouter avec un calendrier annuel si un outil doit garantir le jour exact du greffe. */
+export const rollWeekend = (s: string): string => {
+  let d = s;
+  while ([0, 6].includes(new Date(`${d}T00:00:00Z`).getUTCDay()) || FERIES.includes(d.slice(5))) d = addDays(d, 1);
+  return d;
+};
 /** Dernier jour du mois de `s`, plus n mois (상증법 제67조·제68조 : « 말일부터 n개월 이내 »). */
 export const endOfMonthPlus = (s: string, n: number): string => {
   const [y, m] = s.split('-').map(Number);
