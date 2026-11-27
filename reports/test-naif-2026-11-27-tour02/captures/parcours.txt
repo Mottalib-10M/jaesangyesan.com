@@ -1,0 +1,26 @@
+01 / → /ko/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+03 /ko/sangsokse/
+03 même page, replis ouverts (« 03-ko-sangsokse-replis-… »)
+04 /ko/jeungyeose/
+04 même page, replis ouverts (« 04-ko-jeungyeose-replis-… »)
+05 /ko/yangdo-sodeukse/
+05 même page, replis ouverts (« 05-ko-yangdo-sodeukse-replis-… »)
+06 /ko/sangsok-pogi/
+06 même page, replis ouverts (« 06-ko-sangsok-pogi-replis-… »)
+07 /ko/yangyukbi/
+07 même page, replis ouverts (« 07-ko-yangyukbi-replis-… »)
+08 /ko/method/
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+09 /ko/ (gestes : cliquer=[data-boutons] [data-choix="1"])
+09 même page, replis ouverts (« 09-ko-1-replis-… »)
+10 /ko/sangsokse/ (gestes : taper=#p-sangsokse-sangsokse-assets=900000000 · taper=#p-sangsokse-sangsokse-debts=50000000 · taper=#p-sangsokse-sangsokse-spGets=400000000 · taper=#p-sangsokse-sangsokse-children=2 · choisir=#p-sangsokse-sangsokse-dm=10 · choisir=#p-sangsokse-sangsokse-dj=3 · taper=#p-sangsokse-sangsokse-fin=200000000)
+10 même page, replis ouverts (« 10-ko-sangsokse-900000000-50000000-40000000-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+11 /ko/jeungyeose/ (gestes : taper=#p-jeungyeose-jeungyeose-amount=100000000)
+11 même page, replis ouverts (« 11-ko-jeungyeose-100000000-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+12 /ko/yangdo-sodeukse/ (gestes : taper=#p-yangdo-sodeukse-yangdo-sodeukse-sell=1400000000 · taper=#p-yangdo-sodeukse-yangdo-sodeukse-buy=500000000 · taper=#p-yangdo-sodeukse-yangdo-sodeukse-holdY=15 · taper=#p-yangdo-sodeukse-yangdo-sodeukse-liveY=15 · cliquer=[data-boutons] [data-choix="1"])
+12 même page, replis ouverts (« 12-ko-yangdo-sodeukse-1400000000-500000000-replis-… »)
+13 /ko/privacy/
