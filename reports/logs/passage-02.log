@@ -1,0 +1,11 @@
+--sans-statique : aucun statique vert relevé sur ce code exact, relancé
+1/3 check:statique → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/jaesangyesan.com/reports/logs/jaesangyesan.com-statique-2026-11-26T22-53-51.log
+2/3 check:navigateur (sous verrou) → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/jaesangyesan.com/reports/logs/jaesangyesan.com-navigateur-2026-11-26T23-51-43.log
+port libre : 63366
+3/3 captures → /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/jaesangyesan.com/reports/logs/jaesangyesan.com-captures-2026-11-26T23-51-43.log
+captures : / → /ko/, déjà capturée : ignorée
+captures : /ko/ → /ko/, déjà capturée : ignorée
+découpe : pages coupées au plafond : 01-accueil-replis, 03-ko-sangsokse-replis, 04-ko-jeungyeose-replis, 05-ko-yangdo-sodeukse-replis, 06-ko-sangsok-pogi-replis, 07-ko-yangyukbi-replis, 08-ko-method, 09-ko-data-boutons-button-nth-of-type-1--replis, 10-ko-sangsokse-900000000-50000000-40000000, 10-ko-sangsokse-900000000-50000000-40000000-replis, 11-ko-jeungyeose-100000000-replis, 12-ko-yangdo-sodeukse-1400000000-500000000--replis
+découpe : 115 image(s), 0 vide(s) retirée(s)
+captures : 26 écran(s) de départ dans /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/jaesangyesan.com/reports/test-naif-2026-11-26-tour01/captures · ko-KR Asia/Seoul · erreurs JS : 0
+rc=0
