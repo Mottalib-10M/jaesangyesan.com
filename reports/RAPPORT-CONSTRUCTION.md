@@ -123,3 +123,20 @@ Outils de lecture laissés dans `reports/sources/relecture/` : `../loi.py` (text
 
 ## Résultats du passage de relecture (2026-11-26)
 `npm run check:statique` : **RC = 0** (journal `reports/logs/jaesangyesan.com-statique-2026-11-26-relecture.log`) : build 53 pages + 404 ; vitest 6 fichiers, 102 tests verts ; check-seo, check-unique, check-trame, check-liens, check-hreflang, check-anglais, check-portefeuille, check-regles, check-motcle à 0 ; check-sources 100 sources, 0 morte, 3 injoignables (non bloquant, le script ne les nomme pas) ; check-simulateurs 0 défaut, 4 avertissements « liste courte » (les deux listes gardées à dessein, en ko et en en). Plan de test : `reports/PLAN-TEST.md`.
+
+## Phase de test — tour 1 (repris le 2026-11-27 après coupure)
+
+**Non validé** (`check-test-naif.py` : 1 défaut, Facilité 6,7 < 7). Un seul tour, aucune correction après (consigne de l'éditeur).
+
+| Testeur | Clarté | Facilité | Utilité |
+|---|---|---|---|
+| 박지영, 45 ans, 상속세 | 8 | 6 | 7 |
+| 김민준, 24 ans, 증여세 | 8 | 7 | 7 |
+| 이영수, 61 ans, 양도세 + confidentialité | 8 | 7 | 8 |
+| Moyenne | 8,0 | 6,7 | 7,3 |
+
+Les trois résultats chiffrés sont justes et vus (0원 / 2027-04-30 ; 485만 ; 244만).
+Reproches principaux : (1) la date décisive (décès, don) est dans le repli « 다른 항목 바꾸기 (선택, 예시 값 입력됨) », donc la date limite affichée vient de l'exemple (증여세 : 2026-09-15, déjà passée) ; (2) le détail du résultat est en jargon, sans phrase en clair (pourquoi 0, pourquoi 244만, 장례비 500만 implicite, faut-il déclarer à 0) ; (3) page de confidentialité : GDPR, France, IP, États-Unis, CNIL avant la réponse rassurante.
+À la reprise : rien refait. Passage navigateur et captures (26/11, 23 h 51, sortie 0, après le correctif a9fa674 de `captures.mjs`) valides sur le code commité `11f46a8` ; build, vitest, tsc verts ; journaux commités ; 3 testeurs (opus) lancés un par un (limite d'agents de la session).
+Détail : `reports/test-naif-2026-11-26-tour01/synthese.md`.
+Défaut de factory : le repli « 다른 항목 바꾸기 (선택, 예시 값 입력됨) » de la trame peut cacher un champ qui change le résultat (date) ; une date d'exemple fixe dans le passé fausse la date limite. À traiter dans `_trame` (non modifié ici).
