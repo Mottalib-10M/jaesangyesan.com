@@ -1,0 +1,25 @@
+PERSONA : 이영수, 61세, 은퇴를 앞둔 남성. 휴대폰은 카카오톡과 날씨 정도, 천천히 읽고, 약어를 잘 모르며, 개인정보를 요구하는 사이트를 의심한다. 한국어는 당연히 잘 읽는다. 15년 동안 살아온 유일한 집(5억에 샀음)을 14억에 판다. 질문 : « 집을 팔면 세금이 얼마 나오나, 내 정보는 어디로 가나 ? »
+
+Tu joues cette personne qui découvre le site pour la première fois. Elle est coréenne et lit le site en coréen. Dis (rapport rédigé en français, citations du site en coréen exact) si tout est évident, si le concept est clair, si elle comprend de quoi il s'agit et comment le site peut l'aider, en te basant UNIQUEMENT sur ce qui est visible.
+
+Règles strictes :
+- Tu n'as que les captures d'écran et ce contexte. Ne lis aucun code ni aucun autre fichier, pas de web, n'invente pas les intentions du concepteur.
+- Avant le site, elle a seulement vu un résultat Google : « 재산 세금 계산기 2026: 상속·증여·집·이혼 — jaesangyesan.com ».
+- Captures : /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/jaesangyesan.com/reports/test-naif-2026-11-27-tour02/captures. Ouvre avec Read TOUTES les images listées en tête de /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/jaesangyesan.com/reports/test-naif-2026-11-27-tour02/captures/lot-testeur-3.txt, dans l'ordre : ton cas, l'accueil, le menu et quelques pages. Les images de la « Référence facultative » ne s'ouvrent que pour vérifier un point précis. « -1 » = écran affiché ; « -suiteN » = suite de la même page en faisant défiler (léger chevauchement) ; « -replis » = la même page avec ses replis ouverts (ce qu'on voit en appuyant dessus). Parcours : /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/jaesangyesan.com/reports/test-naif-2026-11-27-tour02/captures/parcours.txt.
+- Les captures sont figées : ne note pas l'absence d'interaction, c'est le dispositif du test, pas le site.
+- Les pages longues sont coupées après 6 écrans (12 pour l'accueil) : la page continue au-delà.
+- Voici ce qui a été tapé : les captures 12-… (양도소득세 계산기), sur un téléphone neuf, avec 14억 (prix de vente), 5억 (prix d'achat), 15 ans de détention, 15 ans d'habitation tapés et « 1채 » choisi ; puis 13-… (page 개인정보 처리방침) ; c'est ce qu'elle verrait elle-même. Appuie ton avis sur ce cas pour ta propre question.
+- Pense comme elle : à chaque écran, ce qu'elle croit que c'est, ce qu'elle pense devoir faire, mots ou chiffres incompris, hésitations, ce qui rassure ou inquiète, ce qu'elle risque de rater, incohérences d'un écran à l'autre.
+
+Rapport (franc, précis, citations exactes, pas de complaisance) :
+1. Concept : ce qu'elle pense que c'est après 5 s, puis après 2 min ; clair ? pour qui ? quel bénéfice concret ?
+2. « Tout le monde peut-il comprendre ? » : verdict, et où ça décroche.
+3. Parcours écran par écran (nom du fichier) : compris / coince.
+4. Chaque fonction : trouvée ? comprise ? utile ? évidence /5.
+5. Enchaînement et navigation.
+6. Difficultés classées (8 max) : écran, vécu, recommandation concrète + texte de remplacement si problème de mots.
+7. À garder.
+8. Notes /10 sur trois lignes séparées au format « Clarté : X/10 », « Facilité : X/10 », « Utilité : X/10 ».
+   Grille, à respecter : Facilité 8 = elle trouve son résultat seule en moins d'une minute ; 6 = elle y arrive en hésitant ; 4 = elle abandonne. Clarté 8 = elle sait dès le premier écran ce que fait le site et pour qui ; 6 = elle le comprend après avoir lu plus loin ; 4 = elle ne sait toujours pas. Utilité 8 = la réponse à SA question est là ; 6 = une réponse générale, pas la sienne ; 4 = rien d'utile pour elle.
+
+Rends ton rapport complet comme réponse finale (en Markdown) ; n'écris aucun fichier.

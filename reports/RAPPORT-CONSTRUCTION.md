@@ -140,3 +140,14 @@ Reproches principaux : (1) la date décisive (décès, don) est dans le repli «
 À la reprise : rien refait. Passage navigateur et captures (26/11, 23 h 51, sortie 0, après le correctif a9fa674 de `captures.mjs`) valides sur le code commité `11f46a8` ; build, vitest, tsc verts ; journaux commités ; 3 testeurs (opus) lancés un par un (limite d'agents de la session).
 Détail : `reports/test-naif-2026-11-26-tour01/synthese.md`.
 Défaut de factory : le repli « 다른 항목 바꾸기 (선택, 예시 값 입력됨) » de la trame peut cacher un champ qui change le résultat (date) ; une date d'exemple fixe dans le passé fausse la date limite. À traiter dans `_trame` (non modifié ici).
+
+## Correctif D de la factory (2026-11-27), tour 2 des testeurs
+
+Porté par fusion trois voies (base `banc-D/_trame` 6bc88c2, trame `_trame` 386eb58) : 21 fichiers repris tels quels (le site était à la base), `MiniSim.tsx` et `format.ts` fusionnés sans conflit, `mini-specs.ts` fusionné à la main (cache `DEJA` + `SUITE` du site). `package.json` : check-charte, check-reste-autre-site, relever-statique. Commit `49e8938` (code testé), `27687eb` (captures).
+- **Date décisive** (`_kit.ts`, `champsDate`) : toutes les dates des outils sont `decisif` + `dateExemple` (écart au jour du build gardé : 상속세 = aujourd'hui − 73 j ; 증여세 = aujourd'hui). Plus jamais dans le repli.
+- **Étape suivante** : `ENSUITE` dans `mini-specs.ts`, 16 outils, chacune tirée d'un article lu dans `reports/sources/cache-*.txt` (cité en commentaire) ; accueil en `sansEnsuite`. Impôt à 0 (상속세, 증여세, 양도세 비과세) : le site dit qu'il ne tranche pas l'obligation de déclarer et renvoie au 세무서 / 126 (aucune source lue ne la tranche).
+- **Détail en clair** : 상속세, 증여세, 양도세 : phrase « pourquoi » sous le chiffre (`alert`), libellés en mots simples (sigle entre parenthèses), ligne 장례비 affichée (500만 sans justificatif) et aide du champ ; 혼인·출산 dans le repli ; « 샀던 가격 », « 실제로 살았던 기간 (거주 기간) ».
+- **Confidentialité** (ko, en) : encadré « 입력하신 금액과 날짜는 어떤 서버로도 전송되지 않습니다 » avant le cadre GDPR. Page générée par `gen-legal-pages.py` : l'encadré est à reporter à la main si le script est relancé (aucun marqueur site en tête de page : défaut de factory).
+- **Non fait** : `<Exemple>` (les exemples chiffrés sont dans le résumé citable `Clamp`, un seul `<p>` exigé par check-seo, et dans `<Fond>` replié : rien n'est posé sous l'outil) ; `reponse` (aucun outil à verdict : le gros chiffre est déjà la réponse).
+- Contrôles : build 54 pages, tsc 0, vitest 137 / 137, `check:statique` RC 0 ; passage navigateur + captures sous verrou RC 0 (0 erreur JS).
+- À relire : 증여세 du jour → 신고 기한 affiché 2027-02-28 (dimanche) ; le report au jour ouvré des délais fiscaux (국세기본법 §5) n'est pas appliqué aux impôts et n'a pas été lu.
