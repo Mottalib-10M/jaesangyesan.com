@@ -1,0 +1,78 @@
+
+> jaesangyesan.com@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+11:10:05 [types] Generated 38ms
+11:10:05 [build] output: "static"
+11:10:05 [build] mode: "static"
+11:10:05 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/jaesangyesan.com/dist/
+11:10:05 [build] Collecting build info...
+11:10:05 [build] ✓ Completed in 55ms.
+11:10:05 [build] Building static entrypoints...
+11:10:07 [vite] ✓ built in 1.32s
+11:10:07 [vite] ✓ built in 627ms
+11:10:07 [build] Rearranging server assets...
+
+ generating static routes 
+11:10:07   ├─ /404.html (+10ms) 
+11:10:07   ├─ /embed/inheritance-tax/index.html (+23ms) 
+11:10:07   ├─ /embed/sangsokse/index.html (+8ms) 
+11:10:07   ├─ /en/about/index.html (+6ms) 
+11:10:07   ├─ /en/contact/index.html (+4ms) 
+11:10:07   ├─ /en/cookies/index.html (+6ms) 
+11:10:07   ├─ /en/editorial-policy/index.html (+4ms) 
+11:10:07   ├─ /en/legal-notice/index.html (+4ms) 
+11:10:07   ├─ /en/method/index.html (+5ms) 
+11:10:07   ├─ /en/privacy/index.html (+3ms) 
+11:10:07   ├─ /en/widget/index.html (+3ms) 
+11:10:07   ├─ /en/acquisition-tax/index.html (+14ms) 
+11:10:07   ├─ /en/uncontested-divorce/index.html (+7ms) 
+11:10:07   ├─ /en/renounce-inheritance/index.html (+7ms) 
+11:10:07   ├─ /en/inheritance-tax/index.html (+6ms) 
+11:10:07   ├─ /en/qualified-acceptance/index.html (+5ms) 
+11:10:07   ├─ /en/property-division/index.html (+4ms) 
+11:10:07   ├─ /en/property-tax/index.html (+5ms) 
+11:10:07   ├─ /en/gift-tax/index.html (+5ms) 
+11:10:07   ├─ /en/inheritance-tax-rates/index.html (+6ms) 
+11:10:07   ├─ /en/capital-gains-tax/index.html (+4ms) 
+11:10:07   ├─ /en/child-support/index.html (+4ms) 
+11:10:07   ├─ /en/forced-heirship/index.html (+4ms) 
+11:10:07   ├─ /en/gift-tax-rates/index.html (+4ms) 
+11:10:07   ├─ /en/holding-tax/index.html (+5ms) 
+11:10:07   ├─ /en/divorce-damages/index.html (+4ms) 
+11:10:07   ├─ /en/stock-tax/index.html (+4ms) 
+11:10:07   ├─ /en/index.html (+6ms) 
+11:10:07   ├─ /ko/about/index.html (+3ms) 
+11:10:07   ├─ /ko/contact/index.html (+2ms) 
+11:10:07   ├─ /ko/cookies/index.html (+2ms) 
+11:10:07   ├─ /ko/editorial-policy/index.html (+2ms) 
+11:10:07   ├─ /ko/legal-notice/index.html (+2ms) 
+11:10:07   ├─ /ko/method/index.html (+2ms) 
+11:10:07   ├─ /ko/privacy/index.html (+3ms) 
+11:10:07   ├─ /ko/widget/index.html (+2ms) 
+11:10:07   ├─ /ko/chwideukse/index.html (+3ms) 
+11:10:07   ├─ /ko/hyeobui-ihon/index.html (+5ms) 
+11:10:08   ├─ /ko/sangsok-pogi/index.html (+6ms) 
+11:10:08   ├─ /ko/sangsokse/index.html (+9ms) 
+11:10:08   ├─ /ko/hanjeong-seungin/index.html (+7ms) 
+11:10:08   ├─ /ko/jaesan-bunhal/index.html (+5ms) 
+11:10:08   ├─ /ko/jaesanse/index.html (+7ms) 
+11:10:08   ├─ /ko/jeungyeose/index.html (+10ms) 
+11:10:08   ├─ /ko/sangsokse-yul/index.html (+7ms) 
+11:10:08   ├─ /ko/yangdo-sodeukse/index.html (+8ms) 
+11:10:08   ├─ /ko/yangyukbi/index.html (+6ms) 
+11:10:08   ├─ /ko/yuryubun/index.html (+6ms) 
+11:10:08   ├─ /ko/jeungyeose-yul/index.html (+11ms) 
+11:10:08   ├─ /ko/jongbuse/index.html (+8ms) 
+11:10:08   ├─ /ko/wijaryo/index.html (+5ms) 
+11:10:08   ├─ /ko/jusik-segeum/index.html (+5ms) 
+11:10:08   ├─ /ko/index.html (+6ms) 
+11:10:08   ├─ /index.html (+6ms) 
+11:10:08 ✓ Completed in 356ms.
+
+11:10:08 [build] ✓ Completed in 2.36s.
+11:10:08 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+11:10:08 [build] 54 page(s) built in 2.47s
+11:10:08 [build] Complete!
+typo-nbsp: 0 espace(s) rendue(s) insécable(s) dans 0 page(s)
+check-snippets : 36 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
