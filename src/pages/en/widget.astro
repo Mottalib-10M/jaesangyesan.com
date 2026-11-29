@@ -7,9 +7,9 @@ const lang = 'en';
 const code = `<iframe src="${SITE_URL}/embed/inheritance-tax/" title="Korean inheritance tax calculator" width="100%" height="1100" style="border:0;max-width:1100px" loading="lazy"></iframe>`;
 ---
 <PageLayout title="Jaesangyesan widget: embed the inheritance tax calculator" description="Embed the Korean inheritance tax calculator for free with one line of iframe code: no account, no cookies, rates and deductions updated here when the law changes." lang={lang} noindex={true} jsonLd={[breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Embed the calculator', path: route('widget', lang) }])]} breadcrumbs={[{ label: 'Embed the calculator' }]} showAuthor={false}>
-  <header class="mb-6">
-    <h1 class="text-3xl font-bold text-navy-900 md:text-4xl">Embed the inheritance tax calculator</h1>
-    <p class="mt-3 text-lg text-navy-700">Copy one line of code. No account, no cost.</p>
+  <header class="heros">
+    <h1 class="text-[1.7rem] font-bold max-sm:leading-tight sm:text-3xl md:text-4xl">Embed the inheritance tax calculator</h1>
+    <p class="mt-2 text-base sm:text-lg">Copy one line of code. No account, no cost.</p>
   </header>
   <div class="prose prose-slate max-w-none">
     <pre class="overflow-x-auto rounded-lg bg-navy-900 p-4 text-sm text-white"><code>{code}</code></pre>

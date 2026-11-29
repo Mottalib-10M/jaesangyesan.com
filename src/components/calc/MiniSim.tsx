@@ -99,7 +99,8 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
     <div data-chrome data-mini={kind} className="not-prose rechner-mini my-4 rounded-xl bg-white p-3 sm:p-4">
       <p className="text-base font-semibold text-navy-900">{title ?? spec.title}</p>
       <div className="mt-3 grid gap-5 sm:grid-cols-2 [&>*]:min-w-0">
-        <form className="space-y-3" onSubmit={(e) => e.preventDefault()}>
+        {/* Colonnes collantes (écran assez haut) : pas de grand vide sous la plus courte (MASTERFACTORY §17.2). */}
+        <form className="self-start [@media(min-width:640px)_and_(min-height:700px)]:sticky [@media(min-width:640px)_and_(min-height:700px)]:top-6 space-y-3" onSubmit={(e) => e.preventDefault()}>
           {fixes.map((i) => (
             <p key={i.id} data-fixe className="flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-lg bg-accent-50 px-3 py-2 text-sm text-navy-700">
               <span>{avecValeur(lib.surCettePage, valeurAffichee(i, v[i.id], lang))}</span>
@@ -120,7 +121,7 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
             </details>
           )}
         </form>
-        <div aria-live="polite" className="rounded-lg bg-navy-50 p-4">
+        <div aria-live="polite" className="self-start [@media(min-width:640px)_and_(min-height:700px)]:sticky [@media(min-width:640px)_and_(min-height:700px)]:top-6 rounded-lg bg-navy-50 p-4">
           {attente || !out ? (
             <div data-attente className="rounded-lg border border-dashed border-navy-300 bg-white px-4 py-5 text-center text-sm text-navy-600">
               <p className="font-semibold text-navy-900">{attente?.choisir}</p>
@@ -141,7 +142,6 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
             </>)}
             {out.alert && !masque && <p data-alerte role="note" className="mt-2 border-l-4 border-amber-500 pl-2 text-sm font-semibold text-navy-900">{out.alert}</p>}
             {!masque && <Lignes rows={out.rows} />}
-            {out.note && !masque && <p className="mt-2 text-xs text-navy-600">{out.note}</p>}
             {ensuite && !masque && (
               <p data-ensuite className="mt-3 rounded-lg border border-accent-200 bg-white px-3 py-2 text-sm text-navy-900">
                 <span className="font-semibold">{libelleDp(lib.ensuite, lang)}</span> {ensuite.texte}
@@ -165,6 +165,8 @@ export default function MiniSim({ kind, lang = 'en', href, title, idPrefix = 'm'
           </>)}
         </div>
       </div>
+      {/* Note sous les deux colonnes : longue, elle laissait un grand vide sous le formulaire (check-rendu 6 ter). */}
+      {!(attente || !out) && out.note && !masque && <p data-note className="mt-3 text-xs text-navy-600">{out.note}</p>}
       {lien && <a data-lien-reponse={out?.go ? '' : undefined} href={lien[1]} className="mt-4 inline-block text-sm font-medium text-accent-700 hover:underline">{lien[0]}</a>}
     </div>
   );

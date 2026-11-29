@@ -22,7 +22,7 @@ const X = P.exemple.valeurs;
 const ex = M.inheritance({ assets: X.assets, fin: X.fin, debts: X.debts, funeral: 0, spouse: true, spouseGets: X.spGets, children: X.children });
 ---
 <PageLayout title={title} description={description} lang={lang} jsonLd={[webPageSchema({ name: h1, description, path, lang }), breadcrumbSchema([{ name: ko ? '홈' : 'Home', path: route('home', lang) }, { name: h1, path }])]} breadcrumbs={[{ label: h1 }]}>
-  <header class="mb-6"><h1 class="text-3xl font-bold text-navy-900 md:text-4xl">{h1}</h1></header>
+  <header class="heros"><h1 class="text-[1.7rem] font-bold max-sm:leading-tight sm:text-3xl md:text-4xl">{h1}</h1></header>
   {ko ? (
   <div class="prose prose-slate max-w-none">
     <p>재산계산의 계산기는 국가법령정보센터(law.go.kr)에 실린 시행 중인 법률과 시행령의 숫자만 씁니다. 세율, 공제, 비율, 기한은 모두 한 파일에 모여 있고, 숫자마다 근거 조문과 그 판의 시행일, 확인한 날짜가 붙어 있습니다. 마지막 확인일은 <time datetime={P.retrieved_at}>{d(P.retrieved_at)}</time>입니다. 본문은 숫자를 직접 적지 않고 이 파일에서 읽어 옵니다.</p>
