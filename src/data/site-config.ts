@@ -10,7 +10,8 @@ export const CURRENCY = 'KRW';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026-11-26';
-export const LAST_UPDATED = '2026-11-26';
+/** Date du dernier changement du contenu, tirée de git au build (scripts/date-maj.mjs, MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"ko": "상속세·증여세·양도세·종부세·재산세·취득세와 상속·이혼 기한을 법령 원문으로 계산하는 독립 계산기 발행인", "en": "Publisher of independent calculators for Korean inheritance, gift, capital gains and property taxes, and for inheritance and divorce deadlines, built from the statutes"};
 export const AUTHOR_DESC: Record<string, string> = {"ko": "Radif Partners는 국가법령정보센터(law.go.kr)에서 상속세 및 증여세법, 소득세법, 종합부동산세법, 지방세법, 민법의 원문을 직접 읽고, 시행일과 법률 번호를 밝혀 계산기에 옮깁니다. 국회를 통과하지 않은 세법개정안은 결과에 넣지 않고 따로 표시합니다. 세무사·변호사가 아니며 개별 사건을 검토하거나 소개하지 않습니다.", "en": "Radif Partners reads the Inheritance and Gift Tax Act, the Income Tax Act, the Comprehensive Real Estate Holding Tax Act, the Local Tax Act and the Civil Act on Korea's National Law Information Center (law.go.kr), notes each version's effective date and act number, and turns them into calculators. Tax bills not yet passed by the National Assembly never enter a result; they are shown apart. We are not tax accountants or lawyers, review no individual case and refer no one."};

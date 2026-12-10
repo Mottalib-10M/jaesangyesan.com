@@ -1,0 +1,44 @@
+[
+  {
+    "page": "/ko/jongbuse/",
+    "chiffre": "종부세 2027 : abattement 14억 pour la résidence principale unique, ratio plancher 70 %, nouveaux taux (loi votée le 2026-12-02)",
+    "source": "관보 / law.go.kr 종합부동산세법 et son décret",
+    "relireLe": "2026-12-31"
+  },
+  {
+    "page": "/en/holding-tax/",
+    "chiffre": "종부세 2027 : abattement 14억 pour la résidence principale unique, ratio plancher 70 %, nouveaux taux (loi votée le 2026-12-02)",
+    "source": "관보 / law.go.kr 종합부동산세법 et son décret",
+    "relireLe": "2026-12-31"
+  },
+  {
+    "page": "/ko/jaesanse/",
+    "chiffre": "공정시장가액비율 1주택 2027 et prolongation des taux spéciaux de l'art. 111-2 du 지방세법 (fin au 2026-12-28)",
+    "source": "law.go.kr 지방세법 / 지방세법 시행령 art. 109",
+    "relireLe": "2027-01-05"
+  },
+  {
+    "page": "/en/property-tax/",
+    "chiffre": "공정시장가액비율 1주택 2027 et prolongation des taux spéciaux de l'art. 111-2 du 지방세법 (fin au 2026-12-28)",
+    "source": "law.go.kr 지방세법 / 지방세법 시행령 art. 109",
+    "relireLe": "2027-01-05"
+  },
+  {
+    "page": "/ko/yangdo-sodeukse/",
+    "chiffre": "Majoration multi-logements 2027 (+5 / +10 points) et nouvel abattement de détention et de résidence (loi votée le 2026-12-02)",
+    "source": "관보 / law.go.kr 소득세법 art. 95 et 104",
+    "relireLe": "2026-12-31"
+  },
+  {
+    "page": "/en/capital-gains-tax/",
+    "chiffre": "Majoration multi-logements 2027 (+5 / +10 points) et nouvel abattement de détention et de résidence (loi votée le 2026-12-02)",
+    "source": "관보 / law.go.kr 소득세법 art. 95 et 104",
+    "relireLe": "2026-12-31"
+  },
+  {
+    "page": "(tout le site)",
+    "chiffre": "Rebuild début janvier 2027 : l'année 2027 doit entrer dans les listes d'années des simulateurs à date (src/lib/minis/_kit.ts, ANNEE figée au build)",
+    "source": "build du site",
+    "relireLe": "2027-01-02"
+  }
+]
