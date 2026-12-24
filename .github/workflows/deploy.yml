@@ -9,6 +9,9 @@ on:
     workflows: [update-data]
     types: [completed]
   workflow_dispatch:
+  # Passage à 2027 : l'année et la date des simulateurs sont figées au build (midi à Séoul, 1er et 2 janvier).
+  schedule:
+    - cron: '10 3 1,2 1 *'
 
 permissions:
   contents: read

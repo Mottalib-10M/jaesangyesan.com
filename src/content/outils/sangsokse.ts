@@ -61,7 +61,7 @@ ${h.table(['남긴 재산', '공제 합계', '과세표준', '낼 상속세'], p
 <h2>신고기한과 그 전에 정할 일</h2>
 <p>신고와 납부는 사망한 달의 말일부터 ${S.inheritMonths}개월(고인이나 상속인이 모두 외국에 주소를 둔 경우 ${S.inheritMonthsAbroad}개월) 안에 고인의 주소지 세무서에 합니다. ${h.date(e.death)}에 돌아가셨다면 ${h.date(h.M.endOfMonthPlus(e.death, S.inheritMonths))}까지입니다. 상속세보다 먼저 오는 기한이 있습니다. 빚이 더 많을 수 있다면 사망 사실을 안 날부터 ${h.P.civil.optMonths}개월 안에 ${h.a('sangsok-pogi', '상속포기')}나 ${h.a('hanjeong-seungin', '한정승인')}을 해야 합니다.</p>
 <h2>개정안에 대해</h2>
-<p>상속세 공제와 세율을 바꾸자는 논의는 해마다 있지만, 이 페이지는 ${h.date(h.P.retrieved_at)}에 확인한 시행 중인 조문(${h.date(h.P.sources.sj26.published!)} 시행 판)만 씁니다. 그날 현재 공포된 개정은 없었습니다.</p>`;
+<p>상속세 공제와 세율을 바꾸자는 논의는 해마다 있지만, 이 페이지는 ${h.date(h.P.retrieved_at)}에 확인한 시행 중인 조문(${h.date(h.P.sources.sj26.published!)} 시행 판)만 씁니다. 2026년 12월 22일 공포된 개정(법률 제22150호)은 2027년 상속분의 세율과 이 페이지의 공제를 바꾸지 않았습니다.</p>`;
     },
   },
   en: {
@@ -113,7 +113,7 @@ ${h.table(['Estate', 'Total deductions', 'Tax base', 'Tax due'], parTaille(h), u
 <h2>The deadline, and what comes before it</h2>
 <p>For a death on ${h.date(e.death)}, the return and payment are due by ${h.date(h.M.endOfMonthPlus(e.death, S.inheritMonths))}. An earlier deadline matters more when debts may exceed assets: within ${h.P.civil.optMonths} months of learning of the death, heirs must ${h.a('sangsok-pogi', 'renounce')} or file a ${h.a('hanjeong-seungin', 'qualified acceptance')}.</p>
 <h2>About reform proposals</h2>
-<p>Changes to inheritance deductions and rates are debated most years. This page uses only the provisions in force, in the version effective since ${h.date(h.P.sources.sj26.published!)}, as read on ${h.date(h.P.retrieved_at)}; no amendment had been promulgated on that date.</p>`;
+<p>Changes to inheritance deductions and rates are debated most years. This page uses only the provisions in force, in the version effective since ${h.date(h.P.sources.sj26.published!)}, as read on ${h.date(h.P.retrieved_at)}. The amendment promulgated on 22 December 2026 (Act No. 22150) leaves the rates and the deductions on this page unchanged for deaths in 2027.</p>`;
     },
   },
 });

@@ -44,7 +44,7 @@ ${h.table(['전체 금액', '한 번에 (구간 세율)', '2번에 나눠', '3�
 <h2>세율 구간</h2>
 <p>구간과 누진공제액은 상속세와 같으며 ${h.a('sangsokse-yul', '상속세율')} 페이지의 표를 그대로 씁니다. 한 번의 증여에 대한 세금만 계산하려면 ${h.a('jeungyeose', '증여세 계산기')}가 더 자세합니다. 혼인·출산 공제(${h.man(G.marriage)})는 ${G.aggregateYears}년 공제와 별개여서 이 비교에는 넣지 않았습니다.</p>
 <h2>시행 중인 법 기준</h2>
-<p>공제 금액과 합산 기간은 ${h.date(h.P.retrieved_at)}에 확인한 조문 기준입니다. 공제를 늘리거나 합산 기간을 바꾸는 법안이 통과되면 위 비교도 달라집니다. 공포 전의 안은 반영하지 않았습니다.</p>`;
+<p>공제 금액과 합산 기간은 ${h.date(h.P.retrieved_at)}에 확인한 조문 기준입니다. 공제를 늘리거나 합산 기간을 바꾸는 법안이 통과되면 위 비교도 달라집니다. 2026년 12월 22일 공포된 개정(법률 제22150호)은 공제 금액과 합산 기간을 바꾸지 않았습니다.</p>`;
     },
   },
   en: {
@@ -84,7 +84,7 @@ ${h.table(['Total', 'At once (bracket)', 'In two gifts', 'In three gifts'], comp
 <h2>The brackets</h2>
 <p>Brackets and progressive deductions are those of inheritance tax, set out on the ${h.a('sangsokse-yul', 'inheritance tax rates')} page. For the tax on a single gift, the ${h.a('jeungyeose', 'gift tax calculator')} has more detail. The marriage and childbirth deduction (${h.man(G.marriage)}) is separate from the ${G.aggregateYears}-year exemption and is left out of this comparison.</p>
 <h2>Based on the law in force</h2>
-<p>Exemptions and the aggregation period are those in force as read on ${h.date(h.P.retrieved_at)}. A bill raising the exemptions or changing the period would alter the comparison; nothing unpromulgated is included.</p>`;
+<p>Exemptions and the aggregation period are those in force as read on ${h.date(h.P.retrieved_at)}. A bill raising the exemptions or changing the period would alter the comparison. The amendment promulgated on 22 December 2026 (Act No. 22150) changed neither.</p>`;
     },
   },
 });

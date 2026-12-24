@@ -43,7 +43,7 @@ ${h.table(['과세표준', '구간 세율', '산출세액', '실효세율'], eff
 <h2>신고세액공제와 내는 방법</h2>
 <p>기한 안에 신고하면 산출세액(할증 포함)의 ${p0(h, S.filingCredit)}를 뺍니다. 납부할 세액이 1천만 원을 넘으면 일부를 납부기한 뒤 2개월 안에 나눠 낼 수 있습니다. 공제부터 계산하려면 ${h.a('sangsokse', '상속세 계산기')}를, 생전에 나눠 주는 편이 나은지 보려면 ${h.a('jeungyeose-yul', '증여세율 비교')}를 보십시오.</p>
 <h2>세율 개정 논의</h2>
-<p>최고세율과 구간을 바꾸자는 법안은 여러 차례 나왔지만, ${h.date(h.P.retrieved_at)}에 확인한 시행 중인 조문은 위 표와 같습니다. 공포되지 않은 안은 이 페이지에 넣지 않았습니다.</p>`;
+<p>최고세율과 구간을 바꾸자는 법안은 여러 차례 나왔지만, ${h.date(h.P.retrieved_at)}에 확인한 시행 중인 조문은 위 표와 같습니다. 2026년 12월 22일 공포된 개정(법률 제22150호)도 이 표를 바꾸지 않아 2027년에도 같습니다.</p>`;
     },
   },
   en: {
@@ -81,7 +81,7 @@ ${h.table(['Tax base', 'Bracket rate', 'Tax', 'Effective rate'], effectifs(h), u
 <h2>Filing credit and payment</h2>
 <p>Filing on time takes ${p0(h, S.filingCredit)} off the tax, surcharge included. When more than ₩10 million is payable, part can be paid within two months after the deadline. To start from the estate and its deductions, use the ${h.a('sangsokse', 'inheritance tax calculator')}; to weigh lifetime gifts against inheritance, see the ${h.a('jeungyeose-yul', 'gift tax rate comparison')}.</p>
 <h2>Proposals to change the rates</h2>
-<p>Bills to change the top rate and the brackets have been tabled several times, but the provision in force as read on ${h.date(h.P.retrieved_at)} is the table above. Unpromulgated proposals are not shown on this page.</p>`;
+<p>Bills to change the top rate and the brackets have been tabled several times, but the provision in force as read on ${h.date(h.P.retrieved_at)} is the table above. The amendment promulgated on 22 December 2026 (Act No. 22150) did not change it, so the table is the same in 2027.</p>`;
     },
   },
 });

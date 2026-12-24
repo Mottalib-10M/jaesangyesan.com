@@ -38,8 +38,8 @@ export default (l: L): MiniSpec => ({
       ensuite: r.exempt ? { texte: T(l, '비과세여도 신고서를 내야 하는지는 이 계산기가 판단하지 않습니다. 관할 세무서나 국세상담센터(국번 없이 126)에 물어보세요.', 'This calculator does not decide whether a return is needed when the sale is exempt: ask your tax office or the National Tax Service on 126.') } : undefined,
       rows,
       note: T(l,
-        '참고용 추정입니다. 일시적 2주택, 상속주택 특례, 감면은 넣지 않았습니다. 신고·납부는 판 달의 말일부터 2개월 안에 합니다.',
-        'An estimate. Temporary two-home relief, inherited-home rules and reductions are left out. File within two months of the end of the month of sale.'),
+        '2026년 규정으로 계산한 참고용 추정입니다. 2027년에 파는 집에 바뀌는 점은 아래 본문에 있습니다. 일시적 2주택, 상속주택 특례, 감면은 넣지 않았습니다. 신고·납부는 판 달의 말일부터 2개월 안에 합니다.',
+        'An estimate under the 2026 rules; what changes for sales in 2027 is explained further down. Temporary two-home relief, inherited-home rules and reductions are left out. File within two months of the end of the month of sale.'),
       sources: T(l, '소득세법 제55조, 제89조, 제95조, 제103조, 제104조; 같은 법 시행령 제154조, 제160조, 제167조의3, 제167조의10; 지방세법 제103조의3', 'Income Tax Act arts. 55, 89, 95, 103, 104; Enforcement Decree arts. 154, 160, 167-3, 167-10; Local Tax Act art. 103-3'),
     };
     if (r.heavy) out.alert = T(l, `다주택 중과: ${date(P.cgt.surcharge.suspendedUntil, l)}까지 판 집에만 중과 배제가 적용되었습니다. 그 뒤에 파는 조정대상지역 주택은 세율이 ${pct(r.heavy, l)}포인트 올라가고 장기보유 특별공제가 없습니다.`, `Multi-home surcharge: the suspension covered sales up to ${date(P.cgt.surcharge.suspendedUntil, l)}. After that date, a home in a designated area bears ${pct(r.heavy, l)} extra points and no long-term deduction.`);

@@ -28,7 +28,7 @@ export default (l: L): MiniSpec => ({
     return {
       head: [T(l, '12월에 낼 종합부동산세 (농어촌특별세 포함)', 'Holding tax due in December (rural tax included)'), man(r.total, l)],
       rows,
-      note: T(l, `참고용 추정입니다. 재산세 공제는 집 여러 채를 한 채처럼 보고 어림한 값이라 고지서와 다를 수 있습니다. 전년 대비 세부담 상한(${pct(P.jb.capRatio, l)})과 부부 공동명의 특례는 넣지 않았습니다.`, `An estimate. The property tax offset treats several homes as one, so the bill may differ. The cap on year-on-year increases (${pct(P.jb.capRatio, l)}) and the joint-ownership election are left out.`),
+      note: T(l, `2026년분 참고용 추정입니다. 2027년분의 바뀌는 점은 아래 본문에 있습니다. 재산세 공제는 집 여러 채를 한 채처럼 보고 어림한 값이라 고지서와 다를 수 있습니다. 전년 대비 세부담 상한(${pct(P.jb.capRatio, l)})과 부부 공동명의 특례는 넣지 않았습니다.`, `An estimate for the 2026 tax; the 2027 changes are explained further down. The property tax offset treats several homes as one, so the bill may differ. The cap on year-on-year increases (${pct(P.jb.capRatio, l)}) and the joint-ownership election are left out.`),
       sources: T(l, '종합부동산세법 제8조, 제9조, 제10조, 제16조; 같은 법 시행령 제2조의4, 제4조의3; 농어촌특별세법 제5조', 'Comprehensive Real Estate Holding Tax Act arts. 8, 9, 10, 16; Enforcement Decree arts. 2-4, 4-3; Act on Special Rural Development Tax art. 5'),
     };
   },

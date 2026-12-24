@@ -50,8 +50,14 @@ ${h.table(['판 값', '1주택: 과세되는 차익', '1주택: 낼 세금', '2�
 <p>조정대상지역에 있는 집을 2주택 이상인 세대가 팔면 기본세율에 ${p0(h, C.surcharge.two)}포인트, 3주택 이상이면 ${p0(h, C.surcharge.three)}포인트를 더하고 장기보유 특별공제를 적용하지 않습니다. 보유 2년 이상 주택은 한동안 중과 대상에서 빠져 있었지만, 그 배제는 ${h.date(C.surcharge.suspendedUntil)}까지 양도한 주택이 기준입니다. 그날까지 매매계약을 맺고 계약금을 받은 뒤 정해진 기간 안에 양도한 경우에도 배제됩니다. 지금 다주택 상태로 조정대상지역의 집을 파신다면 계산기에서 '조정대상지역'을 '예'로 놓고 보십시오. 내 집이 조정대상지역인지는 국토교통부 공고로 확인해야 합니다.</p>
 <h2>신고와 납부</h2>
 <p>잔금을 받은 날(또는 등기 접수일 가운데 빠른 날)이 속한 달의 말일부터 2개월 안에 주소지 세무서에 예정신고를 하고 냅니다. 비과세라도 판 값이 ${h.man(C.exemptPrice)}을 넘으면 신고해야 합니다. 집을 사는 쪽의 세금은 ${h.a('chwideukse', '취득세 계산기')}에 있습니다.</p>
-<h2>개정안에 대해</h2>
-<p>정부의 2026년 세제개편안은 ${h.date(h.P.retrieved_at)} 현재 공포된 법이 아니어서, 그 내용이 무엇이든 이 계산에는 넣지 않았습니다. 이 페이지는 ${h.date(h.P.sources.so95.published!)} 시행 소득세법과 ${h.date(h.P.sources.sor160.published!)} 시행 시행령을 기준으로 합니다.</p>`;
+<h2>2027년에 파는 집: 공포된 개정</h2>
+<p>소득세법 개정 법률이 2026년 12월 22일 공포되어(<a href="https://www.law.go.kr/lsInfoP.do?lsiSeq=292829">법률 제22151호</a>) 2027년 1월 1일 이후 파는 집부터 다음이 달라집니다.</p>
+<ul>
+<li>다주택 중과: 시행령으로 정하는 조정대상지역 주택은 더하는 세율이 2027년에 팔면 5%포인트(3주택 이상 10%포인트), 2028년에 팔면 10%포인트(3주택 이상 15%포인트)입니다. 그 밖에는 ${p0(h, C.surcharge.two)}포인트와 ${p0(h, C.surcharge.three)}포인트가 그대로입니다(제104조).</li>
+<li>2026년 5월 10일부터 12월 31일 사이에 판 같은 주택도, 2027년 1월 1일 이후에 예정신고나 확정신고를 하면 5%포인트(3주택 이상 10%포인트)를 적용합니다(부칙 제14조).</li>
+<li>10년 이상 거주한 1세대 1주택을 30억 원 이하에 팔면 기본공제가 연 250만 원에서 2,500만 원으로 늘어납니다(제103조).</li>
+</ul>
+<p>비과세 기준 12억 원과 장기보유 특별공제율은 2027년에도 같습니다. 장기보유 특별공제가 거주 기간 중심의 공제로 바뀌는 것은 2028년 1월 1일 이후 파는 집부터입니다. 완화된 중과세율을 받을 주택의 범위를 정하는 시행령은 2026년 12월 24일 현재 공포되지 않아, 이 계산기는 2026년 규정으로만 계산합니다.</p>`;
     },
   },
   en: {
@@ -96,8 +102,14 @@ ${h.table(['Sale price', 'Only home: taxable gain', 'Only home: tax', 'Two homes
 <p>When a household owning two homes sells one located in a designated adjustment area, ${p0(h, C.surcharge.two)} points are added to each bracket rate, ${p0(h, C.surcharge.three)} points with three or more homes, and no long-term deduction is given. Homes owned for at least two years were kept out of the surcharge for a time, but that exclusion covers sales up to ${h.date(C.surcharge.suspendedUntil)}, plus contracts signed with a deposit paid by that date and completed within the set period. If you are selling such a home now, set “designated adjustment area” to yes in the calculator. Whether an address is in a designated area must be checked in the Ministry of Land notice.</p>
 <h2>Filing and payment</h2>
 <p>A preliminary return and payment are due at the tax office within two months of the end of the month in which the balance was paid (or the registration filed, if earlier). An exempt sale above ${h.man(C.exemptPrice)} must still be declared. The buyer’s side is on the ${h.a('chwideukse', 'acquisition tax')} page.</p>
-<h2>About the reform plan</h2>
-<p>The government’s 2026 tax reform plan was not promulgated law on ${h.date(h.P.retrieved_at)}; whatever it contains, it is not in this calculation, which follows the Income Tax Act in force since ${h.date(h.P.sources.so95.published!)} and its decree in force since ${h.date(h.P.sources.sor160.published!)}.</p>`;
+<h2>Selling in 2027: what the new Act changes</h2>
+<p>The Act amending the Income Tax Act was promulgated on 22 December 2026 (<a href="https://www.law.go.kr/lsInfoP.do?lsiSeq=292829">Act No. 22151</a>). For homes sold on or after 1 January 2027:</p>
+<ul>
+<li>Multi-home surcharge: for homes in designated adjustment areas that a decree will define, the extra rate is 5 points for sales in 2027 (10 with three or more homes) and 10 points for sales in 2028 (15 with three or more). Otherwise ${p0(h, C.surcharge.two)} and ${p0(h, C.surcharge.three)} points still apply (art. 104).</li>
+<li>The same homes sold between 10 May and 31 December 2026 also get the 5-point (or 10-point) rate when the return is filed on or after 1 January 2027 (addenda, art. 14).</li>
+<li>An only home lived in for at least 10 years and sold for ₩3 billion or less gets a basic deduction of ₩25 million a year instead of ₩2.5 million (art. 103).</li>
+</ul>
+<p>The ₩1.2 billion exemption limit and the long-term holding deduction rates stay the same in 2027. The move to a deduction based on years lived in the home applies to sales from 1 January 2028. The decree defining which homes get the lower surcharge had not been promulgated on 24 December 2026, so this calculator applies the 2026 rules only.</p>`;
     },
   },
 });

@@ -40,7 +40,7 @@ ${h.table(['과세표준', '1세대 1주택 특례세율'], taux(h, S.baremeOne)
 <h2>공정시장가액비율이란</h2>
 <p>공시가격 전부에 세금을 매기지 않고 일정 비율만 과세표준으로 삼는 장치입니다. 주택은 ${p0(h, S.ratio)}이고, 1세대 1주택은 시행령이 해마다 낮은 비율을 정해 왔습니다. ${S.ratioOneYear}년분은 ${p0(h, S.ratioOne[0].rate)}·${p0(h, S.ratioOne[1].rate)}·${p0(h, S.ratioOne[2].rate)}이며, 이 조문은 ${S.ratioOneYear}년에 납세의무가 성립하는 재산세에 한해 적용한다고 적혀 있습니다. 2027년분 비율은 아직 정해지지 않았습니다.</p>
 <h2>2026년 12월 28일에 끝나는 특례세율</h2>
-<p>1세대 1주택 특례세율은 법 부칙에 유효기간이 있어 ${h.date(S.oneUntil)}까지 성립한 납세의무에만 적용됩니다. 재산세 납세의무는 6월 1일에 성립하므로 2026년분까지는 적용되지만, 국회가 기간을 다시 늘리지 않으면 2027년 6월 1일에 성립하는 재산세부터는 표준세율로 계산됩니다. 연장 여부는 ${h.date(h.P.retrieved_at)} 현재 법으로 확정되지 않았습니다. 이 계산기는 2026년분 기준입니다.</p>
+<p>1세대 1주택 특례세율은 법 부칙에 유효기간이 있어 ${h.date(S.oneUntil)}까지 성립한 납세의무에만 적용됩니다. 재산세 납세의무는 6월 1일에 성립하므로 2026년분까지는 적용되지만, 국회가 기간을 다시 늘리지 않으면 2027년 6월 1일에 성립하는 재산세부터는 표준세율로 계산됩니다. 2026년 12월 24일에 확인한 지방세법에는 이 기간을 늘린 개정이 아직 공포되어 있지 않습니다. 이 계산기는 2026년분 기준입니다.</p>
 <h2>함께 붙는 세금</h2>
 <ul>
 <li><strong>도시지역분</strong>: 도시지역 안의 주택에 과세표준의 ${p0(h, S.city, 2)}.</li>
@@ -83,7 +83,7 @@ ${h.table(['Tax base', 'Reduced rate, only home'], taux(h, S.baremeOne), h.src('
 <h2>What the fair market value ratio does</h2>
 <p>It keeps part of the official price out of the tax base. For housing it is ${p0(h, S.ratio)}; for an only home the decree has set lower ratios year by year. Those for ${S.ratioOneYear} are ${p0(h, S.ratioOne[0].rate)}, ${p0(h, S.ratioOne[1].rate)} and ${p0(h, S.ratioOne[2].rate)}, and the provision says they apply only to property tax arising in ${S.ratioOneYear}. The ratios for 2027 have not been set.</p>
 <h2>Reduced rates that end on 28 December 2026</h2>
-<p>The single-home reduced rates carry a sunset clause: they apply only to tax liabilities arising up to ${h.date(S.oneUntil)}. Liability arises on 1 June, so the 2026 tax is covered; unless the National Assembly extends the clause, tax arising on 1 June 2027 will be computed at the standard rates. No extension was law on ${h.date(h.P.retrieved_at)}. This calculator shows the 2026 tax.</p>
+<p>The single-home reduced rates carry a sunset clause: they apply only to tax liabilities arising up to ${h.date(S.oneUntil)}. Liability arises on 1 June, so the 2026 tax is covered; unless the National Assembly extends the clause, tax arising on 1 June 2027 will be computed at the standard rates. No amendment extending it had been promulgated when the Local Tax Act was read on 24 December 2026. This calculator shows the 2026 tax.</p>
 <h2>What is added to the tax</h2>
 <ul>
 <li><strong>Urban area levy</strong>: ${p0(h, S.city, 2)} of the base for homes in urban areas.</li>

@@ -46,8 +46,19 @@ ${h.table(['조건', '공제율'], [
 <p>같은 집에 ${h.a('jaesanse', '재산세')}와 종합부동산세를 이중으로 매기지 않도록, 종합부동산세 과세표준에 해당하는 재산세를 빼 줍니다. 정확한 금액은 집마다 부과된 재산세로 계산하므로 고지서에서만 알 수 있습니다. 계산기는 공시가격 합계를 한 채의 집처럼 보고 어림하며, 여러 채를 가졌거나 과세표준 상한이 적용된 경우 실제와 차이가 납니다. 전년도보다 재산세와 종합부동산세 합계가 ${p0(h, B.capRatio)}를 넘게 늘지 않도록 하는 세부담 상한도 계산에 없습니다.</p>
 <h2>언제, 어떻게 내나요</h2>
 <p>세무서가 계산해 11월 말에 고지서를 보내고 12월 1일부터 15일까지 냅니다. 고지 내용이 사실과 다르면 같은 기간에 직접 신고할 수도 있습니다. 세액이 ${h.man(B.instalOver)}을 넘으면 분납할 수 있습니다.</p>
-<h2>2026년 세제개편안과 이 계산기</h2>
-<p>정부의 2026년 세제개편안은 아직 법이 아니어서 이 계산기에 넣지 않았습니다. ${h.date(h.P.retrieved_at)}에 국가법령정보센터 연혁을 확인했을 때 종합부동산세법의 최근 개정은 ${h.date(h.P.sources.jb8.published!)} 시행분이 마지막이었습니다. 공제금액 ${h.man(B.dedOne)}과 공정시장가액비율 ${p0(h, B.ratio)}는 그대로이며, 이 계산기는 2026년 12월에 내는 세금을 시행 중인 법으로 계산합니다. 2027년분 숫자는 법이 공포된 뒤에 싣겠습니다.</p>`;
+<h2>2027년분부터 바뀌는 종합부동산세</h2>
+<p>종합부동산세법 개정 법률이 2026년 12월 22일 공포되었습니다(<a href="https://www.law.go.kr/lsInfoP.do?lsiSeq=292835">법률 제22153호</a>). 2027년 1월 1일부터 시행하고, 2027년 6월 1일에 납세의무가 성립해 12월에 내는 세금부터 적용합니다. 2026년 12월분은 위의 종전 규정 그대로입니다.</p>
+${h.table(['항목', '2026년분', '2027년분'], [
+  ['1세대 1주택자 공제금액 (그 집에 거주)', '12억 원', '14억 원'],
+  ['1세대 1주택자 공제금액 (거주하지 않음)', '12억 원', '12억 원'],
+  ['부부 공동명의 1주택 (각자)', '9억 원', '거주 9억 원, 거주하지 않으면 6억 원'],
+  ['그 밖의 개인 공제금액', '9억 원', '4억 원 + 5억 원 × (거주주택가액 ÷ 주택가액 합계)'],
+  ['공정시장가액비율', '60%', '70~100% 범위에서 시행령으로 정함'],
+  ['세액공제 금액 한도 (1세대 1주택)', '없음 (공제율 80%)', '800만 원 (2028년분부터 600만 원)'],
+], '종합부동산세법 제8조·제9조 (2026년 12월 24일 확인)', ['l', 'r', 'r'])}
+<p>2주택 이하의 세율은 과세표준 6억 원 이하 구간은 그대로이고, 6억 원 초과 12억 원 이하 1.3%, 25억 원 이하 1.5%, 50억 원 이하 2.0%, 94억 원 이하 2.7%, 94억 원 초과 3.5%가 됩니다. 3주택 이상은 6억 원 초과 12억 원 이하 구간만 1.3%로 오르고 나머지는 같습니다. 2028년분부터는 주택 수와 관계없이 3주택 이상의 세율표를 씁니다.</p>
+<p>장기 공제는 보유가 아니라 거주 기간을 기준으로 바뀝니다. 5년 이상 거주 20%, 10년 이상 40%, 15년 이상 50%입니다. 2027년분에 한해 보유 기간 공제(5년 이상 10%, 10년 이상 20%, 15년 이상 25%)와 비교해 큰 쪽을 받습니다. 거주·보유 기간 공제를 받으려면 9월 16일부터 30일 사이에 세무서에 신청해야 합니다.</p>
+<p>2027년분 공정시장가액비율을 정하는 시행령은 2026년 12월 24일 현재 공포되지 않았습니다. 그 비율이 없으면 세액을 확정할 수 없으므로 이 계산기는 2026년분만 계산하고, 시행령이 공포되면 2027년분을 더하겠습니다.</p>`;
     },
   },
   en: {
@@ -88,8 +99,19 @@ ${h.table(['Condition', 'Credit'], [
 <p>So that one home is not taxed twice, the ${h.a('jaesanse', 'property tax')} charged on the holding tax base is taken off. The exact figure is computed from the property tax billed on each home and appears only on the bill. The calculator treats the total as one home, so results differ when several homes are owned or when the cap on the property tax base applied. The cap that keeps property tax plus holding tax within ${p0(h, B.capRatio)} of the previous year’s total is not computed either.</p>
 <h2>When and how to pay</h2>
 <p>The tax office computes the tax, sends the bill in late November, and payment runs from 1 to 15 December. An owner who disagrees with the bill can file a return in the same window. Above ${h.man(B.instalOver)}, instalments are possible.</p>
-<h2>The 2026 reform plan and this calculator</h2>
-<p>The government’s 2026 tax reform plan is not yet law and is not in this calculator. When the amendment history was read on the National Law Information Center on ${h.date(h.P.retrieved_at)}, the latest amendment of the Act was the one in force since ${h.date(h.P.sources.jb8.published!)}. The ${h.man(B.dedOne)} allowance and the ${p0(h, B.ratio)} ratio stand, and this calculator computes the tax due in December 2026 under the law in force. Figures for 2027 will be added once a law is promulgated.</p>`;
+<h2>What changes for the 2027 holding tax</h2>
+<p>The Act amending the holding tax was promulgated on 22 December 2026 (<a href="https://www.law.go.kr/lsInfoP.do?lsiSeq=292835">Act No. 22153</a>). It takes effect on 1 January 2027 and applies to tax arising on 1 June 2027 and paid that December. The December 2026 bill follows the earlier rules shown above.</p>
+${h.table(['Item', '2026 tax', '2027 tax'], [
+  ['Allowance, only home, owner lives in it', '₩1.2 billion', '₩1.4 billion'],
+  ['Allowance, only home, owner lives elsewhere', '₩1.2 billion', '₩1.2 billion'],
+  ['Allowance, only home owned by a couple (each)', '₩900 million', '₩900 million if lived in, ₩600 million if not'],
+  ['Allowance, other individuals', '₩900 million', '₩400 million + ₩500 million × (value of the home lived in ÷ total value)'],
+  ['Fair market value ratio', '60%', 'Set by decree between 70% and 100%'],
+  ['Cap on the single-home credits', 'None (80% rate limit)', '₩8 million (₩6 million from 2028)'],
+], 'Holding Tax Act arts. 8 and 9 (read on 24 December 2026)', ['l', 'r', 'r'])}
+<p>With up to two homes, the rates on a base of up to ₩600 million stay the same. Above that they become 1.3% up to ₩1.2 billion, 1.5% up to ₩2.5 billion, 2.0% up to ₩5 billion, 2.7% up to ₩9.4 billion and 3.5% beyond. With three or more homes, only the band from ₩600 million to ₩1.2 billion changes, to 1.3%. From the 2028 tax, everyone uses the table for three or more homes.</p>
+<p>The long-term credit moves from years owned to years lived in the home: 20% from 5 years, 40% from 10 and 50% from 15. For the 2027 tax only, the owner receives the larger of that credit and one based on ownership (10% from 5 years, 20% from 10, 25% from 15). Either credit must be claimed at the tax office between 16 and 30 September.</p>
+<p>The decree setting the 2027 fair market value ratio had not been promulgated on 24 December 2026. Without it the tax cannot be worked out, so this calculator covers the 2026 tax only; 2027 will be added once the decree is out.</p>`;
     },
   },
 });
